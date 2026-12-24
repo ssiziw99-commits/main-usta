@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>main usta — просмотр</title>
+<meta name="claude:search" content="Нажимаемый просмотр мобильного приложения main usta для строителя. Показывает заставку с молотком, регистрацию с выбором направления (крыши, монолит, кладка, отделка и другие), главный экран под выбранную работу, меню и отметку учеников. Данные придуманы для примера и не сохраняются.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--b:#B4451F;--d:#96370F;--l:#EE8A5B;--t:#FBE6DB;--ink:#1B1F24;--mut:#5B636D;--bg:#F2F3F5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#E2D5CD;color:var(--ink);font:500 16px/1.35 Manrope,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
+:focus-visible{outline:3px solid #1F4E9E;outline-offset:2px}
+b,h1,h2{font-weight:800;margin:0}
+small{font-size:15px;color:var(--mut);display:block}
+.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 0}
+.phone{position:relative;width:390px;height:min(844px,calc(100dvh - 96px));min-height:560px;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1B1F24}
+#again{height:44px;padding:0 20px;border-radius:14px;background:#fff;font-weight:800}
+@media(max-width:480px){.wrap{padding:0;gap:0}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}#again{display:none}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.scr[hidden]{display:none}
+.top{flex:none;height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.ic{width:48px;height:48px;display:grid;place-items:center}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.body{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.body>*{flex:none}
+.card{background:#fff;border-radius:20px;padding:14px 16px;width:100%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btn{height:48px;border-radius:14px;font-weight:800;text-align:center;padding:0 16px}
+.soft{background:var(--t);color:var(--d)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.scr:not([hidden])>.body{animation:in .25s ease-out}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="arc" viewBox="0 0 100 100"><path transform="scale(1.5625)" d="M37.21 2.46A30 30 0 0 1 61.54 26.79L49.97 28.83A18.25 18.25 0 0 0 35.17 14.03Z"/></symbol>
+<symbol id="ham" viewBox="0 0 100 100"><g transform="rotate(35 50 50) translate(6 6) scale(.88)"><rect x="43.5" y="40" width="7" height="31" rx="3" fill="#EE8A5B"/><rect x="32.5" y="30" width="7.5" height="15" rx="1.8" fill="#B4451F"/><path d="M39 32.5H55C62 32.5 67 36 69 43C64 40 60 41 55 42.5H39Z" fill="#B4451F"/></g></symbol>
+<symbol id="logo" viewBox="0 0 100 100"><use href="#arc" fill="#EE8A5B"/><g fill="#B4451F"><use href="#arc" transform="rotate(90 50 50)"/><use href="#arc" transform="rotate(180 50 50)"/><use href="#arc" transform="rotate(270 50 50)"/></g><use href="#ham"/></symbol>
+</svg>
+<div class="wrap">
+<main class="phone">
+
+<section class="scr" id="login" hidden style="background:#fff">
+<style>
+.reg{padding:28px 20px;gap:14px}
+.reg h1{font-size:30px;line-height:1.15}
+.reg p{margin:0;color:var(--mut);font-size:17px}
+.big{height:56px;border-radius:16px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.main{background:var(--b);color:#fff}
+.line{border:2px solid #D5D9DE}
+.reg input{width:100%;height:56px;border:2px solid #C4C9D0;border-radius:16px;padding:0 16px;font:600 18px Manrope,system-ui,sans-serif;color:var(--ink);background:#fff}
+.err{color:#A3231F;font-weight:600;min-height:22px}
+.step{flex:none;display:flex;gap:6px;padding:0 20px}.step i{flex:1;height:6px;border-radius:3px;background:#E3E6EA}.step .on{background:var(--b)}
+#trades{display:grid;gap:8px}
+#trades button{min-height:66px;border-radius:18px;background:#fff;border:2px solid transparent;display:flex;align-items:center;gap:14px;padding:8px 14px}
+#trades svg{color:var(--b);width:30px;height:30px}
+#trades b{font-size:17px;display:block}#trades small{font-size:14px}
+#trades [aria-pressed=true]{border-color:var(--b);background:var(--t)}
+#trades [aria-pressed=true] small{color:#4A525C}
+</style>
+<div class="body reg" style="justify-content:center;align-items:stretch;text-align:center">
+<svg width="112" height="112" style="margin:0 auto" aria-hidden="true"><use href="#logo"/></svg>
+<h1>Добро пожаловать в main usta</h1><p>Войдите, чтобы ваши дома и расчёты не потерялись</p>
+<button class="big main" data-go="name" style="margin-top:16px">Войти через Google</button>
+<button class="big line" data-go="name">Войти через Apple</button>
+</div>
+</section>
+
+<section class="scr" id="name" hidden style="background:#fff">
+<div class="top"><button class="ic" data-go="login" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:18px">Регистрация</b><span class="ic"></span></div>
+<div class="step" aria-label="Шаг 1 из 2"><i class="on"></i><i></i></div>
+<form class="body reg" id="nameForm" novalidate>
+<h1><label for="userName">Как вас зовут?</label></h1><p>Это имя увидят хозяева домов в отчёте</p>
+<input id="userName" autocomplete="given-name" maxlength="24" placeholder="Например, Рустам" aria-describedby="nameErr">
+<div class="err" id="nameErr" aria-live="polite"></div>
+<button class="big main" style="margin-top:auto">Дальше</button>
+</form>
+</section>
+
+<section class="scr" id="trade" hidden>
+<div class="top"><button class="ic" id="tradeBack" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:18px" id="tradeTitle">Регистрация</b><span class="ic"></span></div>
+<div class="step" id="tradeStep" aria-label="Шаг 2 из 2" style="background:#fff;padding-bottom:12px"><i class="on"></i><i class="on"></i></div>
+<div class="body"><div><h1 style="font-size:26px;line-height:1.2">Какая у вас работа?</h1><small style="margin-top:4px">Покажем только то, что нужно вам</small></div><div id="trades"></div></div>
+<div class="foot"><button class="big main" id="tradeOk">Выберите направление</button></div>
+</section>
+
+<section class="scr" id="home" hidden>
+<style>
+.brand{display:flex;align-items:center;gap:8px;font-size:21px}
+.job{background:var(--b);color:#fff}
+.job h1{font-size:25px;line-height:1.2;margin:3px 0}
+.job .row{margin-top:12px;gap:8px}.job .btn{flex:1}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick button{min-height:66px;background:#fff;border-radius:18px;display:flex;align-items:center;gap:10px;padding:0 12px;font-weight:800;line-height:1.2}
+.quick svg,.list svg{color:var(--b)}
+.st{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;font-weight:600;font-size:17px}
+.st i{width:28px;height:28px;border-radius:9px;border:2px solid #9AA1AA;display:grid;place-items:center;flex:none;color:#fff}
+.st i svg{width:20px;height:20px;stroke-width:3;opacity:0}
+.st[aria-pressed=true]{color:var(--mut)}.st[aria-pressed=true] i{background:#1E6B43;border-color:#1E6B43}.st[aria-pressed=true] svg{opacity:1}
+.mt{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #E3E6EA}.mt:last-child{border:0;padding-bottom:0}
+.bar{height:10px;border-radius:5px;background:#E3E6EA;overflow:hidden;margin:10px 0}.bar i{display:block;width:61%;height:100%;background:var(--b)}
+.tabs{flex:none;height:76px;background:#fff;border-top:1px solid #E3E6EA;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;color:#4A525C}
+.tabs [aria-current]{color:var(--b);font-weight:800}
+</style>
+<div class="top"><button class="ic" data-go="menu" aria-label="Открыть меню"><svg class="i"><use href="#x-menu"/></svg></button><div class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-soon="Уведомления" aria-label="Уведомления"><svg class="i"><use href="#x-bell"/></svg></button></div>
+<div class="body">
+<div class="card job">Сегодня, 24 декабря<h1>ул. Навои, 12</h1><span id="jobText"></span>
+<div class="row"><button class="btn" style="background:#fff;color:var(--d)" data-soon="Звонок хозяину">Позвонить</button><button class="btn" style="background:var(--d)" data-soon="Маршрут на карте">Маршрут</button></div></div>
+<button class="card row" data-go="crew"><span><b style="font-size:18px">Кто сегодня пришёл?</b><small id="homeCrew"></small></span><span class="btn soft" style="line-height:48px" id="homeBtn"></span></button>
+<div class="quick" id="quick"></div>
+<div class="card"><div class="row"><b style="font-size:18px">Этапы работы</b><b id="pct" style="color:var(--d)"></b></div><div id="stages"></div></div>
+<div class="card"><b style="font-size:18px">Материалы на этот дом</b><div id="mats"></div></div>
+<div class="card"><b style="font-size:18px">Деньги на этот дом</b><div class="bar"><i></i></div><div class="row"><span><small>Дал хозяин</small><b>350 000</b></span><span><small>Потрачено</small><b>214 000</b></span><span><small>Осталось</small><b>136 000 сом</b></span></div></div>
+<div class="card row"><span><small>Завтра</small><b>ул. Токтогула, 45</b><br><span id="nextText"></span></span><span style="text-align:right"><small>Предоплата</small><b style="color:#1E6B43">5 000 сом</b></span></div>
+</div>
+<nav class="tabs"><button aria-current="page"><svg class="i"><use href="#x-cal"/></svg>Сегодня</button><button id="tabObjBtn" data-soon="Мои дома"><svg class="i"><use href="#x-house"/></svg><span id="tabObj"></span></button><button data-go="crew"><svg class="i"><use href="#x-people"/></svg>Ученики</button><button data-soon="Деньги"><svg class="i"><use href="#x-wallet"/></svg>Деньги</button></nav>
+</section>
+
+<section class="scr" id="crew" hidden>
+<style>
+.opts{display:grid;grid-template-columns:70fr 68fr 87fr 91fr;gap:6px;margin-top:8px}
+.opts button{height:46px;border-radius:12px;background:#ECEEF0;color:#2B3440;font-size:13px;font-weight:800;letter-spacing:-.2px;text-align:center}
+.p{border-radius:18px;padding:10px 12px 12px}
+.foot{flex:none;background:#fff;border-top:1px solid #E3E6EA;padding:12px 16px 18px}
+</style>
+<div class="top"><button class="ic" data-go="home" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:20px">Кто пришёл</b><button class="ic" data-go="menu" aria-label="Открыть меню"><svg class="i"><use href="#x-menu"/></svg></button></div>
+<div class="body"><div class="row"><span><b>24 декабря, ул. Навои, 12</b><small id="count"></small></span><button class="btn soft" id="all" style="white-space:nowrap;font-size:15px">Все пришли</button></div><div id="people" style="display:grid;gap:10px"></div></div>
+<div class="foot row"><span aria-live="polite"><small>Зарплата за сегодня</small><b style="font-size:21px" id="sum"></b></span><button class="btn" data-go="home" style="background:var(--b);color:#fff;padding:0 28px">Готово</button></div>
+</section>
+
+<section class="scr" id="menu" hidden>
+<style>
+.who{flex:none;background:var(--b);color:#fff;padding:14px 8px 16px 16px;display:flex;align-items:center;gap:12px}
+.who i{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--d);font:800 22px/52px Manrope,sans-serif;text-align:center}
+.list{background:#fff;border-radius:18px;padding:4px 0}
+.list button,.now{width:100%;height:50px;display:flex;align-items:center;gap:14px;padding:0 16px;font-size:17px;font-weight:600}
+.list span{flex:1}
+</style>
+<div class="who"><i aria-hidden="true" id="ava"></i><div style="flex:1"><b style="font-size:20px" id="who"></b><div id="whoTrade"></div></div><button class="ic" data-go="home" aria-label="Закрыть меню"><svg class="i"><use href="#x-close"/></svg></button></div>
+<div class="body" id="menuBody" style="gap:10px"></div>
+</section>
+
+<section class="scr" id="splash" style="background:#fff;align-items:center;justify-content:center;gap:22px;transition:opacity .35s">
+<style>
+.mark{position:relative;width:148px;height:148px}
+.mark svg{position:relative;display:block;overflow:visible}
+.rip{position:absolute;inset:0;border-radius:50%;background:var(--l);opacity:0;animation:rip 1s 2s ease-out}
+.seg{transform-origin:50px 50px;animation:seg .8s cubic-bezier(.2,.8,.2,1) both}
+.ring{transform-origin:50px 50px;animation:spin 1s .9s cubic-bezier(.65,0,.2,1) both}
+.ham{transform-origin:38px 63px;animation:ham 1.2s 1.3s both}
+.word{text-align:center;animation:word .6s 2.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes seg{from{opacity:0;transform:rotate(-140deg) scale(.4)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ham{0%{opacity:0;transform:translateY(-46px)}30%{opacity:1;transform:none}52%{transform:rotate(14deg)}66%{transform:rotate(-12deg)}82%{transform:rotate(4deg)}100%{transform:none}}
+@keyframes rip{0%{opacity:.35;transform:scale(.5)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes word{from{opacity:0;transform:translateY(16px)}}
+</style>
+<div class="mark"><div class="rip"></div><svg width="148" height="148" viewBox="0 0 100 100" role="img" aria-label="Логотип main usta"><g class="ring"><g class="seg"><use href="#arc" width="100" height="100" fill="#EE8A5B"/></g><g class="seg" style="animation-delay:.1s"><use href="#arc" width="100" height="100" fill="#B4451F" transform="rotate(90 50 50)"/></g><g class="seg" style="animation-delay:.2s"><use href="#arc" width="100" height="100" fill="#B4451F" transform="rotate(180 50 50)"/></g><g class="seg" style="animation-delay:.3s"><use href="#arc" width="100" height="100" fill="#B4451F" transform="rotate(270 50 50)"/></g></g><g class="ham"><use href="#ham" width="100" height="100"/></g></svg></div>
+<div class="word"><div style="font-size:38px;line-height:1.2"><b>main</b> usta</div><span style="color:var(--mut)">Вся стройка в одном телефоне</span></div>
+<div style="position:absolute;bottom:48px;font-size:14px;color:var(--mut);letter-spacing:1px">от MifCode</div>
+</section>
+
+<div id="toast" role="status" style="position:absolute;left:16px;right:16px;bottom:92px;background:#1B1F24;color:#fff;border-radius:16px;padding:14px 16px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s"></div>
+</main>
+<button id="again">Начать сначала</button>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const ICONS = {
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  roof: 'M2.5 13L12 5l9.500 8M5.500 13.500V19h13v-5.500M8 11.500l4-3.300 4 3.300',
+  mono: 'M3.500 5h17v4h-17zM6 9v11M18 9v11M3 20h18M12 9v11',
+  brick: 'M3.500 5h17v14h-17zM3.500 9.700h17M3.500 14.300h17M12 5v4.700M8 9.700v4.600M16 9.700v4.600M12 14.300V19',
+  roller: 'M4 4h13v5H4zM17 6.500h3v5h-8V15M10.500 15h3v6h-3z',
+  bolt: 'M13 3L5 13.500h6L10 21l8-10.500h-6z',
+  drop: 'M12 3.500c3.500 4.300 6 7.200 6 10.500a6 6 0 0 1-12 0c0-3.300 2.500-6.200 6-10.500z',
+  wall: 'M5 21V4h14v17M3 21h18M8.500 8h2M13.500 8h2M8.500 12h2M13.500 12h2M10 21v-5h4v5',
+  key: 'M8 15.500a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 11.500h9M17.500 11.500v3.500M20.500 11.500v2.500',
+  calc: 'M5.500 3h13v18h-13zM8.500 6.500h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01',
+  out: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
+  menu: 'M4 6.5h16M4 12h16M4 17.5h16', back: 'M15 5l-7 7 7 7', close: 'M5 5l14 14M19 5L5 19',
+  bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4',
+  cal: 'M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4',
+  house: 'M3.5 11.5L12 4l8.5 7.5M6 10v10h12V10M10 20v-6h4v6',
+  people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5',
+  wallet: 'M3.5 7.5V18a2 2 0 0 0 2 2h15V8h-15a2 2 0 0 1 0-4H18v4M16.5 14h.01',
+  bill: 'M5 3.5h14V21l-2.5-1.8L14 21l-2-1.8L10 21l-2.5-1.8L5 21zM9 8.5h6M9 12.5h6',
+  photo: 'M3.5 7.5h4l1.5-3h6l1.5 3h4v12h-17zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  book: 'M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4M12 13v4.5M9.75 15.25h4.5',
+  report: 'M6 3h8.5L19 7.5V21H6zM14 3v5h5M9.5 17v-3M12.5 17v-5.5M15.5 17v-2',
+  plan: 'M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10',
+  card: 'M3 6h18v12.5H3zM3 10.5h18M7 15h4',
+  gear: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01'
+};
+document.querySelector('svg').insertAdjacentHTML('beforeend', Object.entries(ICONS).map(([k, d]) => `<symbol id="x-${k}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join(''));
+const icon = (k) => `<svg class="i" aria-hidden="true"><use href="#x-${k}"/></svg>`;
+
+$('quick').innerHTML = [['bill', 'Записать расход'], ['photo', 'Фото работы'], ['book', 'Новая бронь'], ['report', 'Отчёт хозяину']]
+  .map(([k, t]) => `<button data-soon="${t}">${icon(k)}${t}</button>`).join('');
+
+
+// key: [icon, title, what it covers, word for objects, today's job, tomorrow's job, calculator, stages, materials]
+const TRADES = {
+  roof: ['roof', 'Крыши', 'Стропила, кровля, водостоки', 'Крыши', 'Укладка профнастила', 'Замер крыши', 'Расчёт кровли', ['Замер', 'Стропила', 'Обрешётка', 'Кровля', 'Водосток'], [['Профнастил', '120 м²'], ['Брус', '3 м³'], ['Саморезы', '900 шт']]],
+  mono: ['mono', 'Монолит', 'Фундамент, колонны, перекрытия', 'Объекты', 'Заливка перекрытия', 'Вязка арматуры', 'Расчёт бетона', ['Опалубка', 'Арматура', 'Заливка', 'Набор прочности', 'Снятие опалубки'], [['Бетон', '18 м³'], ['Арматура', '1 200 кг'], ['Проволока', '25 кг']]],
+  brick: ['brick', 'Кладка', 'Кирпич, блок, перегородки', 'Дома', 'Кладка стен', 'Кладка перегородок', 'Расчёт кирпича', ['Разметка', 'Первый ряд', 'Стены', 'Перемычки', 'Армопояс'], [['Кирпич', '5 000 шт'], ['Цемент', '200 кг'], ['Песок', '6 м³']]],
+  inside: ['roller', 'Внутренняя отделка', 'Штукатурка, плитка, обои, полы', 'Квартиры', 'Штукатурка стен', 'Стяжка пола', 'Расчёт отделки', ['Штукатурка', 'Стяжка', 'Шпаклёвка', 'Плитка', 'Покраска и обои'], [['Штукатурка', '40 мешков'], ['Плитка', '32 м²'], ['Краска', '20 л']]],
+  electro: ['bolt', 'Электрика', 'Проводка, щиты, розетки', 'Объекты', 'Прокладка кабеля', 'Сборка щита', 'Расчёт кабеля', ['Схема', 'Штробы', 'Кабель', 'Щит', 'Розетки и свет'], [['Кабель', '300 м'], ['Розетки', '28 шт'], ['Автоматы', '12 шт']]],
+  water: ['drop', 'Сантехника', 'Вода, отопление, канализация', 'Объекты', 'Разводка труб', 'Установка котла', 'Расчёт труб', ['Схема', 'Канализация', 'Вода', 'Отопление', 'Установка приборов'], [['Трубы', '90 м'], ['Фитинги', '64 шт'], ['Радиаторы', '8 шт']]],
+  front: ['wall', 'Фасад', 'Утепление, травертин, покраска', 'Фасады', 'Утепление стены', 'Покраска фасада', 'Расчёт фасада', ['Леса', 'Подготовка', 'Утепление', 'Штукатурка', 'Покраска'], [['Пенопласт', '140 м²'], ['Клей', '35 мешков'], ['Сетка', '150 м²']]],
+  full: ['key', 'Дом под ключ', 'Всё от фундамента до отделки', 'Дома', 'Кладка второго этажа', 'Встреча с кровельщиком', 'Смета дома', ['Фундамент', 'Стены', 'Крыша', 'Коммуникации', 'Отделка'], [['Цемент', '6 000 кг'], ['Кирпич', '18 000 шт'], ['Арматура', '2 500 кг']]]
+};
+let trade = null, picked = null, userName = '', done = [];
+
+$('trades').innerHTML = Object.entries(TRADES).map(([k, t]) => `<button data-trade="${k}" aria-pressed="false">${icon(t[0])}<span><b>${t[1]}</b><small>${t[2]}</small></span></button>`).join('');
+
+function drawPick() {
+  document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.trade === picked));
+  $('tradeOk').textContent = picked ? 'Готово' : 'Выберите направление';
+  $('tradeTitle').textContent = trade ? 'Моё направление' : 'Регистрация';
+  $('tradeStep').hidden = !!trade;
+  $('tradeStep').style.display = trade ? 'none' : '';
+}
+function drawStages() {
+  $('stages').innerHTML = TRADES[trade][7].map((t, i) => `<button class="st" data-stage="${i}" aria-pressed="${done[i]}"><i>${icon('check')}</i>${t}</button>`).join('');
+  $('pct').textContent = Math.round(done.filter(Boolean).length / done.length * 100) + '%';
+}
+function applyTrade() {
+  const [ic, title, , objects, job, next, calc, stages, mats] = TRADES[trade];
+  $('jobText').textContent = `${job}, хозяин Бакыт`;
+  $('nextText').textContent = next;
+  $('tabObj').textContent = objects;
+  $('tabObjBtn').dataset.soon = 'Мои ' + objects.toLowerCase();
+  $('mats').innerHTML = mats.map(([n, q]) => `<div class="mt"><span>${n}</span><b>${q}</b></div>`).join('');
+  $('ava').textContent = userName[0].toUpperCase();
+  $('who').textContent = userName + ' уста';
+  $('whoTrade').textContent = title;
+  done = stages.map((_, i) => i < 2);
+  drawStages();
+  $('menuBody').innerHTML = `<button class="now soft" data-go="home" style="border-radius:16px;font-weight:800">${icon('cal')}Главный экран</button>` + [
+    [['house', 'Мои ' + objects.toLowerCase(), '3'], ['plan', 'План работ', ''], ['book', 'Брони и предоплаты', '2']],
+    [['calc', calc, '']],
+    [['people', 'Кто пришёл', 'сегодня', 'crew'], ['wallet', 'Зарплата и авансы', '']],
+    [['bill', 'Расходы и чеки', ''], ['photo', 'Фото работ', ''], ['report', 'Отчёт хозяину', '']],
+    [[ic, 'Моё направление', '', 'trade'], ['card', 'Тариф и оплата', ''], ['gear', 'Настройки', ''], ['help', 'Помощь', ''], ['out', 'Выйти', '', 'login']]
+  ].map((g) => `<div class="list">${g.map(([k, t, v, to]) => `<button ${to ? `data-go="${to}"` : `data-soon="${t}"`}>${icon(k)}<span>${t}</span><small>${v}</small></button>`).join('')}</div>`).join('');
+  $('home').querySelector('.body').scrollTop = 0;
+}
+
+const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
+const OPTS = [['Пришёл', '#1E6B43', 1], ['Полдня', '#1F4E9E', .5], ['Не пришёл', '#A3231F', 0], ['Отпросился', '#4A525C', 0]];
+const marks = CREW.map(() => null);
+const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0сом';
+
+$('people').innerHTML = CREW.map(([name], i) => `<div class="card p"><div class="row"><b style="font-size:18px">${name}</b><small id="pay${i}"></small></div><div class="opts">${OPTS.map(([t], j) => `<button data-mark="${i},${j}">${t}</button>`).join('')}</div></div>`).join('');
+
+function drawCrew() {
+  let sum = 0;
+  CREW.forEach(([, day], i) => {
+    const pay = marks[i] === null ? 0 : day * OPTS[marks[i]][2];
+    sum += pay;
+    $('pay' + i).textContent = marks[i] === null ? 'не отмечен' : money(pay);
+  });
+  document.querySelectorAll('[data-mark]').forEach((b) => {
+    const [i, j] = b.dataset.mark.split(',').map(Number), on = marks[i] === j;
+    b.setAttribute('aria-pressed', on);
+    b.style.background = on ? OPTS[j][1] : '';
+    b.style.color = on ? '#fff' : '';
+  });
+  const n = marks.filter((m) => m !== null).length;
+  $('sum').textContent = money(sum);
+  $('count').textContent = `Отмечено ${n} из ${CREW.length}`;
+  $('homeCrew').textContent = n ? `Отмечено ${n} из ${CREW.length}` : '5 учеников, не отмечены';
+  $('homeBtn').textContent = n ? 'Изменить' : 'Отметить';
+}
+
+function go(id) {
+  if (id === 'login') { trade = picked = null; marks.fill(null); drawCrew(); }
+  if (id === 'trade') { picked = trade; drawPick(); }
+  for (const s of ['login', 'name', 'trade', 'home', 'crew', 'menu']) $(s).hidden = s !== id;
+}
+let toastTimer, splashTimer;
+function soon(name) {
+  $('toast').textContent = `«${name}»: этот экран ещё не нарисован`;
+  $('toast').style.opacity = 1;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').style.opacity = 0; }, 2200);
+}
+function hideSplash() {
+  clearTimeout(splashTimer);
+  $('splash').style.opacity = 0;
+  splashTimer = setTimeout(() => { $('splash').hidden = true; }, 350);
+}
+function showSplash() {
+  clearTimeout(splashTimer);
+  $('splash').hidden = true;
+  void $('splash').offsetWidth;
+  $('splash').style.opacity = 1;
+  $('splash').hidden = false;
+  go('login');
+  splashTimer = setTimeout(hideSplash, 3900);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.go) go(b.dataset.go);
+  else if (b.dataset.soon) soon(b.dataset.soon);
+  else if (b.dataset.mark) { const [i, j] = b.dataset.mark.split(',').map(Number); marks[i] = marks[i] === j ? null : j; drawCrew(); }
+  else if (b.id === 'all') { marks.fill(0); drawCrew(); }
+  else if (b.dataset.trade) { picked = b.dataset.trade; drawPick(); }
+  else if (b.dataset.stage) { done[b.dataset.stage] = !done[b.dataset.stage]; drawStages(); }
+  else if (b.id === 'tradeBack') go(trade ? 'menu' : 'name');
+  else if (b.id === 'tradeOk' && picked) { if (picked !== trade) { trade = picked; applyTrade(); } go('home'); }
+  else if (b.id === 'again') showSplash();
+});
+$('nameForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  userName = $('userName').value.trim();
+  $('nameErr').textContent = userName ? '' : 'Напишите своё имя';
+  if (userName) go('trade'); else $('userName').focus();
+});
+$('userName').addEventListener('input', () => { $('nameErr').textContent = ''; });
+drawCrew();
+showSplash();
+}
+</script>
+</body>
+</html>
