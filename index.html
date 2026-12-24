@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>main usta — просмотр</title>
-<meta name="claude:search" content="Нажимаемый просмотр мобильного приложения main usta для строителя. Показывает заставку с молотком, регистрацию с выбором направления (крыши, монолит, кладка, отделка и другие), главный экран под выбранную работу, меню и отметку учеников. Данные придуманы для примера и не сохраняются.">
+<meta name="claude:search" content="Нажимаемый просмотр мобильного приложения main usta для строителя. Показывает заставку с молотком, регистрацию с выбором роли (строитель или заказчик) и видов работ, главный экран с этапами по каждому виду работ, меню и отметку учеников. Данные придуманы для примера и не сохраняются.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -58,22 +58,41 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #trades button{min-height:66px;border-radius:18px;background:#fff;border:2px solid transparent;display:flex;align-items:center;gap:14px;padding:8px 14px}
 #trades svg{color:var(--b);width:30px;height:30px}
 #trades b{font-size:17px;display:block}#trades small{font-size:14px}
+#trades button>span{flex:1}
+.ck{width:28px;height:28px;border-radius:9px;border:2px solid #9AA1AA;display:grid;place-items:center;flex:none}
+#trades .ck svg{width:20px;height:20px;color:#fff;stroke-width:3;opacity:0}
+[aria-pressed=true]>.ck{background:var(--b);border-color:var(--b)}#trades [aria-pressed=true] .ck svg{opacity:1}
 #trades [aria-pressed=true]{border-color:var(--b);background:var(--t)}
 #trades [aria-pressed=true] small{color:#4A525C}
 </style>
 <div class="body reg" style="justify-content:center;align-items:stretch;text-align:center">
 <svg width="112" height="112" style="margin:0 auto" aria-hidden="true"><use href="#logo"/></svg>
 <h1>Добро пожаловать в main usta</h1><p>Войдите, чтобы ваши дома и расчёты не потерялись</p>
-<button class="big main" data-go="name" style="margin-top:16px">Войти через Google</button>
-<button class="big line" data-go="name">Войти через Apple</button>
+<button class="big main" data-go="role" style="margin-top:16px">Войти через Google</button>
+<button class="big line" data-go="role">Войти через Apple</button>
 </div>
 </section>
 
-<section class="scr" id="name" hidden style="background:#fff">
+<section class="scr" id="role" hidden style="background:#fff">
+<style>
+.role{display:flex;align-items:center;gap:16px;width:100%;min-height:124px;border-radius:22px;padding:16px 18px;border:2px solid #D5D9DE}
+.role svg{width:44px;height:44px;color:var(--b);stroke-width:1.7}
+.role b{font-size:21px;display:block;margin-bottom:3px}
+.role:active{border-color:var(--b);background:var(--t)}
+</style>
 <div class="top"><button class="ic" data-go="login" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:18px">Регистрация</b><span class="ic"></span></div>
-<div class="step" aria-label="Шаг 1 из 2"><i class="on"></i><i></i></div>
+<div class="step"><i class="on"></i><i></i><i></i></div>
+<div class="body reg"><h1>Кто вы?</h1>
+<button class="role" data-role="builder"><svg class="i"><use href="#x-hammer"/></svg><span><b>Я строитель</b><small>Веду работу, учеников и расходы, показываю свои дома</small></span></button>
+<button class="role" data-role="client"><svg class="i"><use href="#x-search"/></svg><span><b>Ищу строителя</b><small>Хочу построить дом или сделать ремонт</small></span></button>
+<p style="font-size:15px">Потом можно поменять в меню</p></div>
+</section>
+
+<section class="scr" id="name" hidden style="background:#fff">
+<div class="top"><button class="ic" data-go="role" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:18px">Регистрация</b><span class="ic"></span></div>
+<div class="step"><i class="on"></i><i class="on"></i><i id="step3"></i></div>
 <form class="body reg" id="nameForm" novalidate>
-<h1><label for="userName">Как вас зовут?</label></h1><p>Это имя увидят хозяева домов в отчёте</p>
+<h1><label for="userName">Как вас зовут?</label></h1><p id="nameHint"></p>
 <input id="userName" autocomplete="given-name" maxlength="24" placeholder="Например, Рустам" aria-describedby="nameErr">
 <div class="err" id="nameErr" aria-live="polite"></div>
 <button class="big main" style="margin-top:auto">Дальше</button>
@@ -82,9 +101,10 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <section class="scr" id="trade" hidden>
 <div class="top"><button class="ic" id="tradeBack" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:18px" id="tradeTitle">Регистрация</b><span class="ic"></span></div>
-<div class="step" id="tradeStep" aria-label="Шаг 2 из 2" style="background:#fff;padding-bottom:12px"><i class="on"></i><i class="on"></i></div>
-<div class="body"><div><h1 style="font-size:26px;line-height:1.2">Какая у вас работа?</h1><small style="margin-top:4px">Покажем только то, что нужно вам</small></div><div id="trades"></div></div>
-<div class="foot"><button class="big main" id="tradeOk">Выберите направление</button></div>
+<div class="step" id="tradeStep" style="background:#fff;padding-bottom:12px"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="body"><div><h1 style="font-size:26px;line-height:1.2" id="tradeH"></h1><small style="margin-top:4px" id="tradeP"></small></div>
+<button class="big line" id="allWorks" style="flex:none;background:#fff;height:54px"></button><div id="trades"></div></div>
+<div class="foot"><button class="big main" id="tradeOk"></button><button class="big" id="tradeSkip" style="height:46px;margin:6px 0 -10px;color:var(--mut);font-size:16px">Выбрать потом</button></div>
 </section>
 
 <section class="scr" id="home" hidden>
@@ -100,6 +120,7 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .st i{width:28px;height:28px;border-radius:9px;border:2px solid #9AA1AA;display:grid;place-items:center;flex:none;color:#fff}
 .st i svg{width:20px;height:20px;stroke-width:3;opacity:0}
 .st[aria-pressed=true]{color:var(--mut)}.st[aria-pressed=true] i{background:#1E6B43;border-color:#1E6B43}.st[aria-pressed=true] svg{opacity:1}
+.wk{display:flex;justify-content:space-between;font-weight:800;color:var(--d);margin-top:14px;padding-bottom:4px;border-bottom:2px solid var(--t)}
 .mt{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #E3E6EA}.mt:last-child{border:0;padding-bottom:0}
 .bar{height:10px;border-radius:5px;background:#E3E6EA;overflow:hidden;margin:10px 0}.bar i{display:block;width:61%;height:100%;background:var(--b)}
 .tabs{flex:none;height:76px;background:#fff;border-top:1px solid #E3E6EA;display:grid;grid-template-columns:repeat(4,1fr)}
@@ -112,12 +133,26 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div class="row"><button class="btn" style="background:#fff;color:var(--d)" data-soon="Звонок хозяину">Позвонить</button><button class="btn" style="background:var(--d)" data-soon="Маршрут на карте">Маршрут</button></div></div>
 <button class="card row" data-go="crew"><span><b style="font-size:18px">Кто сегодня пришёл?</b><small id="homeCrew"></small></span><span class="btn soft" style="line-height:48px" id="homeBtn"></span></button>
 <div class="quick" id="quick"></div>
-<div class="card"><div class="row"><b style="font-size:18px">Этапы работы</b><b id="pct" style="color:var(--d)"></b></div><div id="stages"></div></div>
-<div class="card"><b style="font-size:18px">Материалы на этот дом</b><div id="mats"></div></div>
+<div class="card"><div class="row"><b style="font-size:18px">Работы в этом доме</b><button class="btn soft" id="editHouse" style="height:44px;font-size:15px">Изменить</button></div><div id="stages"></div></div>
+<div class="card" id="matCard"><b style="font-size:18px">Материалы на этот дом</b><div id="mats"></div></div>
 <div class="card"><b style="font-size:18px">Деньги на этот дом</b><div class="bar"><i></i></div><div class="row"><span><small>Дал хозяин</small><b>350 000</b></span><span><small>Потрачено</small><b>214 000</b></span><span><small>Осталось</small><b>136 000 сом</b></span></div></div>
 <div class="card row"><span><small>Завтра</small><b>ул. Токтогула, 45</b><br><span id="nextText"></span></span><span style="text-align:right"><small>Предоплата</small><b style="color:#1E6B43">5 000 сом</b></span></div>
 </div>
-<nav class="tabs"><button aria-current="page"><svg class="i"><use href="#x-cal"/></svg>Сегодня</button><button id="tabObjBtn" data-soon="Мои дома"><svg class="i"><use href="#x-house"/></svg><span id="tabObj"></span></button><button data-go="crew"><svg class="i"><use href="#x-people"/></svg>Ученики</button><button data-soon="Деньги"><svg class="i"><use href="#x-wallet"/></svg>Деньги</button></nav>
+<nav class="tabs"><button aria-current="page"><svg class="i"><use href="#x-cal"/></svg>Сегодня</button><button data-soon="Мои дома"><svg class="i"><use href="#x-house"/></svg>Дома</button><button data-go="crew"><svg class="i"><use href="#x-people"/></svg>Ученики</button><button data-soon="Деньги"><svg class="i"><use href="#x-wallet"/></svg>Деньги</button></nav>
+</section>
+
+<section class="scr" id="client" hidden>
+<style>
+#need{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#need button{min-height:104px;border-radius:18px;background:#fff;border:2px solid transparent;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;line-height:1.2}
+#need svg{color:var(--b);width:30px;height:30px}
+#need [aria-pressed=true]{border-color:var(--b);background:var(--t)}
+</style>
+<div class="top"><span class="ic"></span><div class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-go="login" aria-label="Выйти"><svg class="i"><use href="#x-out"/></svg></button></div>
+<div class="body"><div><h1 style="font-size:26px;line-height:1.2" id="hello"></h1><small style="margin-top:4px;font-size:16px">Что вам нужно сделать?</small></div>
+<div id="need"></div>
+<button class="card row" id="toBuilder" style="min-height:64px"><span><b>Я сам строитель</b><small>Перейти к своей работе</small></span><svg class="i" style="transform:rotate(180deg)"><use href="#x-back"/></svg></button></div>
+<div class="foot"><button class="big main" id="findBtn">Найти мастера</button></div>
 </section>
 
 <section class="scr" id="crew" hidden>
@@ -172,6 +207,8 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 {
 const $ = (id) => document.getElementById(id);
 const ICONS = {
+  hammer: 'M4 9l5-5 7 3.500-3.500 3.500L9 8.500zM10.500 10l-1.500 1.500 8.500 8.500 2.500-2.500-8-8',
+  search: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500L20.500 20.500',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   roof: 'M2.5 13L12 5l9.500 8M5.500 13.500V19h13v-5.500M8 11.500l4-3.300 4 3.300',
   mono: 'M3.500 5h17v4h-17zM6 9v11M18 9v11M3 20h18M12 9v11',
@@ -205,7 +242,7 @@ $('quick').innerHTML = [['bill', 'Записать расход'], ['photo', 'Ф
   .map(([k, t]) => `<button data-soon="${t}">${icon(k)}${t}</button>`).join('');
 
 
-// key: [icon, title, what it covers, word for objects, today's job, tomorrow's job, calculator, stages, materials]
+// key: [icon, title, what it covers, -, today's job, tomorrow's job, -, stages, materials]
 const TRADES = {
   roof: ['roof', 'Крыши', 'Стропила, кровля, водостоки', 'Крыши', 'Укладка профнастила', 'Замер крыши', 'Расчёт кровли', ['Замер', 'Стропила', 'Обрешётка', 'Кровля', 'Водосток'], [['Профнастил', '120 м²'], ['Брус', '3 м³'], ['Саморезы', '900 шт']]],
   mono: ['mono', 'Монолит', 'Фундамент, колонны, перекрытия', 'Объекты', 'Заливка перекрытия', 'Вязка арматуры', 'Расчёт бетона', ['Опалубка', 'Арматура', 'Заливка', 'Набор прочности', 'Снятие опалубки'], [['Бетон', '18 м³'], ['Арматура', '1 200 кг'], ['Проволока', '25 кг']]],
@@ -213,45 +250,80 @@ const TRADES = {
   inside: ['roller', 'Внутренняя отделка', 'Штукатурка, плитка, обои, полы', 'Квартиры', 'Штукатурка стен', 'Стяжка пола', 'Расчёт отделки', ['Штукатурка', 'Стяжка', 'Шпаклёвка', 'Плитка', 'Покраска и обои'], [['Штукатурка', '40 мешков'], ['Плитка', '32 м²'], ['Краска', '20 л']]],
   electro: ['bolt', 'Электрика', 'Проводка, щиты, розетки', 'Объекты', 'Прокладка кабеля', 'Сборка щита', 'Расчёт кабеля', ['Схема', 'Штробы', 'Кабель', 'Щит', 'Розетки и свет'], [['Кабель', '300 м'], ['Розетки', '28 шт'], ['Автоматы', '12 шт']]],
   water: ['drop', 'Сантехника', 'Вода, отопление, канализация', 'Объекты', 'Разводка труб', 'Установка котла', 'Расчёт труб', ['Схема', 'Канализация', 'Вода', 'Отопление', 'Установка приборов'], [['Трубы', '90 м'], ['Фитинги', '64 шт'], ['Радиаторы', '8 шт']]],
-  front: ['wall', 'Фасад', 'Утепление, травертин, покраска', 'Фасады', 'Утепление стены', 'Покраска фасада', 'Расчёт фасада', ['Леса', 'Подготовка', 'Утепление', 'Штукатурка', 'Покраска'], [['Пенопласт', '140 м²'], ['Клей', '35 мешков'], ['Сетка', '150 м²']]],
-  full: ['key', 'Дом под ключ', 'Всё от фундамента до отделки', 'Дома', 'Кладка второго этажа', 'Встреча с кровельщиком', 'Смета дома', ['Фундамент', 'Стены', 'Крыша', 'Коммуникации', 'Отделка'], [['Цемент', '6 000 кг'], ['Кирпич', '18 000 шт'], ['Арматура', '2 500 кг']]]
+  front: ['wall', 'Фасад', 'Утепление, травертин, покраска', 'Фасады', 'Утепление стены', 'Покраска фасада', 'Расчёт фасада', ['Леса', 'Подготовка', 'Утепление', 'Штукатурка', 'Покраска'], [['Пенопласт', '140 м²'], ['Клей', '35 мешков'], ['Сетка', '150 м²']]]
 };
-let trade = null, picked = null, userName = '', done = [];
+const ALL = ['mono', 'brick', 'roof', 'front', 'electro', 'water', 'inside']; // order of work on site
+let role = 'builder', userName = '', registered = false;
+let mine = [];                          // works the builder does; empty = not chosen yet
+const houses = [{ works: [] }, { works: [] }]; // today's house, tomorrow's house
+const done = {};                        // stages of today's house, by work
+let mode = 'reg', picked = new Set();   // trade screen: 'reg' | 'mine' | 'house'
 
-$('trades').innerHTML = Object.entries(TRADES).map(([k, t]) => `<button data-trade="${k}" aria-pressed="false">${icon(t[0])}<span><b>${t[1]}</b><small>${t[2]}</small></span></button>`).join('');
-
+function choices() { return mode === 'house' && mine.length ? mine : ALL; }
+function openWorks(m) {
+  mode = m;
+  picked = new Set(m === 'house' ? houses[0].works : mine);
+  const house = m === 'house';
+  $('tradeTitle').textContent = { reg: 'Регистрация', mine: 'Мои виды работ', house: 'ул. Навои, 12' }[m];
+  $('tradeH').textContent = house ? 'Что делаете в этом доме?' : 'Что вы делаете?';
+  $('tradeP').textContent = house ? 'Этапы и материалы покажем только по этим работам' : 'Отметьте всё, что подходит';
+  $('tradeStep').style.display = $('tradeSkip').style.display = m === 'reg' ? '' : 'none';
+  $('trades').innerHTML = choices().map((k) => `<button data-trade="${k}">${icon(TRADES[k][0])}<span><b>${TRADES[k][1]}</b><small>${TRADES[k][2]}</small></span><i class="ck">${icon('check')}</i></button>`).join('');
+  drawPick();
+  show('trade');
+  $('trade').querySelector('.body').scrollTop = 0;
+}
 function drawPick() {
-  document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.trade === picked));
-  $('tradeOk').textContent = picked ? 'Готово' : 'Выберите направление';
-  $('tradeTitle').textContent = trade ? 'Моё направление' : 'Регистрация';
-  $('tradeStep').hidden = !!trade;
-  $('tradeStep').style.display = trade ? 'none' : '';
+  document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', picked.has(b.dataset.trade)));
+  const all = choices().every((k) => picked.has(k));
+  $('allWorks').textContent = all ? 'Снять все галочки' : mode === 'house' ? 'Отметить все' : 'Делаю всё, строю под ключ';
+  $('tradeOk').textContent = picked.size ? `Готово, выбрано ${picked.size}` : 'Отметьте хотя бы одно';
+}
+function saveWorks() {
+  const list = ALL.filter((k) => picked.has(k));
+  if (mode === 'house') houses[0].works = list;
+  else {
+    mine = list;
+    // Keep what the houses already have; give a fresh sample when nothing is left.
+    houses.forEach((h, i) => {
+      h.works = h.works.filter((k) => mine.includes(k));
+      if (!h.works.length) h.works = i ? mine.slice(-1) : mine.slice(0, 2);
+    });
+  }
+  enterBuilder();
+}
+function enterBuilder() {
+  registered = true;
+  drawHome();
+  show('home');
 }
 function drawStages() {
-  $('stages').innerHTML = TRADES[trade][7].map((t, i) => `<button class="st" data-stage="${i}" aria-pressed="${done[i]}"><i>${icon('check')}</i>${t}</button>`).join('');
-  $('pct').textContent = Math.round(done.filter(Boolean).length / done.length * 100) + '%';
+  const w = houses[0].works;
+  $('stages').innerHTML = w.length ? w.map((k, n) => {
+    done[k] ??= TRADES[k][7].map((_, i) => !n && i < 2);
+    const pct = Math.round(done[k].filter(Boolean).length / done[k].length * 100);
+    return `<div class="wk"><span>${TRADES[k][1]}</span><span>${pct}%</span></div>` + TRADES[k][7].map((t, i) => `<button class="st" data-stage="${k},${i}" aria-pressed="${done[k][i]}"><i>${icon('check')}</i>${t}</button>`).join('');
+  }).join('') : '<small style="margin-top:8px">Виды работ не выбраны. Нажмите «Изменить», и здесь появятся этапы.</small>';
 }
-function applyTrade() {
-  const [ic, title, , objects, job, next, calc, stages, mats] = TRADES[trade];
-  $('jobText').textContent = `${job}, хозяин Бакыт`;
-  $('nextText').textContent = next;
-  $('tabObj').textContent = objects;
-  $('tabObjBtn').dataset.soon = 'Мои ' + objects.toLowerCase();
-  $('mats').innerHTML = mats.map(([n, q]) => `<div class="mt"><span>${n}</span><b>${q}</b></div>`).join('');
+function drawHome() {
+  const [today, next] = houses.map((h) => h.works);
+  $('jobText').textContent = (today.length ? TRADES[today[0]][4] : 'Работа на доме') + ', хозяин Бакыт';
+  $('nextText').textContent = next.length ? TRADES[next[0]][5] : 'Осмотр дома';
+  $('matCard').hidden = !today.length;
+  $('mats').innerHTML = today.map((k) => TRADES[k][8].map(([n, q]) => `<div class="mt"><span>${n}</span><b>${q}</b></div>`).join('')).join('');
   $('ava').textContent = userName[0].toUpperCase();
   $('who').textContent = userName + ' уста';
-  $('whoTrade').textContent = title;
-  done = stages.map((_, i) => i < 2);
+  $('whoTrade').textContent = mine.length === ALL.length ? 'Строю под ключ' : mine.length ? mine.slice(0, 2).map((k) => TRADES[k][1]).join(', ') + (mine.length > 2 ? ` и ещё ${mine.length - 2}` : '') : 'Виды работ не выбраны';
   drawStages();
-  $('menuBody').innerHTML = `<button class="now soft" data-go="home" style="border-radius:16px;font-weight:800">${icon('cal')}Главный экран</button>` + [
-    [['house', 'Мои ' + objects.toLowerCase(), '3'], ['plan', 'План работ', ''], ['book', 'Брони и предоплаты', '2']],
-    [['calc', calc, '']],
-    [['people', 'Кто пришёл', 'сегодня', 'crew'], ['wallet', 'Зарплата и авансы', '']],
-    [['bill', 'Расходы и чеки', ''], ['photo', 'Фото работ', ''], ['report', 'Отчёт хозяину', '']],
-    [[ic, 'Моё направление', '', 'trade'], ['card', 'Тариф и оплата', ''], ['gear', 'Настройки', ''], ['help', 'Помощь', ''], ['out', 'Выйти', '', 'login']]
-  ].map((g) => `<div class="list">${g.map(([k, t, v, to]) => `<button ${to ? `data-go="${to}"` : `data-soon="${t}"`}>${icon(k)}<span>${t}</span><small>${v}</small></button>`).join('')}</div>`).join('');
   $('home').querySelector('.body').scrollTop = 0;
 }
+$('menuBody').innerHTML = `<button class="now soft" data-go="home" style="border-radius:16px;font-weight:800">${icon('cal')}Главный экран</button>` + [
+  [['house', 'Мои дома', '3'], ['plan', 'План работ', ''], ['book', 'Брони и предоплаты', '2']],
+  [['people', 'Кто пришёл', 'сегодня', 'crew'], ['wallet', 'Зарплата и авансы', '']],
+  [['bill', 'Расходы и чеки', ''], ['calc', 'Расчёт материалов', ''], ['photo', 'Фото работ', ''], ['report', 'Отчёт хозяину', '']],
+  [['hammer', 'Мои виды работ', '', 'mine'], ['search', 'Ищу строителя', '', 'client'], ['card', 'Тариф и оплата', ''], ['gear', 'Настройки', ''], ['help', 'Помощь', ''], ['out', 'Выйти', '', 'login']]
+].map((g) => `<div class="list">${g.map(([k, t, v, to]) => `<button ${to ? `data-go="${to}"` : `data-soon="${t}"`}>${icon(k)}<span>${t}</span><small>${v}</small></button>`).join('')}</div>`).join('');
+$('need').innerHTML = [['key', 'Дом под ключ'], ...ALL.map((k) => TRADES[k])].map(([ic, t]) => `<button data-need aria-pressed="false">${icon(ic)}${t}</button>`).join('');
 
 const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
 const OPTS = [['Пришёл', '#1E6B43', 1], ['Полдня', '#1F4E9E', .5], ['Не пришёл', '#A3231F', 0], ['Отпросился', '#4A525C', 0]];
@@ -280,14 +352,31 @@ function drawCrew() {
   $('homeBtn').textContent = n ? 'Изменить' : 'Отметить';
 }
 
+function show(id) {
+  for (const x of document.querySelectorAll('.scr')) if (x.id !== 'splash') x.hidden = x.id !== id;
+}
+function reset() {
+  registered = false;
+  mine = [];
+  houses.forEach((h) => { h.works = []; });
+  for (const k in done) delete done[k];
+  marks.fill(null);
+  drawCrew();
+  $('userName').value = userName = '';
+  document.querySelectorAll('[data-need]').forEach((b) => b.setAttribute('aria-pressed', false));
+}
 function go(id) {
-  if (id === 'login') { trade = picked = null; marks.fill(null); drawCrew(); }
-  if (id === 'trade') { picked = trade; drawPick(); }
-  for (const s of ['login', 'name', 'trade', 'home', 'crew', 'menu']) $(s).hidden = s !== id;
+  if (id === 'login') reset();
+  if (id === 'mine') return openWorks('mine');
+  if (id === 'client') $('hello').textContent = `Здравствуйте, ${userName}!`;
+  show(id);
 }
 let toastTimer, splashTimer;
 function soon(name) {
-  $('toast').textContent = `«${name}»: этот экран ещё не нарисован`;
+  say(`«${name}»: этот экран ещё не нарисован`);
+}
+function say(text) {
+  $('toast').textContent = text;
   $('toast').style.opacity = 1;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { $('toast').style.opacity = 0; }, 2200);
@@ -313,17 +402,29 @@ document.addEventListener('click', (e) => {
   else if (b.dataset.soon) soon(b.dataset.soon);
   else if (b.dataset.mark) { const [i, j] = b.dataset.mark.split(',').map(Number); marks[i] = marks[i] === j ? null : j; drawCrew(); }
   else if (b.id === 'all') { marks.fill(0); drawCrew(); }
-  else if (b.dataset.trade) { picked = b.dataset.trade; drawPick(); }
-  else if (b.dataset.stage) { done[b.dataset.stage] = !done[b.dataset.stage]; drawStages(); }
-  else if (b.id === 'tradeBack') go(trade ? 'menu' : 'name');
-  else if (b.id === 'tradeOk' && picked) { if (picked !== trade) { trade = picked; applyTrade(); } go('home'); }
+  else if (b.dataset.role) {
+    role = b.dataset.role;
+    $('nameHint').textContent = role === 'builder' ? 'Это имя увидят хозяева домов в отчёте' : 'Так к вам обратится мастер';
+    $('step3').style.display = role === 'builder' ? '' : 'none';
+    show('name');
+  }
+  else if (b.dataset.trade) { const k = b.dataset.trade; picked.has(k) ? picked.delete(k) : picked.add(k); drawPick(); }
+  else if (b.dataset.stage) { const [k, i] = b.dataset.stage.split(','); done[k][i] = !done[k][i]; drawStages(); }
+  else if (b.dataset.need !== undefined) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  else if (b.id === 'allWorks') { const c = choices(); picked = new Set(c.every((k) => picked.has(k)) ? [] : c); drawPick(); }
+  else if (b.id === 'tradeOk') { if (picked.size) saveWorks(); else say('Отметьте хотя бы один вид работ'); }
+  else if (b.id === 'tradeSkip') enterBuilder();
+  else if (b.id === 'tradeBack') show({ reg: 'name', mine: 'menu', house: 'home' }[mode]);
+  else if (b.id === 'editHouse') openWorks('house');
+  else if (b.id === 'toBuilder') registered ? show('home') : openWorks('reg');
+  else if (b.id === 'findBtn') say('Поиск ещё не открыт: сначала собираем мастеров');
   else if (b.id === 'again') showSplash();
 });
 $('nameForm').addEventListener('submit', (e) => {
   e.preventDefault();
   userName = $('userName').value.trim();
   $('nameErr').textContent = userName ? '' : 'Напишите своё имя';
-  if (userName) go('trade'); else $('userName').focus();
+  if (userName) role === 'builder' ? openWorks('reg') : go('client'); else $('userName').focus();
 });
 $('userName').addEventListener('input', () => { $('nameErr').textContent = ''; });
 drawCrew();
