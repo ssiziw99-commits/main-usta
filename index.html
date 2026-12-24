@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <title>main usta — просмотр</title>
 <meta name="claude:search" content="Нажимаемый просмотр мобильного приложения main usta для строителя. Показывает заставку с молотком, регистрацию с выбором роли (строитель или заказчик) и видов работ, главный экран с этапами по каждому виду работ, меню и отметку учеников. Данные придуманы для примера и не сохраняются.">
+<meta name="theme-color" content="#1D4FA3">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--b:#B4451F;--d:#96370F;--l:#EE8A5B;--t:#FBE6DB;--ink:#1B1F24;--mut:#5B636D;--bg:#F2F3F5}
+:root{color-scheme:light;--b:#1D4FA3;--d:#153C7E;--l:#6FA3EE;--t:#E1EBFA;--ink:#1B1F24;--mut:#5B636D;--bg:#F2F3F5}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#E2D5CD;color:var(--ink);font:500 16px/1.35 Manrope,system-ui,sans-serif}
+body{margin:0;background:#D3DCE8;color:var(--ink);font:500 16px/1.35 Manrope,system-ui,sans-serif}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
-:focus-visible{outline:3px solid #1F4E9E;outline-offset:2px}
+:focus-visible{outline:3px solid #1B1F24;outline-offset:2px}
 b,h1,h2{font-weight:800;margin:0}
 small{font-size:15px;color:var(--mut);display:block}
 .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 0}
@@ -37,8 +38,8 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="arc" viewBox="0 0 100 100"><path transform="scale(1.5625)" d="M37.21 2.46A30 30 0 0 1 61.54 26.79L49.97 28.83A18.25 18.25 0 0 0 35.17 14.03Z"/></symbol>
-<symbol id="ham" viewBox="0 0 100 100"><g transform="rotate(35 50 50) translate(6 6) scale(.88)"><rect x="43.5" y="40" width="7" height="31" rx="3" fill="#EE8A5B"/><rect x="32.5" y="30" width="7.5" height="15" rx="1.8" fill="#B4451F"/><path d="M39 32.5H55C62 32.5 67 36 69 43C64 40 60 41 55 42.5H39Z" fill="#B4451F"/></g></symbol>
-<symbol id="logo" viewBox="0 0 100 100"><use href="#arc" fill="#EE8A5B"/><g fill="#B4451F"><use href="#arc" transform="rotate(90 50 50)"/><use href="#arc" transform="rotate(180 50 50)"/><use href="#arc" transform="rotate(270 50 50)"/></g><use href="#ham"/></symbol>
+<symbol id="ham" viewBox="0 0 100 100"><g transform="rotate(35 50 50) translate(6 6) scale(.88)"><rect x="43.5" y="40" width="7" height="31" rx="3" fill="#6FA3EE"/><rect x="32.5" y="30" width="7.5" height="15" rx="1.8" fill="#1D4FA3"/><path d="M39 32.5H55C62 32.5 67 36 69 43C64 40 60 41 55 42.5H39Z" fill="#1D4FA3"/></g></symbol>
+<symbol id="logo" viewBox="0 0 100 100"><use href="#arc" fill="#6FA3EE"/><g fill="#1D4FA3"><use href="#arc" transform="rotate(90 50 50)"/><use href="#arc" transform="rotate(180 50 50)"/><use href="#arc" transform="rotate(270 50 50)"/></g><use href="#ham"/></symbol>
 </svg>
 <div class="wrap">
 <main class="phone">
@@ -194,7 +195,7 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @keyframes rip{0%{opacity:.35;transform:scale(.5)}100%{opacity:0;transform:scale(1.9)}}
 @keyframes word{from{opacity:0;transform:translateY(16px)}}
 </style>
-<div class="mark"><div class="rip"></div><svg width="148" height="148" viewBox="0 0 100 100" role="img" aria-label="Логотип main usta"><g class="ring"><g class="seg"><use href="#arc" width="100" height="100" fill="#EE8A5B"/></g><g class="seg" style="animation-delay:.1s"><use href="#arc" width="100" height="100" fill="#B4451F" transform="rotate(90 50 50)"/></g><g class="seg" style="animation-delay:.2s"><use href="#arc" width="100" height="100" fill="#B4451F" transform="rotate(180 50 50)"/></g><g class="seg" style="animation-delay:.3s"><use href="#arc" width="100" height="100" fill="#B4451F" transform="rotate(270 50 50)"/></g></g><g class="ham"><use href="#ham" width="100" height="100"/></g></svg></div>
+<div class="mark"><div class="rip"></div><svg width="148" height="148" viewBox="0 0 100 100" role="img" aria-label="Логотип main usta"><g class="ring"><g class="seg"><use href="#arc" width="100" height="100" fill="#6FA3EE"/></g><g class="seg" style="animation-delay:.1s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(90 50 50)"/></g><g class="seg" style="animation-delay:.2s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(180 50 50)"/></g><g class="seg" style="animation-delay:.3s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(270 50 50)"/></g></g><g class="ham"><use href="#ham" width="100" height="100"/></g></svg></div>
 <div class="word"><div style="font-size:38px;line-height:1.2"><b>main</b> usta</div><span style="color:var(--mut)">Вся стройка в одном телефоне</span></div>
 <div style="position:absolute;bottom:48px;font-size:14px;color:var(--mut);letter-spacing:1px">от MifCode</div>
 </section>
@@ -326,7 +327,7 @@ $('menuBody').innerHTML = `<button class="now soft" data-go="home" style="border
 $('need').innerHTML = [['key', 'Дом под ключ'], ...ALL.map((k) => TRADES[k])].map(([ic, t]) => `<button data-need aria-pressed="false">${icon(ic)}${t}</button>`).join('');
 
 const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
-const OPTS = [['Пришёл', '#1E6B43', 1], ['Полдня', '#1F4E9E', .5], ['Не пришёл', '#A3231F', 0], ['Отпросился', '#4A525C', 0]];
+const OPTS = [['Пришёл', '#1E6B43', 1], ['Полдня', '#6B3FA0', .5], ['Не пришёл', '#A3231F', 0], ['Отпросился', '#4A525C', 0]];
 const marks = CREW.map(() => null);
 const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0сом';
 
