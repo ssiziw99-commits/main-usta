@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>main usta — «Другое» с логотипом, как в main ordo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1E5BB8;--s:#EBF0F9;--l:#E3ECED;--m:#3F5F64}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#D3E0F5;color:#13201F;font:500 15px/1.35 Manrope,system-ui,sans-serif;padding:28px 16px 60px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px}h2{display:flex;align-items:center;gap:12px;font-size:22px;line-height:1.2;margin:0 0 8px}h2 i{font-style:normal;width:44px;height:44px;border-radius:14px;background:var(--b);color:#fff;display:grid;place-items:center;flex:none}
+main{max-width:1080px;margin:auto}.lead{font-size:17px;margin:0;max-width:760px}.d0{font-size:16px;margin:0 0 16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:44px 24px;margin-top:36px}section>div.ph{margin:0 auto}
+.ph{position:relative;width:min(328px,100%);height:700px;border-radius:42px;overflow:hidden;background:#fff;box-shadow:0 0 0 8px #13201F,0 30px 50px -20px rgba(16,40,100,.6)}
+.sc{position:absolute;top:0;width:100%;height:130px;object-fit:cover;object-position:50% 62%}
+.sh{position:absolute;inset:100px 0 0;background:#fff;border-radius:28px 28px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.in{flex:1;overflow-y:auto;padding:18px 16px 12px;scrollbar-width:none}h3{font-size:22px;line-height:1.2;margin:0 0 12px}
+.ft{padding:10px 16px 16px;border-top:1px solid var(--l)}.ft span{display:flex;height:52px;border-radius:18px;background:var(--b);color:#fff;font-weight:800;font-size:17px;align-items:center;justify-content:center}
+svg.k{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.bx{display:grid;place-items:center;background:var(--s);color:var(--b);flex:none;width:var(--z);height:var(--z);border-radius:calc(var(--z)*.26)}.bx svg{width:60%;height:60%}.pop svg{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}
+.row{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--l);border-radius:18px;padding:8px 12px;margin-bottom:8px;font-weight:800;font-size:16px;line-height:1.2;transition:background-color .18s,border-color .18s}.row>b{flex:1}.row[aria-pressed=true]{border-color:var(--b);background:var(--s)}.row[aria-pressed=true] .bx{background:#fff}
+.ok{width:24px;height:24px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;opacity:0;flex:none}.ok svg{width:15px;height:15px;stroke-width:3.4}[aria-pressed=true]>.ok{opacity:1}
+label{display:block;font-weight:700;font-size:14px;color:var(--m);margin:14px 0 6px 4px}
+.f{display:flex;align-items:center;gap:10px;border:2px solid var(--b);border-radius:16px;padding:7px 10px 7px 8px;background:#fff}.f textarea{flex:1;border:0;outline:0;resize:none;background:none;font:700 16px/1.3 Manrope,system-ui,sans-serif;color:inherit;height:44px;padding:0;display:block}.f textarea.one{padding-top:11px}.f textarea::placeholder{color:#5B7579;font-weight:500}.f:focus-within{box-shadow:0 0 0 4px var(--s)}
+.st{font-size:14px;color:var(--m);margin:8px 0 0 4px;min-height:40px}.st b{color:#13201F;font-size:16px}.st button{color:var(--b);font-weight:700;padding:8px 4px}
+.big{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;padding:18px 0 16px}.big>div{width:128px}.big .bx{--z:112px;margin:0 auto 10px}.big.n2 .bx{--z:88px}.big b{font-size:19px;line-height:1.2;display:block}.big.n1 b{font-size:24px}.big.n1>div{width:100%}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:9px}.c{position:relative;border:2px solid var(--l);border-radius:18px;padding:10px 11px;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;font-weight:800;font-size:14.5px;line-height:1.2;transition:background-color .18s,border-color .18s}.c[aria-pressed=true]{border-color:var(--b);background:var(--s)}.c[aria-pressed=true] .bx{background:#fff}.c .ok{position:absolute;right:10px;top:10px}.extra{margin-top:9px}.c.new{color:inherit;animation:nw .35s cubic-bezier(.3,1.3,.5,1)}@keyframes nw{from{transform:scale(.8);opacity:0}}
+.pk{position:absolute;inset:0;background:#fff;padding:18px 12px;overflow-y:auto;z-index:3}.pk h3{padding:0 4px;display:flex;justify-content:space-between;gap:8px;font-size:19px}.pk h3 button{color:var(--b);font-size:15px;padding:4px 8px}.pk>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.pk>div button{display:grid;justify-items:center;align-content:start;gap:5px;text-align:center;font-size:11.5px;line-height:1.15;padding:9px 1px;border-radius:12px;font-weight:600;overflow-wrap:anywhere}.pk svg{width:28px;height:28px;color:var(--b)}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.try button{background:#fff;border-radius:14px;padding:11px 15px;font-weight:700}.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.all div{background:#fff;border-radius:18px;padding:14px 6px;text-align:center;font-weight:700;font-size:13px;line-height:1.2}.all .bx{--z:52px;margin:0 auto 8px}
+:focus-visible{outline:3px solid #13201F;outline-offset:2px}.f textarea:focus-visible{outline:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>«Другое» с логотипом, как в main ordo</h1>
+<p class="lead">Это можно пробовать: нажмите на любое поле «Другое» и напишите, что вы делаете. Логотип меняется, пока вы пишете.</p>
+<div class="try" id="try"></div>
+<div class="cols">
+<section><h2><i>1</i>Точно как в main ordo</h2><p class="d0">Логотип маленький, прямо в поле.</p><div class="ph" data-v="1"></div></section>
+<section><h2><i>2</i>Большой логотип</h2><p class="d0">«Другое» открывает своё окно, логотип крупно над полем.</p><div class="ph" data-v="2"></div></section>
+<section><h2><i>3</i>Новая карточка</h2><p class="d0">Под полем сама появляется карточка, уже отмеченная.</p><div class="ph" data-v="3"></div></section>
+</div>
+<h2 style="margin-top:48px">Все логотипы</h2><p class="d0">Их можно добавлять ещё.</p><div class="all" id="all"></div>
+</main>
+<script>
+const W = {
+  full: ['Всё под ключ', '<path d="M3 11.5L12 4l9 7.5M5.500 9.500V20.500h13V9.500"/><circle cx="10.200" cy="14.500" r="1.800"/><path d="M12 14.500h4.200M15 14.500v1.800"/>', '', 'под ключ|строю дом|дома строю|дом строю|строим дом|строю все|делаю все|все делаю|үй кур|уй қур|uy qur'],
+  roof: ['Крыша', '<path d="M2.500 13.500L12 5l9.500 8.500M6 10.500V8M5.500 16.500L12 10.700l6.500 5.800M8.500 19.500L12 16.300l3.500 3.200"/>', 'крыш кровл кровел стропил черепиц профнастил шифер водосток чатыр том= томни= томлар tom= tomlar'],
+  inside: ['Внутренняя отделка', '<path d="M4 4h13v5H4zM17 6.500h3v5h-8V15M10.500 15h3v6h-3z"/>', 'отделк отделыва ремонт гипсокартон потолок потолк натяжн пардоз жасалга pardoz'],
+  electro: ['Электрика', '<path d="M13 2.500L5 13.500h6L10 21.500l8.500-11.500h-6z"/>', 'электр проводк розетк выключател щит= щиты= щиток свет= люстр кабел провод= провода= симлар elektr'],
+  brick: ['Кладка', '<path d="M3 5h18v14H3zM3 9.700h18M3 14.300h18M12 5v4.700M7.500 9.700v4.600M16.500 9.700v4.600M12 14.300V19"/>', 'кирпич кладк каменщик газоблок пеноблок шлакоблок блок кыш гишт gisht g\'isht', 'поднимаю стен|стены подним|дубал тур|девор кур'],
+  mono: ['Монолит', '<path d="M3 4.500h18v3.500H3zM3 17h18v3.500H3zM6 8v9M9 8v9M15 8v9M18 8v9"/>', 'монолит фундамент бетон опалубк арматур колонн перекрыт плита= заливк заливаю пайдубал пойдевор устун poydevor'],
+  front: ['Фасад', '<path d="M5 21V3.500h14V21M3 21h18M8.500 7.500h2M13.500 7.500h2M8.500 11.500h2M13.500 11.500h2M10 21v-5h4v5"/>', 'фасад травертин утепл сайдинг короед пеноплекс fasad'],
+  water: ['Сантехника', '<path d="M3 8.500h9a5 5 0 0 1 5 5v1.500h-4.500v-1a1.500 1.500 0 0 0-1.500-1.500H3zM8 8.500V5M5 4.500h6M14.800 18v.01M14.800 21v.01"/>', 'сантех труб кран= краны= унитаз водопровод канализ раковин ванна= ванны= ванну= смесител душ= вода= воду= суу= сув= santex'],
+  heat: ['Отопление', '<path d="M4 9.500h16M4 18h16M5 7.500V20M9 7.500V20M15 7.500V20M19 7.500V20M9 4.500c1-1 1-1.500 0-2.500M15 4.500c1-1 1-1.500 0-2.500"/>', 'отоплен отопит котел котл радиатор батаре бойлер жылыту иситиш', 'теплый пол|теплые пол|теплых пол'],
+  plaster: ['Штукатурка', '<path d="M3 16.500L16.500 3l4.500 4.500L7.500 21zM8.500 8l-4-4M4.500 4L2.500 6"/>', 'штукатур шпакл шпатл шыба сувок suvoq'],
+  paint: ['Покраска', '<path d="M5 9.500h11V20a1.500 1.500 0 0 1-1.500 1.500h-8A1.500 1.500 0 0 1 5 20zM5.500 9.500a5 5 0 0 1 10 0M5 13.500h3v3h3v-3h5M19.500 3l-1.500 8"/>', 'крашу красим красить краск покраск покраш маляр боек боем буяш буяй boyoq'],
+  paper: ['Обои', '<path d="M7 5.500V21h11V5.500M7 5.500a2.500 2.500 0 1 0-5 0 2.500 2.500 0 0 0 2.500 2.500H7M4.500 3H15.500A2.500 2.500 0 0 1 18 5.500M12.500 10v.01M10 13.500v.01M15 13.500v.01M12.500 17v.01"/>', 'обои обоев обоя обой oboy'],
+  tile: ['Плитка', '<path d="M3.500 3.500h17v17h-17zM12 3.500v17M3.500 12h17M5.800 8L8 5.800M14.300 16.500l2.200-2.200"/>', 'плитк плиточ кафел керамогранит kafel'],
+  floor: ['Полы', '<path d="M2.500 18L7 6h10l4.500 12zM12 6v12M4.700 12h14.600M8.500 12L7 18M15.500 6l1 6"/>', 'пол= полы= пола= полов= ламинат паркет стяжк линолеум laminat'],
+  window: ['Окна', '<path d="M4.500 3.500h15v15h-15zM12 3.500v15M4.500 10h15M3 21h18"/>', 'окно окна окон окошк стеклопакет балкон терезе дераза deraza'],
+  door: ['Двери', '<path d="M6 21V3h12v18M3.500 21h17M15 12v1"/>', 'двер эшик eshik'],
+  weld: ['Сварка', '<path d="M3.500 4.500h17v7c0 5-3.500 9-8.500 9s-8.500-4-8.500-9zM7 8.500h10v4H7zM10 16.500h4"/>', 'сварк сварщ сварив варю= ворота навес решетк металлоконстр ширет пайванд дарбаза payvand'],
+  fence: ['Забор', '<path d="M4 21V7l2-3 2 3v14zM10 21V7l2-3 2 3v14zM16 21V7l2-3 2 3v14zM2 11h2M8 11h2M14 11h2M20 11h2M2 17h2M8 17h2M14 17h2M20 17h2"/>', 'забор огражд', 'короо тос'],
+  wood: ['Дерево и мебель', '<path d="M2.500 7.500L17 14.500l4.500-1V9L4 4.500zM5 9l.5 2 1.700-1 .5 2.100 1.800-1 .5 2.100 1.700-1 .5 2"/><path d="M5 20h14"/>', 'плотник столяр дерев мебел шкаф беседк жыгач егоч yogoch'],
+  pave: ['Брусчатка', '<path d="M2.500 6h8v5h-8zM13.500 6h8v5h-8zM8 13.500h8v5H8zM2.500 13.500h3v5h-3M21.500 13.500h-3v5h3"/>', 'брусчат асфальт тротуар бордюр'],
+  dig: ['Земляные работы', '<path d="M2.500 17.500h10v3h-10zM3.500 17.500v-6h5l1.500 3v3M7 11.500L13 4l6 5.500M19 9.500v4M16 13.500h6a4 4 0 0 1-4 4z"/>', 'копаю копаем экскаватор котлован транше яма= яму= ямы= скважин колодец колодц'],
+  plan: ['Проект и чертёж', '<path d="M3 20.500V5l15.500 15.500zM7 16.500v-3.500l3.500 3.500zM14 4l6 6M14 4l2-1.500 5.500 5.500L20 10"/>', 'проект чертеж черчу чертим архитектор дизайн'],
+  demo: ['Демонтаж', '<path d="M4 9.500L9.500 4l6.500 3-4.500 4.500L9.500 9.500 6.500 12zM11 10.500l8.500 9M3 20.500h6M5 17h2"/>', 'демонтаж сношу ломаю сносим'],
+  other: ['Другое', '<path d="M12 2.500l8.500 4.500v10L12 21.500 3.500 17V7z"/><path d="M3.500 7L12 11.500 20.500 7M12 11.500v10"/>', ''],
+};
+// Kyrgyz and Uzbek letters are folded, so a word is understood with or without the special letters.
+const norm = (s) => s.toLowerCase().replace(/[ёқғҳўүөңʻ’`]/g, (c) => ({ ё: 'е', қ: 'к', ғ: 'г', ҳ: 'х', ў: 'у', ү: 'у', ө: 'о', ң: 'н' }[c] ?? "'"));
+const RULES = Object.entries(W).map(([k, [, , words, phrases]]) => [k, norm(words).split(' ').filter(Boolean), phrases ? norm(phrases).split('|') : []]);
+// One wrong, missing or extra letter is forgiven in long words.
+function near(a, b) {
+  if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+function hit(word, stem) {
+  if (stem.endsWith('=')) return word === stem.slice(0, -1);
+  if (stem === 'кыш' && /^кыш(ы|к)/.test(word)) return false;   // «winter»
+  if (word.startsWith(stem)) return true;
+  return stem.length > 5 && [0, 1, -1].some((d) => word.length >= stem.length + d && near(word.slice(0, stem.length + d), stem));
+}
+function understand(text) {
+  const n = norm(text), words = n.split(/[^a-zа-яіһ']+/).filter(Boolean), found = [];
+  const add = (k, at) => { if (!found.some((x) => x[0] === k)) found.push([k, at]); };
+  for (const [k, stems, phrases] of RULES) {
+    const i = words.findIndex((w) => stems.some((s) => hit(w, s)));
+    if (i >= 0) add(k, i);
+    else if (phrases.some((p) => n.includes(p))) add(k, 99);
+  }
+  // A warm floor is heating, not flooring.
+  const heat = /тепл(ый|ые|ых) пол/.test(n);
+  let r = found.sort((a, b) => a[1] - b[1]).map((x) => x[0]).filter((k) => !(heat && k === 'floor'));
+  // The word still being typed: «кирп» → masonry.
+  const last = words.at(-1);
+  if (!r.length && last?.length > 2 && !/[\s.,!]$/.test(text)) {
+    const g = RULES.find(([, stems]) => stems.some((s) => !s.endsWith('=') && s.startsWith(last)));
+    if (g) r = [g[0]];
+  }
+  return r.slice(0, 4);
+}
+const svg = (k) => `<svg class="k" viewBox="0 0 24 24" aria-hidden="true">${W[k][1]}</svg>`;
+const bx = (k, z, c = '') => `<span class="bx ${c}" style="--z:${z}px">${svg(k)}</span>`;
+const OK = '<span class="ok"><svg class="k" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>';
+const BASE = ['full', 'roof', 'inside', 'electro'], NAME = { full: 'Делаю всё, строю под ключ' };
+const nm = (k) => NAME[k] ?? W[k][0];
+
+const phones = [...document.querySelectorAll('.ph')].map((el) => {
+  const v = el.dataset.v, on = new Set(['roof']);
+  let own = null, shown = '';
+  const field = `<label for="t${v}">Другое</label><div class="f">${v === '2' ? '' : `<span class="ic">${bx('other', 40)}</span>`}<textarea id="t${v}" rows="2" placeholder="Напишите, что вы делаете"></textarea></div>${v === '3' ? '<div class="g extra"></div>' : ''}`;
+  el.innerHTML = `<img class="sc" src="../img/house-5.jpg" alt=""><div class="sh"><div class="in"><h3>Что вы делаете?</h3><div class="list ${v === '1' ? '' : 'g'}"></div>${v === '2' ? '<div class="big"></div>' : ''}${field}<div class="st" aria-live="polite"></div></div><div class="ft"><span></span></div></div>`;
+  const q = (s) => el.querySelector(s), ta = q('textarea');
+  if (v === '2') q('.list').style.display = 'none';
+  const works = () => own ?? understand(ta.value);
+  const card = (k, extra) => `<button class="${v === '1' ? 'row' : 'c'} ${extra ? 'new' : ''}" ${extra ? 'disabled' : `data-k="${k}"`} aria-pressed="${extra || on.has(k)}">${bx(k, v === '1' ? 42 : 36)}<b>${nm(k)}</b>${OK}</button>`;
+  function list(extra = []) { q('.list').innerHTML = BASE.map((k) => card(k)).join(''); if (v === '3') q('.extra').innerHTML = extra.map((k) => card(k, true)).join(''); }
+  function draw() {
+    const r = works(), key = r.join(), fresh = key !== shown, text = ta.value.trim();
+    shown = key;
+    const extra = r.filter((k) => !BASE.includes(k));
+    if (v === '3' && fresh) { list(extra); r.filter((k) => BASE.includes(k)).forEach((k) => q(`[data-k=${k}]`).setAttribute('aria-pressed', true)); }
+    if (q('.ic') && fresh) q('.ic').innerHTML = bx(r[0] ?? 'other', 40, 'pop');
+    if (v === '2' && (fresh || !q('.big').innerHTML)) {
+      q('.big').className = `big ${r.length > 1 ? 'n2' : 'n1'}`;
+      q('.big').innerHTML = (r.length ? r : ['other']).map((k) => `<div>${bx(k, 112, 'pop').replace('style="--z:112px"', '')}<b>${r.length ? nm(k) : 'Другое'}</b></div>`).join('');
+    }
+    q('.st').innerHTML = r.length ? `${v === '1' ? `<b>${r.map(nm).join(', ')}</b><br>` : ''}Подобрано по словам ·<button data-pick>Изменить</button>`
+      : text.length > 9 ? 'Пока не понял. Напишите подробнее или<button data-pick>выберите сами</button>' : 'Своими словами, например: ставлю кирпичи';
+    ta.classList.toggle('one', ta.value.length < 24);
+    q('.ft span').textContent = `Готово (${new Set([...(v === '2' ? [] : on), ...r]).size})`;
+  }
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), d = b?.dataset;
+    if (!b) return;
+    if (d.k) { on.has(d.k) ? on.delete(d.k) : on.add(d.k); b.setAttribute('aria-pressed', on.has(d.k)); draw(); }
+    else if ('pick' in d) {
+      stop();
+      const p = document.createElement('div');
+      p.className = 'pk';
+      p.innerHTML = `<h3>Выберите логотип<button data-close>Закрыть</button></h3><div>${Object.keys(W).filter((k) => k !== 'other').map((k) => `<button data-own="${k}">${svg(k)}${W[k][0]}</button>`).join('')}</div>`;
+      q('.sh').append(p);
+    } else if (d.own) { own = [d.own]; q('.pk').remove(); draw(); }
+    else if ('close' in d) q('.pk').remove();
+  });
+  ta.addEventListener('focus', () => { if (timer) { stop(); set(''); } });
+  ta.addEventListener('input', () => { own = null; draw(); });
+  list();
+  draw();
+  return { set(t) { own = null; ta.value = t; draw(); } };
+});
+const set = (t) => phones.forEach((p) => p.set(t));
+const SAY = ['Я ставлю кирпичи', 'Провожу трубы', 'Клею обои и кладу плитку', 'Ставлю окна', 'Варю ворота', 'Мен кыш тизем'];
+let timer = 0;
+const stop = () => { clearTimeout(timer); timer = 0; };
+function play(i, loop) {
+  stop();
+  const s = SAY[i];
+  let n = 0;
+  const step = () => {
+    set(s.slice(0, ++n));
+    timer = n < s.length ? setTimeout(step, 95) : loop ? setTimeout(() => play((i + 1) % SAY.length, true), 2600) : 0;
+  };
+  step();
+}
+document.getElementById('try').innerHTML = SAY.map((s, i) => `<button data-i="${i}">${s}</button>`).join('');
+document.getElementById('try').addEventListener('click', (e) => { const i = e.target.dataset.i; if (i) play(+i, false); });
+document.getElementById('all').innerHTML = Object.keys(W).filter((k) => k !== 'other').map((k) => `<div>${bx(k, 52)}${W[k][0]}</div>`).join('');
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) set(SAY[0]); else play(0, true);
+</script></body></html>
