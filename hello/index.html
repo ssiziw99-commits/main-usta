@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>main usta — 4 варианта приветствия</title>
+<meta name="claude:search" content="Четыре анимированных варианта экрана приветствия для приложения main usta. Каждый показан на экране телефона, движение можно повторить кнопкой.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#DCE7F8;color:#10192B;font:500 16px/1.4 Manrope,system-ui,sans-serif;padding:28px 16px 48px}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.8px;margin:0 auto 6px;max-width:1280px}
+.lead{max-width:1280px;margin:0 auto 26px;font-size:17px}
+.grid{max-width:1280px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:36px 24px}
+.v{display:flex;flex-direction:column;align-items:center;gap:14px}
+.v h2{font-size:21px;margin:0;width:270px;line-height:1.2}.v p{margin:0;width:270px;min-height:66px}
+.v button{width:270px;height:48px;border:0;border-radius:16px;background:#1F5BD0;color:#fff;font:800 16px Manrope,sans-serif;cursor:pointer}.v button:focus-visible{outline:3px solid #10192B;outline-offset:3px}
+.ph{position:relative;width:270px;height:585px;border-radius:36px;overflow:hidden;background:#10192B;color:#fff;box-shadow:0 0 0 8px #10192B,0 30px 50px -20px rgba(16,40,100,.6)}
+.ph *{animation-fill-mode:both}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zoom{position:absolute;inset:0;transform-origin:52% 53%;transform:scale(1.42)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,42,0) 58%,rgba(6,16,42,.88) 80%,#06102A)}
+.txt{position:absolute;left:20px;right:20px;bottom:44px;text-align:center}
+.txt small{display:block;font-size:15px;font-weight:600;color:#DDE8FB}.txt b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.8px;font-weight:800;margin-top:4px}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes fade{from{opacity:0}}
+/* 1 */
+.a .zoom{animation:za 6s cubic-bezier(.2,.6,.2,1)}@keyframes za{from{transform:scale(1.05)}}
+.a .night{animation:fade 2s 1s ease-in-out}.a small{animation:up .8s 2.300s}.a b{animation:up .9s 2.550s cubic-bezier(.2,.8,.2,1)}
+.line{height:2px;width:120px;margin:14px auto 0;background:#FFC48A;border-radius:2px;animation:ln 1s 3s cubic-bezier(.2,.8,.2,1)}@keyframes ln{from{width:0}}
+/* 2 */
+.b .g{animation:rise .75s cubic-bezier(.5,.05,.2,1)}@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.b .zoom{animation:zb 5.500s cubic-bezier(.3,.3,.2,1)}@keyframes zb{from{transform:scale(1.15)}}
+.pc{position:absolute;left:20px;right:20px;bottom:128px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;animation:out .4s 4s forwards}.pc i{display:block;height:100%;background:#fff;border-radius:3px;animation:w 3.700s .2s cubic-bezier(.4,.1,.3,1)}@keyframes w{from{width:0}}@keyframes out{to{opacity:0}}
+.b small{animation:up .7s 3.900s}.b b{animation:up .8s 4.100s cubic-bezier(.2,.8,.2,1)}
+/* 3 */
+.c .full{filter:blur(5px) brightness(.62) saturate(.9);transform:scale(1.5);animation:fade 1s}
+.plate{position:absolute;left:22px;right:22px;top:178px;padding:30px 18px 28px;border-radius:14px;text-align:center;color:#1D2736;overflow:hidden;background:linear-gradient(115deg,#AEB6C1,#EEF1F5 28%,#C2C9D2 52%,#F4F6F8 76%,#A9B1BC);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(20,30,45,.25),0 24px 44px -10px rgba(0,0,0,.75);animation:pl 1s .3s cubic-bezier(.2,1.250,.4,1)}@keyframes pl{from{opacity:0;transform:translateY(-90px) scale(1.12)}}
+.plate::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.95) 50%,transparent 56%);animation:sh 1.500s 1.700s ease-in-out;transform:translateX(75%)}@keyframes sh{from{transform:translateX(-75%)}}
+.plate svg{width:62px;height:62px}.plate small{display:block;margin-top:14px;font-size:14px;font-weight:700;color:#333F51}.plate b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.6px;text-shadow:0 1px 0 #fff;margin-top:3px}
+.plate i{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#76808E 70%)}
+.c .txt{animation:up .8s 2.500s}
+/* 4 */
+.d{background:linear-gradient(165deg,#2C6BE0,#0D2C74)}
+.cord{position:absolute;left:50%;top:0;width:18px;height:132px;margin-left:-9px;background:linear-gradient(90deg,#0B2154,#1B429A 50%,#0B2154)}
+.hang{position:absolute;inset:0;transform-origin:50% -60px;animation:dr 1.900s cubic-bezier(.25,1.200,.4,1)}@keyframes dr{0%{transform:translateY(-560px) rotate(-7deg)}55%{transform:translateY(0) rotate(4deg)}78%{transform:rotate(-2deg)}100%{transform:none}}
+.clip{position:absolute;left:50%;top:124px;width:38px;height:24px;margin-left:-19px;border-radius:7px;background:linear-gradient(180deg,#F3F6FA,#98A3B3)}
+.pass{position:absolute;left:26px;right:26px;top:140px;border-radius:22px;background:#fff;color:#10192B;overflow:hidden;box-shadow:0 30px 50px -16px rgba(0,0,0,.6)}
+.pass .pic{height:128px;width:100%;object-fit:cover;object-position:50% 45%;display:block}
+.pass .in{padding:0 16px 18px;text-align:center}.pass svg{width:68px;height:68px;background:#fff;border-radius:22px;padding:7px;margin-top:-36px;position:relative}
+.pass small{display:block;color:#56617A;font-weight:600;font-size:14px}.pass b{display:block;font-size:27px;line-height:1.1;letter-spacing:-.7px;margin:2px 0 12px}
+.w{display:flex;gap:8px}.w span{position:relative;flex:1;height:74px;border-radius:13px;overflow:hidden;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:flex-end;padding:7px 9px;animation:up .6s 1.900s}.w span+span{animation-delay:2.100s}.w img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.w span::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 25%,rgba(6,16,42,.9))}.w em{font-style:normal;position:relative;z-index:2}
+.d .txt{bottom:42px;animation:up .8s 2.500s;font-size:17px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pc{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arc" viewBox="0 0 100 100"><path transform="scale(1.5625)" d="M37.21 2.46A30 30 0 0 1 61.54 26.79L49.97 28.83A18.25 18.25 0 0 0 35.17 14.03Z"/></symbol>
+<symbol id="ham" viewBox="0 0 100 100"><g transform="rotate(35 50 50) translate(6 6) scale(.88)"><rect x="43.5" y="40" width="7" height="31" rx="3" fill="#6FA3EE"/><rect x="32.5" y="30" width="7.5" height="15" rx="1.8" fill="#1D4FA3"/><path d="M39 32.5H55C62 32.5 67 36 69 43C64 40 60 41 55 42.5H39Z" fill="#1D4FA3"/></g></symbol>
+<symbol id="logo" viewBox="0 0 100 100"><use href="#arc" fill="#6FA3EE"/><g fill="#1D4FA3"><use href="#arc" transform="rotate(90 50 50)"/><use href="#arc" transform="rotate(180 50 50)"/><use href="#arc" transform="rotate(270 50 50)"/></g><use href="#ham"/></symbol></svg>
+<h1>4 варианта приветствия</h1>
+<div class="lead">Выберите номер. Имя и виды работ подставятся те, что ввёл мастер.</div>
+<div class="grid" id="g">
+<section class="v"><h2>1. Вечер в доме</h2><div class="ph a"><div class="zoom"><img class="full" src="tall-4.jpg" alt="Дом днём"><img class="full night" src="tall-5.jpg" alt="Дом вечером, в окнах свет"></div><div class="shade"></div><div class="txt"><small>Добро пожаловать</small><b>Имран уста</b><div class="line"></div></div></div><p>День сменяется вечером, в окнах загорается свет, камера плавно подъезжает к дому.</p><button>Показать ещё раз</button></section>
+<section class="v"><h2>2. Дом за 4 секунды</h2><div class="ph b"><div class="zoom"><img class="full" src="tall-1.jpg" alt="Фундамент"><img class="full g" style="animation-delay:.8s" src="tall-2.jpg" alt=""><img class="full g" style="animation-delay:1.700s" src="tall-3.jpg" alt=""><img class="full g" style="animation-delay:2.600s" src="tall-4.jpg" alt="Готовый дом"><img class="full" style="animation:fade .8s 3.400s both" src="tall-5.jpg" alt=""></div><div class="shade"></div><div class="pc"><i></i></div><div class="txt"><small>Всё готово</small><b>Имран уста</b></div></div><p>Дом быстро строится от фундамента до крыши, пока приложение открывается.</p><button>Показать ещё раз</button></section>
+<section class="v"><h2>3. Именная табличка</h2><div class="ph c"><img class="full" src="tall-4.jpg" alt=""><div class="plate"><i style="left:10px;top:10px"></i><i style="right:10px;top:10px"></i><i style="left:10px;bottom:10px"></i><i style="right:10px;bottom:10px"></i><svg aria-hidden="true"><use href="#logo"/></svg><small>Добро пожаловать</small><b>Имран уста</b></div><div class="txt" style="font-size:18px;font-weight:700">Ваша работа начинается здесь</div></div><p>Металлическая табличка с именем мастера, по ней пробегает блик света.</p><button>Показать ещё раз</button></section>
+<section class="v"><h2>4. Пропуск мастера</h2><div class="ph d"><div class="hang"><div class="cord"></div><div class="pass"><img class="pic" src="work-front.jpg" alt=""><div class="in"><svg aria-hidden="true"><use href="#logo"/></svg><small>Добро пожаловать</small><b>Имран уста</b><div class="w"><span><img src="work-mono.jpg" alt=""><em>Монолит</em></span><span><img src="work-brick.jpg" alt=""><em>Кладка</em></span></div></div></div><div class="clip"></div></div><div class="txt">Ваш пропуск готов</div></div><p>Сверху падает и качается личный пропуск с именем и видами работ, которые он выбрал.</p><button>Показать ещё раз</button></section>
+</div>
+<script>
+{
+const play = (v) => { const p = v.querySelector('.ph'); p.replaceWith(p.cloneNode(true)); };
+document.getElementById('g').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) play(b.parentElement); });
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => document.querySelectorAll('.v').forEach(play), 9000);
+}
+</script>
+</body>
+</html>
