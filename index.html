@@ -3,35 +3,45 @@
 <head>
 <meta charset="utf-8">
 <title>main usta — просмотр</title>
-<meta name="claude:search" content="Нажимаемый просмотр мобильного приложения main usta для строителя. Показывает заставку с молотком, регистрацию с выбором роли (строитель или заказчик) и видов работ, главный экран с этапами по каждому виду работ, меню и отметку учеников. Данные придуманы для примера и не сохраняются.">
-<meta name="theme-color" content="#1D4FA3">
+<meta name="description" content="Просмотр мобильного приложения main usta для строителей: выбор языка, регистрация, работы по домам, отметка учеников. Данные придуманы для примера.">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--b:#1D4FA3;--d:#153C7E;--l:#6FA3EE;--t:#E1EBFA;--ink:#1B1F24;--mut:#5B636D;--bg:#F2F3F5}
+:root{color-scheme:light;--b:#1D4FA3;--l:#6FA3EE;--ink:#1A1E24;--mut:#5C6570;--line:#E2E5E9;--edge:#C3C9D1;--t:#F1F5FB;--ok:#1E6B43}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#D3DCE8;color:var(--ink);font:500 16px/1.35 Manrope,system-ui,sans-serif}
+[hidden]{display:none!important}
+body{margin:0;background:#E9ECF0;color:var(--ink);font:400 16px/1.4 Inter,system-ui,sans-serif}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
-:focus-visible{outline:3px solid #1B1F24;outline-offset:2px}
-b,h1,h2{font-weight:800;margin:0}
-small{font-size:15px;color:var(--mut);display:block}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+b,h1,h2{font-weight:600;margin:0}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.3px}
+h2{font-size:17px}
+p{margin:0;color:var(--mut)}
+small{font-size:14px;color:var(--mut);display:block}
 .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 0}
-.phone{position:relative;width:390px;height:min(844px,calc(100dvh - 96px));min-height:560px;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1B1F24}
-#again{height:44px;padding:0 20px;border-radius:14px;background:#fff;font-weight:800}
+.phone{position:relative;width:390px;height:min(844px,calc(100dvh - 96px));min-height:560px;background:#fff;border-radius:40px;overflow:hidden;box-shadow:0 0 0 8px #1A1E24}
+#again{height:44px;padding:0 20px;border-radius:10px;background:#fff;border:1px solid var(--edge);font-weight:500}
 @media(max-width:480px){.wrap{padding:0;gap:0}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}#again{display:none}}
-.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
-.scr[hidden]{display:none}
-.top{flex:none;height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.top{flex:none;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;border-bottom:1px solid var(--line)}
+.top>b{font-size:17px}
 .ic{width:48px;height:48px;display:grid;place-items:center}
-svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.body{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
-.body>*{flex:none}
-.card{background:#fff;border-radius:20px;padding:14px 16px;width:100%}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.btn{height:48px;border-radius:14px;font-weight:800;text-align:center;padding:0 16px}
-.soft{background:var(--t);color:var(--d)}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
-.scr:not([hidden])>.body{animation:in .25s ease-out}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand{display:flex;align-items:center;gap:8px;font:500 20px Manrope,sans-serif}.brand b,.word b{font-weight:800}.word{font-family:Manrope,Inter,sans-serif}
+.body{flex:1;overflow-y:auto}
+.pad{padding:28px 20px;display:flex;flex-direction:column;gap:12px}
+.sec{padding:20px;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.btn{min-height:50px;padding:6px 16px;border-radius:10px;border:1px solid var(--edge);font-weight:500;text-align:center;width:100%;display:flex;align-items:center;justify-content:center;line-height:1.2}
+.pri{background:var(--b);border-color:var(--b);color:#fff}
+.link{color:var(--b);font-weight:500;min-height:44px;flex:none}
+.foot{flex:none;border-top:1px solid var(--line);padding:12px 20px 16px;background:#fff}
+.step{flex:none;height:2px;background:var(--line)}.step i{display:block;height:100%;background:var(--b)}
+.list button{width:100%;min-height:52px;display:flex;align-items:center;gap:16px;padding:8px 20px}
+.list button>span{flex:1}.list svg{color:var(--mut)}
+@keyframes in{from{opacity:0}}
+.scr:not([hidden])>.body{animation:in .2s ease-out}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -44,140 +54,95 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div class="wrap">
 <main class="phone">
 
-<section class="scr" id="login" hidden style="background:#fff">
-<style>
-.reg{padding:28px 20px;gap:14px}
-.reg h1{font-size:30px;line-height:1.15}
-.reg p{margin:0;color:var(--mut);font-size:17px}
-.big{height:56px;border-radius:16px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
-.main{background:var(--b);color:#fff}
-.line{border:2px solid #D5D9DE}
-.reg input{width:100%;height:56px;border:2px solid #C4C9D0;border-radius:16px;padding:0 16px;font:600 18px Manrope,system-ui,sans-serif;color:var(--ink);background:#fff}
-.err{color:#A3231F;font-weight:600;min-height:22px}
-.step{flex:none;display:flex;gap:6px;padding:0 20px}.step i{flex:1;height:6px;border-radius:3px;background:#E3E6EA}.step .on{background:var(--b)}
-#trades{display:grid;gap:8px}
-#trades button{min-height:66px;border-radius:18px;background:#fff;border:2px solid transparent;display:flex;align-items:center;gap:14px;padding:8px 14px}
-#trades svg{color:var(--b);width:30px;height:30px}
-#trades b{font-size:17px;display:block}#trades small{font-size:14px}
-#trades button>span{flex:1}
-.ck{width:28px;height:28px;border-radius:9px;border:2px solid #9AA1AA;display:grid;place-items:center;flex:none}
-#trades .ck svg{width:20px;height:20px;color:#fff;stroke-width:3;opacity:0}
-[aria-pressed=true]>.ck{background:var(--b);border-color:var(--b)}#trades [aria-pressed=true] .ck svg{opacity:1}
-#trades [aria-pressed=true]{border-color:var(--b);background:var(--t)}
-#trades [aria-pressed=true] small{color:#4A525C}
-</style>
-<div class="body reg" style="justify-content:center;align-items:stretch;text-align:center">
-<svg width="112" height="112" style="margin:0 auto" aria-hidden="true"><use href="#logo"/></svg>
-<h1>Добро пожаловать в main usta</h1><p>Войдите, чтобы ваши дома и расчёты не потерялись</p>
-<button class="big main" data-go="role" style="margin-top:16px">Войти через Google</button>
-<button class="big line" data-go="role">Войти через Apple</button>
-</div>
+<section class="scr" id="lang" hidden>
+<style>.lng button{min-height:62px;border-top:1px solid var(--line);font-size:19px;font-weight:500;justify-content:space-between}.lng button:last-child{border-bottom:1px solid var(--line)}</style>
+<div class="body" style="display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="text-align:center"><svg width="72" height="72" aria-hidden="true"><use href="#logo"/></svg>
+<p style="margin-top:20px;font-size:17px;line-height:1.6"><span lang="uz">Тилни танланг</span><br><span lang="ky">Тилди тандаңыз</span><br><span lang="ru">Выберите язык</span></p></div>
+<div class="list lng"><button data-lang="uz" lang="uz">Ўзбекча<svg class="i"><use href="#x-next"/></svg></button><button data-lang="ky" lang="ky">Кыргызча<svg class="i"><use href="#x-next"/></svg></button><button data-lang="ru" lang="ru">Русский<svg class="i"><use href="#x-next"/></svg></button></div></div>
 </section>
 
-<section class="scr" id="role" hidden style="background:#fff">
-<style>
-.role{display:flex;align-items:center;gap:16px;width:100%;min-height:124px;border-radius:22px;padding:16px 18px;border:2px solid #D5D9DE}
-.role svg{width:44px;height:44px;color:var(--b);stroke-width:1.7}
-.role b{font-size:21px;display:block;margin-bottom:3px}
-.role:active{border-color:var(--b);background:var(--t)}
-</style>
-<div class="top"><button class="ic" data-go="login" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:18px">Регистрация</b><span class="ic"></span></div>
-<div class="step"><i class="on"></i><i></i><i></i></div>
-<div class="body reg"><h1>Кто вы?</h1>
-<button class="role" data-role="builder"><svg class="i"><use href="#x-hammer"/></svg><span><b>Я строитель</b><small>Веду работу, учеников и расходы, показываю свои дома</small></span></button>
-<button class="role" data-role="client"><svg class="i"><use href="#x-search"/></svg><span><b>Ищу строителя</b><small>Хочу построить дом или сделать ремонт</small></span></button>
-<p style="font-size:15px">Потом можно поменять в меню</p></div>
+<section class="scr" id="login" hidden>
+<div class="top" style="border:0"><button class="ic" data-go="lang" data-a="back"><svg class="i"><use href="#x-back"/></svg></button></div>
+<div class="body pad" style="justify-content:center;padding-bottom:90px">
+<svg width="72" height="72" style="margin:0 auto 12px" aria-hidden="true"><use href="#logo"/></svg>
+<h1 style="text-align:center" data-t="welcome"></h1><p style="text-align:center;margin-bottom:20px" data-t="loginP"></p>
+<button class="btn pri" data-go="role" data-t="google"></button><button class="btn" data-go="role" data-t="apple"></button></div>
 </section>
 
-<section class="scr" id="name" hidden style="background:#fff">
-<div class="top"><button class="ic" data-go="role" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:18px">Регистрация</b><span class="ic"></span></div>
-<div class="step"><i class="on"></i><i class="on"></i><i id="step3"></i></div>
-<form class="body reg" id="nameForm" novalidate>
-<h1><label for="userName">Как вас зовут?</label></h1><p id="nameHint"></p>
-<input id="userName" autocomplete="given-name" maxlength="24" placeholder="Например, Рустам" aria-describedby="nameErr">
-<div class="err" id="nameErr" aria-live="polite"></div>
-<button class="big main" style="margin-top:auto">Дальше</button>
-</form>
+<section class="scr" id="role" hidden>
+<style>.role{border:1px solid var(--edge);border-radius:12px;padding:20px 18px;display:flex;align-items:center;gap:16px;width:100%}.role b{font-size:18px;display:block;margin-bottom:3px}.role>span{flex:1}.role>svg:first-child{color:var(--b)}.role>svg:last-child{color:var(--mut);width:20px}</style>
+<div class="top"><button class="ic" data-go="login" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><b data-t="reg"></b><span class="ic"></span></div>
+<div class="step"><i style="width:33%"></i></div>
+<div class="body pad"><h1 style="margin-bottom:8px" data-t="whoq"></h1>
+<button class="role" data-role="builder"><svg class="i"><use href="#x-hammer"/></svg><span><b data-t="builder"></b><small data-t="builderP"></small></span><svg class="i"><use href="#x-next"/></svg></button>
+<button class="role" data-role="client"><svg class="i"><use href="#x-search"/></svg><span><b data-t="client"></b><small data-t="clientP"></small></span><svg class="i"><use href="#x-next"/></svg></button>
+<small style="margin-top:4px" data-t="later"></small></div>
+</section>
+
+<section class="scr" id="name" hidden>
+<style>#userName{width:100%;height:52px;border:1px solid var(--edge);border-radius:10px;padding:0 14px;font:400 18px Inter,system-ui,sans-serif;color:var(--ink);background:#fff}.err{color:#A3231F;min-height:22px;font-size:15px}</style>
+<div class="top"><button class="ic" data-go="role" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><b data-t="reg"></b><span class="ic"></span></div>
+<div class="step"><i id="nameStep"></i></div>
+<form class="body pad" id="nameForm" novalidate><h1><label for="userName" data-t="nameq"></label></h1><p id="nameHint"></p>
+<input id="userName" autocomplete="given-name" maxlength="24" aria-describedby="nameErr" style="margin-top:8px">
+<div class="err" id="nameErr" aria-live="polite"></div><button class="btn pri" style="margin-top:auto" data-t="next"></button></form>
 </section>
 
 <section class="scr" id="trade" hidden>
-<div class="top"><button class="ic" id="tradeBack" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:18px" id="tradeTitle">Регистрация</b><span class="ic"></span></div>
-<div class="step" id="tradeStep" style="background:#fff;padding-bottom:12px"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-<div class="body"><div><h1 style="font-size:26px;line-height:1.2" id="tradeH"></h1><small style="margin-top:4px" id="tradeP"></small></div>
-<button class="big line" id="allWorks" style="flex:none;background:#fff;height:54px"></button><div id="trades"></div></div>
-<div class="foot"><button class="big main" id="tradeOk"></button><button class="big" id="tradeSkip" style="height:46px;margin:6px 0 -10px;color:var(--mut);font-size:16px">Выбрать потом</button></div>
+<style>#trades button{min-height:66px;border-top:1px solid var(--line)}#trades{border-bottom:1px solid var(--line)}#trades b{font-weight:500;display:block}
+.ck{width:24px;height:24px;border-radius:6px;border:1.5px solid #8C95A0;display:grid;place-items:center;flex:none}.ck svg{width:16px;height:16px;color:#fff!important;stroke-width:3;opacity:0}
+[aria-pressed=true]>.ck{background:var(--b);border-color:var(--b)}[aria-pressed=true]>.ck svg{opacity:1}#trades [aria-pressed=true]{background:var(--t)}#trades [aria-pressed=true]>svg{color:var(--b)}</style>
+<div class="top"><button class="ic" id="tradeBack" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><b id="tradeTitle"></b><span class="ic"></span></div>
+<div class="step" id="tradeStep"><i style="width:100%"></i></div>
+<div class="body"><div style="padding:24px 20px 6px"><h1 id="tradeH"></h1><p style="margin-top:6px" id="tradeP"></p><button class="link" id="allWorks" style="margin-top:6px"></button></div><div class="list" id="trades"></div></div>
+<div class="foot"><button class="btn pri" id="tradeOk"></button><button class="link" id="tradeSkip" style="width:100%;text-align:center;margin-bottom:-8px" data-t="skip"></button></div>
 </section>
 
 <section class="scr" id="home" hidden>
 <style>
-.brand{display:flex;align-items:center;gap:8px;font-size:21px}
-.job{background:var(--b);color:#fff}
-.job h1{font-size:25px;line-height:1.2;margin:3px 0}
-.job .row{margin-top:12px;gap:8px}.job .btn{flex:1}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quick button{min-height:66px;background:#fff;border-radius:18px;display:flex;align-items:center;gap:10px;padding:0 12px;font-weight:800;line-height:1.2}
-.quick svg,.list svg{color:var(--b)}
-.st{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;font-weight:600;font-size:17px}
-.st i{width:28px;height:28px;border-radius:9px;border:2px solid #9AA1AA;display:grid;place-items:center;flex:none;color:#fff}
-.st i svg{width:20px;height:20px;stroke-width:3;opacity:0}
-.st[aria-pressed=true]{color:var(--mut)}.st[aria-pressed=true] i{background:#1E6B43;border-color:#1E6B43}.st[aria-pressed=true] svg{opacity:1}
-.wk{display:flex;justify-content:space-between;font-weight:800;color:var(--d);margin-top:14px;padding-bottom:4px;border-bottom:2px solid var(--t)}
-.mt{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #E3E6EA}.mt:last-child{border:0;padding-bottom:0}
-.bar{height:10px;border-radius:5px;background:#E3E6EA;overflow:hidden;margin:10px 0}.bar i{display:block;width:61%;height:100%;background:var(--b)}
-.tabs{flex:none;height:76px;background:#fff;border-top:1px solid #E3E6EA;display:grid;grid-template-columns:repeat(4,1fr)}
-.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;color:#4A525C}
-.tabs [aria-current]{color:var(--b);font-weight:800}
+.quick{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.quick button{min-height:64px;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 20px;line-height:1.25;font-size:15px}
+.quick svg{color:var(--b)}.quick button:nth-child(odd){border-right:1px solid var(--line)}.quick button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.wk{display:flex;justify-content:space-between;font-weight:500;color:var(--mut);font-size:15px;margin-top:14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.st{display:flex;align-items:center;gap:12px;width:100%;min-height:44px}.st[aria-pressed=true]{color:var(--mut)}.st[aria-pressed=true]>.ck{background:var(--ok);border-color:var(--ok)}
+.mt{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.mt b,.nums b{font-weight:500}
+.bar{height:4px;border-radius:2px;background:var(--line);margin:14px 0;overflow:hidden}.bar i{display:block;width:61%;height:100%;background:var(--b)}
+.nums{display:flex;justify-content:space-between;gap:10px}
+.tabs{flex:none;height:68px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--mut)}.tabs [aria-current]{color:var(--b);font-weight:500}
 </style>
-<div class="top"><button class="ic" data-go="menu" aria-label="Открыть меню"><svg class="i"><use href="#x-menu"/></svg></button><div class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-soon="Уведомления" aria-label="Уведомления"><svg class="i"><use href="#x-bell"/></svg></button></div>
+<div class="top"><button class="ic" data-go="menu" data-a="menu"><svg class="i"><use href="#x-menu"/></svg></button><div class="brand"><svg width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-soon="bell" data-a="bell"><svg class="i"><use href="#x-bell"/></svg></button></div>
 <div class="body">
-<div class="card job">Сегодня, 24 декабря<h1>ул. Навои, 12</h1><span id="jobText"></span>
-<div class="row"><button class="btn" style="background:#fff;color:var(--d)" data-soon="Звонок хозяину">Позвонить</button><button class="btn" style="background:var(--d)" data-soon="Маршрут на карте">Маршрут</button></div></div>
-<button class="card row" data-go="crew"><span><b style="font-size:18px">Кто сегодня пришёл?</b><small id="homeCrew"></small></span><span class="btn soft" style="line-height:48px" id="homeBtn"></span></button>
+<div class="sec"><small id="date"></small><h1 style="margin:4px 0" data-t="addr1"></h1><p id="jobText"></p><div class="row" style="margin-top:16px"><button class="btn pri" data-soon="call" data-t="call"></button><button class="btn" data-soon="route" data-t="route"></button></div></div>
+<button class="sec row" data-go="crew"><span><h2 data-t="att"></h2><small id="homeCrew"></small></span><span class="link" style="display:flex;align-items:center" id="homeBtn"></span></button>
 <div class="quick" id="quick"></div>
-<div class="card"><div class="row"><b style="font-size:18px">Работы в этом доме</b><button class="btn soft" id="editHouse" style="height:44px;font-size:15px">Изменить</button></div><div id="stages"></div></div>
-<div class="card" id="matCard"><b style="font-size:18px">Материалы на этот дом</b><div id="mats"></div></div>
-<div class="card"><b style="font-size:18px">Деньги на этот дом</b><div class="bar"><i></i></div><div class="row"><span><small>Дал хозяин</small><b>350 000</b></span><span><small>Потрачено</small><b>214 000</b></span><span><small>Осталось</small><b>136 000 сом</b></span></div></div>
-<div class="card row"><span><small>Завтра</small><b>ул. Токтогула, 45</b><br><span id="nextText"></span></span><span style="text-align:right"><small>Предоплата</small><b style="color:#1E6B43">5 000 сом</b></span></div>
+<div class="sec"><div class="row"><h2 data-t="worksHere"></h2><button class="link" id="editHouse" data-t="change"></button></div><div id="stages"></div></div>
+<div class="sec" id="matCard"><h2 style="margin-bottom:6px" data-t="mats"></h2><div id="mats"></div></div>
+<div class="sec"><h2 data-t="money"></h2><div class="bar"><i></i></div><div class="nums"><span><small data-t="given"></small><b>350 000</b></span><span><small data-t="spent"></small><b>214 000</b></span><span><small data-t="left"></small><b>136 000 сом</b></span></div></div>
+<div class="sec row" style="border:0"><span><small data-t="tomorrow"></small><h2 data-t="addr2"></h2><span id="nextText"></span></span><span style="text-align:right"><small data-t="prepay"></small><b>5 000 сом</b></span></div>
 </div>
-<nav class="tabs"><button aria-current="page"><svg class="i"><use href="#x-cal"/></svg>Сегодня</button><button data-soon="Мои дома"><svg class="i"><use href="#x-house"/></svg>Дома</button><button data-go="crew"><svg class="i"><use href="#x-people"/></svg>Ученики</button><button data-soon="Деньги"><svg class="i"><use href="#x-wallet"/></svg>Деньги</button></nav>
+<nav class="tabs"><button aria-current="page"><svg class="i"><use href="#x-cal"/></svg><span data-t="today"></span></button><button data-soon="myHomes"><svg class="i"><use href="#x-house"/></svg><span data-t="homes"></span></button><button data-go="crew"><svg class="i"><use href="#x-people"/></svg><span data-t="crew"></span></button><button data-soon="cash"><svg class="i"><use href="#x-wallet"/></svg><span data-t="cash"></span></button></nav>
 </section>
 
-<section class="scr" id="client" hidden>
-<style>
-#need{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#need button{min-height:104px;border-radius:18px;background:#fff;border:2px solid transparent;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;line-height:1.2}
-#need svg{color:var(--b);width:30px;height:30px}
-#need [aria-pressed=true]{border-color:var(--b);background:var(--t)}
-</style>
-<div class="top"><span class="ic"></span><div class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-go="login" aria-label="Выйти"><svg class="i"><use href="#x-out"/></svg></button></div>
-<div class="body"><div><h1 style="font-size:26px;line-height:1.2" id="hello"></h1><small style="margin-top:4px;font-size:16px">Что вам нужно сделать?</small></div>
-<div id="need"></div>
-<button class="card row" id="toBuilder" style="min-height:64px"><span><b>Я сам строитель</b><small>Перейти к своей работе</small></span><svg class="i" style="transform:rotate(180deg)"><use href="#x-back"/></svg></button></div>
-<div class="foot"><button class="big main" id="findBtn">Найти мастера</button></div>
-</section>
-
-<section class="scr" id="crew" hidden>
-<style>
-.opts{display:grid;grid-template-columns:70fr 68fr 87fr 91fr;gap:6px;margin-top:8px}
-.opts button{height:46px;border-radius:12px;background:#ECEEF0;color:#2B3440;font-size:13px;font-weight:800;letter-spacing:-.2px;text-align:center}
-.p{border-radius:18px;padding:10px 12px 12px}
-.foot{flex:none;background:#fff;border-top:1px solid #E3E6EA;padding:12px 16px 18px}
-</style>
-<div class="top"><button class="ic" data-go="home" aria-label="Назад"><svg class="i"><use href="#x-back"/></svg></button><b style="font-size:20px">Кто пришёл</b><button class="ic" data-go="menu" aria-label="Открыть меню"><svg class="i"><use href="#x-menu"/></svg></button></div>
-<div class="body"><div class="row"><span><b>24 декабря, ул. Навои, 12</b><small id="count"></small></span><button class="btn soft" id="all" style="white-space:nowrap;font-size:15px">Все пришли</button></div><div id="people" style="display:grid;gap:10px"></div></div>
-<div class="foot row"><span aria-live="polite"><small>Зарплата за сегодня</small><b style="font-size:21px" id="sum"></b></span><button class="btn" data-go="home" style="background:var(--b);color:#fff;padding:0 28px">Готово</button></div>
+<section class="scr" id="crewScr" hidden>
+<style>.opts{display:flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin-top:10px}.opts button{flex:1 1 auto;min-height:44px;padding:4px 5px;font-size:13px;line-height:1.15;text-align:center;border-right:1px solid var(--line)}.opts button:last-child{border:0}.opts [aria-pressed=true]{font-weight:600;color:var(--c);background:var(--cb)}</style>
+<div class="top"><button class="ic" data-go="home" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><b data-t="att"></b><button class="ic" data-go="menu" data-a="menu"><svg class="i"><use href="#x-menu"/></svg></button></div>
+<div class="body"><div class="sec row" style="padding-block:12px"><span><b data-t="addr1"></b><small id="count"></small></span><button class="link" id="all" data-t="everyone"></button></div><div id="people"></div></div>
+<div class="foot row"><span aria-live="polite" style="flex:1"><small data-t="payToday"></small><b style="font-size:20px" id="sum"></b></span><button class="btn pri" data-go="home" style="width:auto;padding:0 32px" data-t="ok"></button></div>
 </section>
 
 <section class="scr" id="menu" hidden>
-<style>
-.who{flex:none;background:var(--b);color:#fff;padding:14px 8px 16px 16px;display:flex;align-items:center;gap:12px}
-.who i{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--d);font:800 22px/52px Manrope,sans-serif;text-align:center}
-.list{background:#fff;border-radius:18px;padding:4px 0}
-.list button,.now{width:100%;height:50px;display:flex;align-items:center;gap:14px;padding:0 16px;font-size:17px;font-weight:600}
-.list span{flex:1}
-</style>
-<div class="who"><i aria-hidden="true" id="ava"></i><div style="flex:1"><b style="font-size:20px" id="who"></b><div id="whoTrade"></div></div><button class="ic" data-go="home" aria-label="Закрыть меню"><svg class="i"><use href="#x-close"/></svg></button></div>
-<div class="body" id="menuBody" style="gap:10px"></div>
+<style>.gh{padding:18px 20px 4px;font-size:14px;color:var(--mut)}.list+.gh{border-top:1px solid var(--line);margin-top:8px}</style>
+<div class="top" style="height:76px;padding-left:20px"><div><b style="font-size:19px" id="who"></b><small id="whoTrade"></small></div><button class="ic" data-go="home" data-a="close"><svg class="i"><use href="#x-close"/></svg></button></div>
+<div class="body" id="menuBody" style="padding-bottom:16px"></div>
+</section>
+
+<section class="scr" id="clientScr" hidden>
+<div class="top"><button class="ic" data-go="lang" data-a="lang"><svg class="i"><use href="#x-globe"/></svg></button><div class="brand"><svg width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-go="login" data-a="out"><svg class="i"><use href="#x-out"/></svg></button></div>
+<div class="body"><div style="padding:24px 20px 14px"><h1 id="hello"></h1><p style="margin-top:6px" data-t="needq"></p></div><style>#need button{border-top:1px solid var(--line)}#need [aria-pressed=true]{background:var(--t)}#need [aria-pressed=true]>svg{color:var(--b)}</style><div class="list" id="need"></div>
+<button class="sec row" id="toBuilder" style="border-top:1px solid var(--line)"><span><b style="font-weight:500" data-t="self"></b><small data-t="selfP"></small></span><svg class="i" style="color:var(--mut)"><use href="#x-next"/></svg></button></div>
+<div class="foot"><button class="btn pri" id="findBtn" data-t="find"></button></div>
 </section>
 
 <section class="scr" id="splash" style="background:#fff;align-items:center;justify-content:center;gap:22px;transition:opacity .35s">
@@ -196,18 +161,20 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @keyframes word{from{opacity:0;transform:translateY(16px)}}
 </style>
 <div class="mark"><div class="rip"></div><svg width="148" height="148" viewBox="0 0 100 100" role="img" aria-label="Логотип main usta"><g class="ring"><g class="seg"><use href="#arc" width="100" height="100" fill="#6FA3EE"/></g><g class="seg" style="animation-delay:.1s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(90 50 50)"/></g><g class="seg" style="animation-delay:.2s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(180 50 50)"/></g><g class="seg" style="animation-delay:.3s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(270 50 50)"/></g></g><g class="ham"><use href="#ham" width="100" height="100"/></g></svg></div>
-<div class="word"><div style="font-size:38px;line-height:1.2"><b>main</b> usta</div><span style="color:var(--mut)">Вся стройка в одном телефоне</span></div>
-<div style="position:absolute;bottom:48px;font-size:14px;color:var(--mut);letter-spacing:1px">от MifCode</div>
+<div class="word"><div style="font-size:38px;line-height:1.2"><b>main</b> usta</div><span style="color:var(--mut)" data-t="slogan"></span></div>
+<div style="position:absolute;bottom:48px;font-size:14px;color:var(--mut);letter-spacing:1px" data-t="from"></div>
 </section>
 
-<div id="toast" role="status" style="position:absolute;left:16px;right:16px;bottom:92px;background:#1B1F24;color:#fff;border-radius:16px;padding:14px 16px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s"></div>
+<div id="toast" role="status" style="position:absolute;left:20px;right:20px;bottom:88px;background:#1A1E24;color:#fff;border-radius:10px;padding:13px 16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s"></div>
 </main>
-<button id="again">Начать сначала</button>
+<button id="again" data-t="restart"></button>
 </div>
 <script>
 {
 const $ = (id) => document.getElementById(id);
 const ICONS = {
+  next: 'M9 5l7 7-7 7',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
   hammer: 'M4 9l5-5 7 3.500-3.500 3.500L9 8.500zM10.500 10l-1.500 1.500 8.500 8.500 2.500-2.500-8-8',
   search: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500L20.500 20.500',
   check: 'M5 12.5l4.5 4.5L19 7.5',
@@ -239,46 +206,110 @@ const ICONS = {
 document.querySelector('svg').insertAdjacentHTML('beforeend', Object.entries(ICONS).map(([k, d]) => `<symbol id="x-${k}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join(''));
 const icon = (k) => `<svg class="i" aria-hidden="true"><use href="#x-${k}"/></svg>`;
 
-$('quick').innerHTML = [['bill', 'Записать расход'], ['photo', 'Фото работы'], ['book', 'Новая бронь'], ['report', 'Отчёт хозяину']]
-  .map(([k, t]) => `<button data-soon="${t}">${icon(k)}${t}</button>`).join('');
-
-
-// key: [icon, title, what it covers, -, today's job, tomorrow's job, -, stages, materials]
-const TRADES = {
-  roof: ['roof', 'Крыши', 'Стропила, кровля, водостоки', 'Крыши', 'Укладка профнастила', 'Замер крыши', 'Расчёт кровли', ['Замер', 'Стропила', 'Обрешётка', 'Кровля', 'Водосток'], [['Профнастил', '120 м²'], ['Брус', '3 м³'], ['Саморезы', '900 шт']]],
-  mono: ['mono', 'Монолит', 'Фундамент, колонны, перекрытия', 'Объекты', 'Заливка перекрытия', 'Вязка арматуры', 'Расчёт бетона', ['Опалубка', 'Арматура', 'Заливка', 'Набор прочности', 'Снятие опалубки'], [['Бетон', '18 м³'], ['Арматура', '1 200 кг'], ['Проволока', '25 кг']]],
-  brick: ['brick', 'Кладка', 'Кирпич, блок, перегородки', 'Дома', 'Кладка стен', 'Кладка перегородок', 'Расчёт кирпича', ['Разметка', 'Первый ряд', 'Стены', 'Перемычки', 'Армопояс'], [['Кирпич', '5 000 шт'], ['Цемент', '200 кг'], ['Песок', '6 м³']]],
-  inside: ['roller', 'Внутренняя отделка', 'Штукатурка, плитка, обои, полы', 'Квартиры', 'Штукатурка стен', 'Стяжка пола', 'Расчёт отделки', ['Штукатурка', 'Стяжка', 'Шпаклёвка', 'Плитка', 'Покраска и обои'], [['Штукатурка', '40 мешков'], ['Плитка', '32 м²'], ['Краска', '20 л']]],
-  electro: ['bolt', 'Электрика', 'Проводка, щиты, розетки', 'Объекты', 'Прокладка кабеля', 'Сборка щита', 'Расчёт кабеля', ['Схема', 'Штробы', 'Кабель', 'Щит', 'Розетки и свет'], [['Кабель', '300 м'], ['Розетки', '28 шт'], ['Автоматы', '12 шт']]],
-  water: ['drop', 'Сантехника', 'Вода, отопление, канализация', 'Объекты', 'Разводка труб', 'Установка котла', 'Расчёт труб', ['Схема', 'Канализация', 'Вода', 'Отопление', 'Установка приборов'], [['Трубы', '90 м'], ['Фитинги', '64 шт'], ['Радиаторы', '8 шт']]],
-  front: ['wall', 'Фасад', 'Утепление, травертин, покраска', 'Фасады', 'Утепление стены', 'Покраска фасада', 'Расчёт фасада', ['Леса', 'Подготовка', 'Утепление', 'Штукатурка', 'Покраска'], [['Пенопласт', '140 м²'], ['Клей', '35 мешков'], ['Сетка', '150 м²']]]
+// Every text is "Russian/Kyrgyz/Uzbek".
+const LANGS = ['ru', 'ky', 'uz'];
+let lang = 'ru';
+const pick = (s) => { const p = s.split('/'); return p[LANGS.indexOf(lang)] ?? p[0]; };
+const TEXT = {
+  slogan: 'Вся стройка в одном телефоне/Бүт курулуш бир телефондо/Бутун қурилиш битта телефонда',
+  from: 'от MifCode/MifCode/MifCode',
+  back: 'Назад/Артка/Орқага', menu: 'Меню', bell: 'Уведомления/Билдирүүлөр/Билдиришномалар', close: 'Закрыть/Жабуу/Ёпиш',
+  welcome: 'Добро пожаловать/Кош келиңиз/Хуш келибсиз',
+  loginP: 'Войдите, чтобы ваши данные не потерялись/Маалыматыңыз жоголбошу үчүн кириңиз/Маълумотларингиз йўқолмаслиги учун киринг',
+  google: 'Войти через Google/Google аркылуу кирүү/Google орқали кириш', apple: 'Войти через Apple/Apple аркылуу кирүү/Apple орқали кириш',
+  reg: 'Регистрация/Каттоо/Рўйхатдан ўтиш', whoq: 'Кто вы?/Сиз кимсиз?/Сиз кимсиз?',
+  builder: 'Я строитель/Мен курулушчумун/Мен қурувчиман', builderP: 'Веду дома, учеников и расходы/Үйлөрдү, шакирттерди жана чыгымдарды башкарам/Уйлар, шогирдлар ва харажатларни юритаман',
+  client: 'Ищу строителя/Курулушчу издейм/Қурувчи излайман', clientP: 'Хочу построить дом или сделать ремонт/Үй курам же ремонт кылам/Уй қураман ёки таъмирлайман',
+  later: 'Потом можно изменить в меню/Кийин менюдан өзгөртсө болот/Кейин менюдан ўзгартириш мумкин',
+  nameq: 'Как вас зовут?/Атыңыз ким?/Исмингиз нима?', nameB: 'Это имя увидят хозяева домов в отчёте/Бул атты үй ээлери отчёттон көрөт/Бу исмни уй эгалари ҳисоботда кўради',
+  nameC: 'Так к вам обратится мастер/Уста сизге ушул ат менен кайрылат/Уста сизга шу исм билан мурожаат қилади',
+  namePh: 'Имя/Атыңыз/Исмингиз', nameErr: 'Напишите своё имя/Атыңызды жазыңыз/Исмингизни ёзинг', next: 'Дальше/Улантуу/Давом этиш',
+  worksq: 'Что вы делаете?/Кандай иш кыласыз?/Қандай иш қиласиз?', worksP: 'Отметьте всё, что подходит/Туура келгендин баарын белгилеңиз/Мос келганларининг барчасини белгиланг',
+  houseq: 'Что делаете в этом доме?/Бул үйдө эмне кыласыз?/Бу уйда нима иш қиласиз?', houseP: 'Этапы и материалы покажем только по этим работам/Этаптар жана материалдар ушул иштер боюнча гана көрүнөт/Босқичлар ва материаллар фақат шу ишлар бўйича кўринади',
+  allB: 'Делаю всё, строю под ключ/Баарын кылам, даяр үй курам/Ҳаммасини қиламан, тайёр уй қураман', markAll: 'Отметить все/Баарын белгилөө/Барчасини белгилаш', unmark: 'Снять все/Баарын алып салуу/Барчасини олиб ташлаш',
+  need1: 'Отметьте хотя бы одну работу/Жок дегенде бир ишти белгилеңиз/Камида битта ишни белгиланг', skip: 'Выбрать потом/Кийин тандоо/Кейин танлаш',
+  today: 'Сегодня/Бүгүн/Бугун', owner: 'хозяин Бакыт/ээси Бакыт/эгаси Бақит', addr1: 'ул. Навои, 12/Навои көчөсү, 12/Навоий кўчаси, 12', addr2: 'ул. Токтогула, 45/Токтогул көчөсү, 45/Тўхтағул кўчаси, 45',
+  call: 'Позвонить/Чалуу/Қўнғироқ', route: 'Маршрут/Маршрут/Маршрут', jobAny: 'Работа на доме/Үйдөгү иш/Уйдаги иш', nextAny: 'Осмотр дома/Үйдү көрүү/Уйни кўриш',
+  att: 'Кто пришёл/Ким келди/Ким келди', none: '{m} учеников, не отмечены/{m} шакирт, белгиленген эмес/{m} шогирд, белгиланмаган', marked: 'Отмечено {n} из {m}/{m} ичинен {n} белгиленди/{m} тадан {n} таси белгиланди',
+  mark: 'Отметить/Белгилөө/Белгилаш', change: 'Изменить/Өзгөртүү/Ўзгартириш',
+  expense: 'Записать расход/Чыгым жазуу/Харажат ёзиш', photo: 'Фото работы/Иштин сүрөтү/Иш расми', booking: 'Новая бронь/Жаңы бронь/Янги бронь', report: 'Отчёт хозяину/Үй ээсине отчёт/Уй эгасига ҳисобот',
+  worksHere: 'Работы в этом доме/Бул үйдөгү иштер/Бу уйдаги ишлар', noWorks: 'Виды работ не выбраны. Нажмите «Изменить»./Иштер тандалган жок. «Өзгөртүү» баскычын басыңыз./Ишлар танланмаган. «Ўзгартириш» тугмасини босинг.',
+  mats: 'Материалы/Материалдар/Материаллар', money: 'Деньги на этот дом/Бул үйдүн акчасы/Бу уй учун пул', given: 'Дал хозяин/Ээси берди/Эгаси берди', spent: 'Потрачено/Жумшалды/Сарфланди', left: 'Осталось/Калды/Қолди',
+  tomorrow: 'Завтра/Эртең/Эртага', prepay: 'Предоплата/Алдын ала төлөм/Олдиндан тўлов', homes: 'Дома/Үйлөр/Уйлар', crew: 'Ученики/Шакирттер/Шогирдлар', cash: 'Деньги/Акча/Пул',
+  everyone: 'Все пришли/Баары келди/Ҳамма келди', payToday: 'Зарплата за сегодня/Бүгүнкү эмгек акы/Бугунги иш ҳақи', ok: 'Готово/Даяр/Тайёр', unm: 'не отмечен/белгилене элек/белгиланмаган',
+  main: 'Главный экран/Башкы бет/Бош саҳифа', myHomes: 'Мои дома/Менин үйлөрүм/Уйларим', plan: 'План работ/Иш планы/Иш режаси', bookings: 'Брони и предоплаты/Брондор жана алдын ала төлөм/Бронь ва олдиндан тўлов',
+  wages: 'Зарплата и авансы/Эмгек акы жана аванс/Иш ҳақи ва аванс', bills: 'Расходы и чеки/Чыгымдар жана чектер/Харажатлар ва чеклар', calc: 'Расчёт материалов/Материалдарды эсептөө/Материаллар ҳисоби', photos: 'Фото работ/Иштердин сүрөттөрү/Ишлар расмлари',
+  myWorks: 'Мои виды работ/Менин иштерим/Менинг ишларим', langT: 'Язык/Тил/Тил', tariff: 'Тариф и оплата/Тариф жана төлөм/Тариф ва тўлов', settings: 'Настройки/Жөндөөлөр/Созламалар', help: 'Помощь/Жардам/Ёрдам', out: 'Выйти/Чыгуу/Чиқиш',
+  gWork: 'Работа/Иш/Иш', gPeople: 'Люди/Адамдар/Одамлар', gApp: 'Приложение/Колдонмо/Илова',
+  turnkey: 'Строю под ключ/Даяр үй курам/Тайёр уй қураман', more: 'и ещё {n}/жана дагы {n}/ва яна {n}', noTrade: 'Виды работ не выбраны/Иштер тандалган жок/Ишлар танланмаган',
+  hello: 'Здравствуйте, {n}/Саламатсызбы, {n}/Ассалому алайкум, {n}', needq: 'Что вам нужно сделать?/Сизге кандай иш керек?/Сизга қандай иш керак?', full: 'Дом под ключ/Даяр үй/Тайёр уй',
+  self: 'Я сам строитель/Мен өзүм курулушчумун/Мен ўзим қурувчиман', selfP: 'Перейти к своей работе/Өз ишиме өтүү/Ўз ишимга ўтиш', find: 'Найти мастера/Уста табуу/Уста топиш',
+  notOpen: 'Поиск ещё не открыт: сначала собираем мастеров/Издөө ачыла элек: адегенде усталарды чогултуп жатабыз/Қидирув ҳали очилмаган: аввал усталарни йиғяпмиз',
+  soon: '«{n}»: экран ещё не готов/«{n}»: бул бет азырынча даяр эмес/«{n}»: бу саҳифа ҳали тайёр эмас', restart: 'Начать сначала/Башынан баштоо/Бошидан бошлаш'
 };
-const ALL = ['mono', 'brick', 'roof', 'front', 'electro', 'water', 'inside']; // order of work on site
-let role = 'builder', userName = '', registered = false;
-let mine = [];                          // works the builder does; empty = not chosen yet
-const houses = [{ works: [] }, { works: [] }]; // today's house, tomorrow's house
-const done = {};                        // stages of today's house, by work
-let mode = 'reg', picked = new Set();   // trade screen: 'reg' | 'mine' | 'house'
+const t = (k, v = {}) => pick(TEXT[k]).replace(/\{(\w)\}/g, (_, x) => v[x]);
+const MONTHS = { ru: 'января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря', ky: 'январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь', uz: 'январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь' };
+const dateText = () => { const d = new Date(), m = MONTHS[lang].split(',')[d.getMonth()]; return `${t('today')}, ${d.getDate()}${lang === 'ky' ? '-' : ' '}${m}`; };
+const PCS = 'шт/даана/дона', BAG = 'мешков/кап/қоп';
 
-function choices() { return mode === 'house' && mine.length ? mine : ALL; }
+// In the order of work on site: icon, name, about, today's job, tomorrow's job, stages, materials [name, amount, unit]
+const TRADES = {
+  mono: { ic: 'mono', name: 'Монолит', about: 'Фундамент, колонны, перекрытия/Пайдубал, мамылар, плита/Пойдевор, устунлар, плита', job: 'Заливка перекрытия/Плита куюу/Плита қуйиш', next: 'Вязка арматуры/Арматура байлоо/Арматура боғлаш',
+    stages: ['Опалубка', 'Арматура', 'Заливка бетона/Бетон куюу/Бетон қуйиш', 'Набор прочности/Бетондун катышы/Бетон қотиши', 'Снятие опалубки/Опалубканы чечүү/Опалубкани ечиш'], mats: [['Бетон', 18, 'м³'], ['Арматура', 1200, 'кг'], ['Проволока/Зым/Сим', 25, 'кг']] },
+  brick: { ic: 'brick', name: 'Кладка/Кыш тизүү/Ғишт териш', about: 'Кирпич, блок, перегородки/Кыш, блок, тосмо дубал/Ғишт, блок, оралиқ девор', job: 'Кладка стен/Дубал тизүү/Девор териш', next: 'Кладка перегородок/Тосмо дубал тизүү/Оралиқ девор териш',
+    stages: ['Разметка/Белгилөө/Белгилаш', 'Первый ряд/Биринчи катар/Биринчи қатор', 'Стены/Дубалдар/Деворлар', 'Перемычки/Перемычка/Перемичка', 'Армопояс'], mats: [['Кирпич/Кыш/Ғишт', 5000, PCS], ['Цемент', 200, 'кг'], ['Песок/Кум/Қум', 6, 'м³']] },
+  roof: { ic: 'roof', name: 'Крыши/Чатыр/Том', about: 'Стропила, кровля, водостоки/Стропила, чатыр жабуу, суу агызгыч/Стропила, том ёпиш, тарнов', job: 'Укладка профнастила/Профнастил жабуу/Профнастил ёпиш', next: 'Замер крыши/Чатырды өлчөө/Томни ўлчаш',
+    stages: ['Замер/Өлчөө/Ўлчаш', 'Стропила', 'Обрешётка', 'Кровля/Чатыр жабуу/Том ёпиш', 'Водосток/Суу агызгыч/Тарнов'], mats: [['Профнастил', 120, 'м²'], ['Брус', 3, 'м³'], ['Саморезы/Саморез/Саморез', 900, PCS]] },
+  front: { ic: 'wall', name: 'Фасад', about: 'Утепление, травертин, покраска/Жылуулоо, травертин, боёо/Изоляция, травертин, бўяш', job: 'Утепление стены/Дубалды жылуулоо/Девор изоляцияси', next: 'Покраска фасада/Фасадды боёо/Фасадни бўяш',
+    stages: ['Леса/Леса/Ҳавоза', 'Подготовка/Даярдоо/Тайёрлаш', 'Утепление/Жылуулоо/Изоляция', 'Штукатурка/Шыбак/Сувоқ', 'Покраска/Боёо/Бўяш'], mats: [['Пенопласт', 140, 'м²'], ['Клей/Клей/Елим', 35, BAG], ['Сетка/Тор/Тўр', 150, 'м²']] },
+  electro: { ic: 'bolt', name: 'Электрика/Электр/Электр', about: 'Проводка, щиты, розетки/Зымдар, щит, розетка/Симлар, щит, розетка', job: 'Прокладка кабеля/Кабель тартуу/Кабель тортиш', next: 'Сборка щита/Щит жыйноо/Щит йиғиш',
+    stages: ['Схема', 'Штробы/Штроба/Штроба', 'Кабель', 'Щит', 'Розетки и свет/Розетка жана жарык/Розетка ва чироқ'], mats: [['Кабель', 300, 'м'], ['Розетки/Розетка/Розетка', 28, PCS], ['Автоматы/Автомат/Автомат', 12, PCS]] },
+  water: { ic: 'drop', name: 'Сантехника', about: 'Вода, отопление, канализация/Суу, жылытуу, канализация/Сув, иситиш, канализация', job: 'Разводка труб/Түтүк тартуу/Қувур тортиш', next: 'Установка котла/Котёл орнотуу/Қозон ўрнатиш',
+    stages: ['Схема', 'Канализация', 'Вода/Суу/Сув', 'Отопление/Жылытуу/Иситиш', 'Установка приборов/Жабдууларды орнотуу/Жиҳозларни ўрнатиш'], mats: [['Трубы/Түтүк/Қувур', 90, 'м'], ['Фитинги/Фитинг/Фитинг', 64, PCS], ['Радиаторы/Радиатор/Радиатор', 8, PCS]] },
+  inside: { ic: 'roller', name: 'Внутренняя отделка/Ички жасалга/Ички пардоз', about: 'Штукатурка, плитка, обои, полы/Шыбак, плитка, обой, пол/Сувоқ, плитка, обой, пол', job: 'Штукатурка стен/Дубал шыбоо/Девор сувоқлаш', next: 'Стяжка пола/Пол стяжкасы/Пол стяжкаси',
+    stages: ['Штукатурка/Шыбак/Сувоқ', 'Стяжка', 'Шпаклёвка', 'Плитка', 'Покраска и обои/Боёо жана обой/Бўяш ва обой'], mats: [['Штукатурка/Шыбак/Сувоқ', 40, BAG], ['Плитка', 32, 'м²'], ['Краска/Боёк/Бўёқ', 20, 'л']] }
+};
+const ALL = Object.keys(TRADES);
+const nm = (k) => pick(TRADES[k].name);
+const num = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
+const OPTS = [['Пришёл/Келди/Келди', '#1E6B43', '#EAF4EE', 1], ['Полдня/Жарым күн/Ярим кун', '#6B3FA0', '#F2ECF9', .5], ['Не пришёл/Келген жок/Келмади', '#A3231F', '#FAECEB', 0], ['Отпросился/Суранды/Жавоб олди', '#3C444E', '#ECEEF1', 0]];
+const MENU = [
+  ['gWork', [['cal', 'main', 'home'], ['house', 'myHomes'], ['plan', 'plan'], ['book', 'bookings']]],
+  ['gPeople', [['people', 'att', 'crew'], ['wallet', 'wages']]],
+  ['cash', [['bill', 'bills'], ['calc', 'calc'], ['photo', 'photos'], ['report', 'report']]],
+  ['gApp', [['hammer', 'myWorks', 'mine'], ['search', 'client', 'client'], ['globe', 'langT', 'lang'], ['card', 'tariff'], ['gear', 'settings'], ['help', 'help'], ['out', 'out', 'login']]]
+];
+
+let role = 'builder', userName = '', registered = false, current = 'lang', langFrom = null;
+let mine = [];                                   // works the builder does; empty = not chosen yet
+const houses = [{ works: [] }, { works: [] }];   // today's house, tomorrow's house
+const done = {};                                 // stages of today's house, by work
+const marks = CREW.map(() => null);
+let mode = 'reg', picked = new Set();            // works screen: 'reg' | 'mine' | 'house'
+const need = new Set();
+
+const choices = () => (mode === 'house' && mine.length ? mine : ALL);
 function openWorks(m) {
   mode = m;
   picked = new Set(m === 'house' ? houses[0].works : mine);
-  const house = m === 'house';
-  $('tradeTitle').textContent = { reg: 'Регистрация', mine: 'Мои виды работ', house: 'ул. Навои, 12' }[m];
-  $('tradeH').textContent = house ? 'Что делаете в этом доме?' : 'Что вы делаете?';
-  $('tradeP').textContent = house ? 'Этапы и материалы покажем только по этим работам' : 'Отметьте всё, что подходит';
-  $('tradeStep').style.display = $('tradeSkip').style.display = m === 'reg' ? '' : 'none';
-  $('trades').innerHTML = choices().map((k) => `<button data-trade="${k}">${icon(TRADES[k][0])}<span><b>${TRADES[k][1]}</b><small>${TRADES[k][2]}</small></span><i class="ck">${icon('check')}</i></button>`).join('');
-  drawPick();
+  drawWorks();
   show('trade');
   $('trade').querySelector('.body').scrollTop = 0;
 }
+function drawWorks() {
+  const house = mode === 'house', reg = mode === 'reg';
+  $('tradeTitle').textContent = t({ reg: 'reg', mine: 'myWorks', house: 'addr1' }[mode]);
+  $('tradeH').textContent = t(house ? 'houseq' : 'worksq');
+  $('tradeP').textContent = t(house ? 'houseP' : 'worksP');
+  $('tradeStep').hidden = $('tradeSkip').hidden = !reg;
+  $('trades').innerHTML = choices().map((k) => `<button data-trade="${k}">${icon(TRADES[k].ic)}<span><b>${nm(k)}</b><small>${pick(TRADES[k].about)}</small></span><i class="ck">${icon('check')}</i></button>`).join('');
+  drawPick();
+}
 function drawPick() {
   document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', picked.has(b.dataset.trade)));
-  const all = choices().every((k) => picked.has(k));
-  $('allWorks').textContent = all ? 'Снять все галочки' : mode === 'house' ? 'Отметить все' : 'Делаю всё, строю под ключ';
-  $('tradeOk').textContent = picked.size ? `Готово, выбрано ${picked.size}` : 'Отметьте хотя бы одно';
+  $('allWorks').textContent = t(choices().every((k) => picked.has(k)) ? 'unmark' : mode === 'house' ? 'markAll' : 'allB');
+  $('tradeOk').textContent = t('ok') + (picked.size ? ` (${picked.size})` : '');
 }
 function saveWorks() {
   const list = ALL.filter((k) => picked.has(k));
@@ -297,85 +328,81 @@ function enterBuilder() {
   registered = true;
   drawHome();
   show('home');
+  $('home').querySelector('.body').scrollTop = 0;
 }
 function drawStages() {
-  const w = houses[0].works;
-  $('stages').innerHTML = w.length ? w.map((k, n) => {
-    done[k] ??= TRADES[k][7].map((_, i) => !n && i < 2);
-    const pct = Math.round(done[k].filter(Boolean).length / done[k].length * 100);
-    return `<div class="wk"><span>${TRADES[k][1]}</span><span>${pct}%</span></div>` + TRADES[k][7].map((t, i) => `<button class="st" data-stage="${k},${i}" aria-pressed="${done[k][i]}"><i>${icon('check')}</i>${t}</button>`).join('');
-  }).join('') : '<small style="margin-top:8px">Виды работ не выбраны. Нажмите «Изменить», и здесь появятся этапы.</small>';
+  $('stages').innerHTML = houses[0].works.map((k, n) => {
+    const st = TRADES[k].stages;
+    done[k] ??= st.map((_, i) => !n && i < 2);
+    return `<div class="wk"><span>${nm(k)}</span><span>${Math.round(done[k].filter(Boolean).length / st.length * 100)}%</span></div>` + st.map((x, i) => `<button class="st" data-stage="${k},${i}" aria-pressed="${done[k][i]}"><i class="ck">${icon('check')}</i>${pick(x)}</button>`).join('');
+  }).join('') || `<small>${t('noWorks')}</small>`;
 }
 function drawHome() {
   const [today, next] = houses.map((h) => h.works);
-  $('jobText').textContent = (today.length ? TRADES[today[0]][4] : 'Работа на доме') + ', хозяин Бакыт';
-  $('nextText').textContent = next.length ? TRADES[next[0]][5] : 'Осмотр дома';
+  $('date').textContent = dateText();
+  $('jobText').textContent = `${today.length ? pick(TRADES[today[0]].job) : t('jobAny')}, ${t('owner')}`;
+  $('nextText').textContent = next.length ? pick(TRADES[next[0]].next) : t('nextAny');
   $('matCard').hidden = !today.length;
-  $('mats').innerHTML = today.map((k) => TRADES[k][8].map(([n, q]) => `<div class="mt"><span>${n}</span><b>${q}</b></div>`).join('')).join('');
-  $('ava').textContent = userName[0].toUpperCase();
-  $('who').textContent = userName + ' уста';
-  $('whoTrade').textContent = mine.length === ALL.length ? 'Строю под ключ' : mine.length ? mine.slice(0, 2).map((k) => TRADES[k][1]).join(', ') + (mine.length > 2 ? ` и ещё ${mine.length - 2}` : '') : 'Виды работ не выбраны';
+  $('mats').innerHTML = today.flatMap((k) => TRADES[k].mats).map(([n, q, u]) => `<div class="mt"><span>${pick(n)}</span><b>${num(q)} ${pick(u)}</b></div>`).join('');
+  $('who').textContent = `${userName} уста`;
+  $('whoTrade').textContent = mine.length === ALL.length ? t('turnkey') : mine.length ? mine.slice(0, 2).map(nm).join(', ') + (mine.length > 2 ? ' ' + t('more', { n: mine.length - 2 }) : '') : t('noTrade');
   drawStages();
-  $('home').querySelector('.body').scrollTop = 0;
 }
-$('menuBody').innerHTML = `<button class="now soft" data-go="home" style="border-radius:16px;font-weight:800">${icon('cal')}Главный экран</button>` + [
-  [['house', 'Мои дома', '3'], ['plan', 'План работ', ''], ['book', 'Брони и предоплаты', '2']],
-  [['people', 'Кто пришёл', 'сегодня', 'crew'], ['wallet', 'Зарплата и авансы', '']],
-  [['bill', 'Расходы и чеки', ''], ['calc', 'Расчёт материалов', ''], ['photo', 'Фото работ', ''], ['report', 'Отчёт хозяину', '']],
-  [['hammer', 'Мои виды работ', '', 'mine'], ['search', 'Ищу строителя', '', 'client'], ['card', 'Тариф и оплата', ''], ['gear', 'Настройки', ''], ['help', 'Помощь', ''], ['out', 'Выйти', '', 'login']]
-].map((g) => `<div class="list">${g.map(([k, t, v, to]) => `<button ${to ? `data-go="${to}"` : `data-soon="${t}"`}>${icon(k)}<span>${t}</span><small>${v}</small></button>`).join('')}</div>`).join('');
-$('need').innerHTML = [['key', 'Дом под ключ'], ...ALL.map((k) => TRADES[k])].map(([ic, t]) => `<button data-need aria-pressed="false">${icon(ic)}${t}</button>`).join('');
-
-const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
-const OPTS = [['Пришёл', '#1E6B43', 1], ['Полдня', '#6B3FA0', .5], ['Не пришёл', '#A3231F', 0], ['Отпросился', '#4A525C', 0]];
-const marks = CREW.map(() => null);
-const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0сом';
-
-$('people').innerHTML = CREW.map(([name], i) => `<div class="card p"><div class="row"><b style="font-size:18px">${name}</b><small id="pay${i}"></small></div><div class="opts">${OPTS.map(([t], j) => `<button data-mark="${i},${j}">${t}</button>`).join('')}</div></div>`).join('');
-
 function drawCrew() {
   let sum = 0;
-  CREW.forEach(([, day], i) => {
-    const pay = marks[i] === null ? 0 : day * OPTS[marks[i]][2];
+  $('people').innerHTML = CREW.map(([name, day], i) => {
+    const pay = marks[i] === null ? 0 : day * OPTS[marks[i]][3];
     sum += pay;
-    $('pay' + i).textContent = marks[i] === null ? 'не отмечен' : money(pay);
-  });
-  document.querySelectorAll('[data-mark]').forEach((b) => {
-    const [i, j] = b.dataset.mark.split(',').map(Number), on = marks[i] === j;
-    b.setAttribute('aria-pressed', on);
-    b.style.background = on ? OPTS[j][1] : '';
-    b.style.color = on ? '#fff' : '';
-  });
-  const n = marks.filter((m) => m !== null).length;
-  $('sum').textContent = money(sum);
-  $('count').textContent = `Отмечено ${n} из ${CREW.length}`;
-  $('homeCrew').textContent = n ? `Отмечено ${n} из ${CREW.length}` : '5 учеников, не отмечены';
-  $('homeBtn').textContent = n ? 'Изменить' : 'Отметить';
+    return `<div class="sec" style="padding-block:14px"><div class="row"><b>${name}</b><small>${marks[i] === null ? t('unm') : num(pay) + ' сом'}</small></div><div class="opts">${OPTS.map(([x, c, cb], j) => `<button data-mark="${i},${j}" aria-pressed="${marks[i] === j}" style="--c:${c};--cb:${cb}">${pick(x)}</button>`).join('')}</div></div>`;
+  }).join('');
+  const n = marks.filter((m) => m !== null).length, m = CREW.length;
+  $('sum').textContent = num(sum) + ' сом';
+  $('count').textContent = t('marked', { n, m });
+  $('homeCrew').textContent = t(n ? 'marked' : 'none', { n, m });
+  $('homeBtn').textContent = t(n ? 'change' : 'mark');
+}
+function drawClient() {
+  $('hello').textContent = t('hello', { n: userName });
+  $('need').innerHTML = ['full', ...ALL].map((k) => `<button data-need="${k}" aria-pressed="${need.has(k)}">${icon(k === 'full' ? 'key' : TRADES[k].ic)}<span>${k === 'full' ? t('full') : nm(k)}</span><i class="ck">${icon('check')}</i></button>`).join('');
+}
+function drawAll() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a === 'lang' ? 'langT' : e.dataset.a)));
+  $('userName').placeholder = t('namePh');
+  $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC');
+  $('quick').innerHTML = [['bill', 'expense'], ['photo', 'photo'], ['book', 'booking'], ['report', 'report']].map(([ic, k]) => `<button data-soon="${k}">${icon(ic)}<span>${t(k)}</span></button>`).join('');
+  $('menuBody').innerHTML = MENU.map(([g, rows]) => `<div class="gh">${t(g)}</div><div class="list">${rows.map(([ic, k, to]) => `<button ${to ? `data-go="${to}"` : `data-soon="${k}"`}>${icon(ic)}<span>${t(k)}</span></button>`).join('')}</div>`).join('');
+  drawWorks();
+  drawHome();
+  drawCrew();
+  drawClient();
 }
 
 function show(id) {
+  current = id;
   for (const x of document.querySelectorAll('.scr')) if (x.id !== 'splash') x.hidden = x.id !== id;
 }
 function reset() {
   registered = false;
+  langFrom = null;
   mine = [];
+  need.clear();
   houses.forEach((h) => { h.works = []; });
   for (const k in done) delete done[k];
   marks.fill(null);
-  drawCrew();
   $('userName').value = userName = '';
-  document.querySelectorAll('[data-need]').forEach((b) => b.setAttribute('aria-pressed', false));
+  drawAll();
 }
 function go(id) {
   if (id === 'login') reset();
   if (id === 'mine') return openWorks('mine');
-  if (id === 'client') $('hello').textContent = `Здравствуйте, ${userName}!`;
-  show(id);
+  // From the menu, the language screen returns to where the person was.
+  if (id === 'lang') langFrom = current === 'login' ? null : current;
+  if (id === 'client') drawClient();
+  show({ crew: 'crewScr', client: 'clientScr' }[id] ?? id);
 }
 let toastTimer, splashTimer;
-function soon(name) {
-  say(`«${name}»: этот экран ещё не нарисован`);
-}
 function say(text) {
   $('toast').textContent = text;
   $('toast').style.opacity = 1;
@@ -393,42 +420,41 @@ function showSplash() {
   void $('splash').offsetWidth;
   $('splash').style.opacity = 1;
   $('splash').hidden = false;
-  go('login');
+  reset();
+  show('lang');
   splashTimer = setTimeout(hideSplash, 3900);
 }
+const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.go) go(b.dataset.go);
-  else if (b.dataset.soon) soon(b.dataset.soon);
-  else if (b.dataset.mark) { const [i, j] = b.dataset.mark.split(',').map(Number); marks[i] = marks[i] === j ? null : j; drawCrew(); }
+  const d = b.dataset;
+  if (d.lang) { lang = d.lang; drawAll(); show(langFrom ?? 'login'); langFrom = null; }
+  else if (d.go) go(d.go);
+  else if (d.soon) say(t('soon', { n: t(d.soon) }));
+  else if (d.mark) { const [i, j] = d.mark.split(',').map(Number); marks[i] = marks[i] === j ? null : j; drawCrew(); $('people').querySelector(`[data-mark="${d.mark}"]`).focus({ preventScroll: true }); }
+  else if (d.role) { role = d.role; $('nameStep').style.width = role === 'builder' ? '66%' : '100%'; $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC'); show('name'); }
+  else if (d.trade) { toggle(picked, d.trade); drawPick(); }
+  else if (d.stage) { const [k, i] = d.stage.split(','); done[k][i] = !done[k][i]; drawStages(); }
+  else if (d.need) { toggle(need, d.need); b.setAttribute('aria-pressed', need.has(d.need)); }
   else if (b.id === 'all') { marks.fill(0); drawCrew(); }
-  else if (b.dataset.role) {
-    role = b.dataset.role;
-    $('nameHint').textContent = role === 'builder' ? 'Это имя увидят хозяева домов в отчёте' : 'Так к вам обратится мастер';
-    $('step3').style.display = role === 'builder' ? '' : 'none';
-    show('name');
-  }
-  else if (b.dataset.trade) { const k = b.dataset.trade; picked.has(k) ? picked.delete(k) : picked.add(k); drawPick(); }
-  else if (b.dataset.stage) { const [k, i] = b.dataset.stage.split(','); done[k][i] = !done[k][i]; drawStages(); }
-  else if (b.dataset.need !== undefined) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
   else if (b.id === 'allWorks') { const c = choices(); picked = new Set(c.every((k) => picked.has(k)) ? [] : c); drawPick(); }
-  else if (b.id === 'tradeOk') { if (picked.size) saveWorks(); else say('Отметьте хотя бы один вид работ'); }
+  else if (b.id === 'tradeOk') { if (picked.size) saveWorks(); else say(t('need1')); }
   else if (b.id === 'tradeSkip') enterBuilder();
   else if (b.id === 'tradeBack') show({ reg: 'name', mine: 'menu', house: 'home' }[mode]);
   else if (b.id === 'editHouse') openWorks('house');
   else if (b.id === 'toBuilder') registered ? show('home') : openWorks('reg');
-  else if (b.id === 'findBtn') say('Поиск ещё не открыт: сначала собираем мастеров');
+  else if (b.id === 'findBtn') say(t('notOpen'));
   else if (b.id === 'again') showSplash();
 });
 $('nameForm').addEventListener('submit', (e) => {
   e.preventDefault();
   userName = $('userName').value.trim();
-  $('nameErr').textContent = userName ? '' : 'Напишите своё имя';
-  if (userName) role === 'builder' ? openWorks('reg') : go('client'); else $('userName').focus();
+  $('nameErr').textContent = userName ? '' : t('nameErr');
+  if (!userName) return $('userName').focus();
+  if (role === 'builder') openWorks('reg'); else go('client');
 });
 $('userName').addEventListener('input', () => { $('nameErr').textContent = ''; });
-drawCrew();
 showSplash();
 }
 </script>
