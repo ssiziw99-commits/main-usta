@@ -126,8 +126,8 @@ svg.m{fill:currentColor;flex:none;display:block}
 #othF{animation:fd .25s}#othF label{display:block;font-size:13px;font-weight:700;color:var(--tm);margin:14px 0 8px 4px}.of{display:flex;align-items:center;gap:10px;border:2px solid var(--b);border-radius:16px;padding:7px 12px 7px 8px}
 #say{flex:1;border:0;outline:0;resize:none;background:none;height:46px;padding:0;margin:0;font:700 17px/23px Manrope,system-ui,sans-serif;color:var(--tx);display:block}#say.one{padding-top:11px}#say::placeholder{color:#5B7579;font-weight:500}
 .pop svg{animation:pp .32s cubic-bezier(.3,1.600,.5,1)}@keyframes pp{from{transform:scale(.4);opacity:0}}
-#got{padding:10px 4px 0;font-size:14px;color:var(--tm);font-weight:400}#got>div{display:flex;align-items:center;gap:10px;color:var(--tx);margin-bottom:8px}#got .bx{width:36px;height:36px;border-radius:10px}#got .bx svg{width:22px;height:22px}#got b{font-size:17px;line-height:1.25;display:block}#got small{font-size:13px}#got .tx{min-height:40px;padding:0 8px;font-size:14px;font-weight:700;border-radius:12px}
-#got .ask{background:var(--ts);border-radius:14px;padding:4px 6px 4px 14px;justify-content:space-between;font-size:15px;font-weight:600}
+#got{padding:10px 4px 0;font-size:14px;color:var(--tm);font-weight:400}#got .wr{margin-bottom:8px}#got .wr>span:nth-child(2){flex:1}#got b{font-size:17px;line-height:1.25;display:block}#got small{font-size:13px}#got .hint{margin-bottom:8px}#got .tx{min-height:40px;padding:0 8px;font-size:14px;font-weight:700;border-radius:12px}
+#got .ask{display:flex;align-items:center;color:var(--tx);margin-bottom:8px;background:var(--ts);border-radius:14px;padding:4px 6px 4px 14px;justify-content:space-between;font-size:15px;font-weight:600}
 .pk{position:absolute;inset:0;z-index:3;background:#fff;display:flex;flex-direction:column;animation:first .3s cubic-bezier(.215,.61,.355,1)}.pk>div{flex:1;overflow-y:auto;padding:20px 14px 10px}.pk h2{font-size:22px;margin:0 6px 12px}.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pg button{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;border-radius:16px;border:2px solid transparent;padding:11px 3px 9px;font-weight:700;font-size:13px;line-height:1.2;overflow-wrap:anywhere;color:var(--tx);transition:background-color .18s,border-color .18s}.pg button[aria-pressed=true]{background:var(--soft);border-color:var(--b)}.pg svg{width:32px;height:32px;color:var(--b)}.pk>.tb{flex:none;margin:12px 20px 18px;width:auto}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl{position:relative;background:#fff;border-radius:22px;padding:14px;min-height:128px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh);border:2.500px solid transparent}.tl b{margin-top:auto;font-size:16px;line-height:1.2}.tl small{font-size:13px;line-height:1.3}.tl .ck{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #A9B6CD;display:grid;place-items:center;color:transparent}.tl .ck svg{width:17px;height:17px;stroke-width:3.500}.tl[aria-pressed=true]{border-color:var(--k)}.tl[aria-pressed=true] .ck{background:var(--k);border-color:var(--k);color:#fff}</style>
 <div class="in"><h1 id="tradeH"></h1><p style="font-size:14px;margin-top:4px" id="tradeP"></p><div id="trades"></div>
@@ -300,7 +300,7 @@ const TEXT = {
   langQ: 'Выберите язык/Тилди тандаңыз/Тилни танланг', langH: 'Его можно поменять в любой момент в меню/Аны каалаган убакта менюдан өзгөртсөңүз болот/Уни исталган вақтда менюдан ўзгартириш мумкин',
   modeB: 'Режим строителя/Курулушчу режими/Қурувчи режими', modeC: 'Режим заказчика/Буйрутмачы режими/Буюртмачи режими', nameL: 'Имя/Аты/Исм', nameWhy: 'Чтобы продолжить, укажите имя/Улантуу үчүн атыңызды жазыңыз/Давом этиш учун исмингизни ёзинг',
   other: 'Другое/Башка/Бошқа', otherP: 'Напишите своими словами/Өз сөзүңүз менен жазыңыз/Ўз сўзингиз билан ёзинг', otherPh: 'Например: ставлю кирпичи/Мисалы: кыш тизем/Масалан: ғишт тераман',
-  byWords: 'Подобрано по словам/Сөздөр боюнча тандалды/Сўзлар бўйича танланди', edit: 'Изменить/Өзгөртүү/Ўзгартириш', notGot: 'Пока не понял. Напишите подробнее или/Азырынча түшүнгөн жокмун. Кененирээк жазыңыз же/Ҳозирча тушунмадим. Батафсилроқ ёзинг ёки', pickOwn: 'выберите сами/өзүңүз тандаңыз/ўзингиз танланг', pickT: 'Выберите работы/Иштерди тандаңыз/Ишларни танланг',
+  tapIt: 'Нажмите, чтобы выбрать/Тандоо үчүн басыңыз/Танлаш учун босинг', fromList: 'Выбрать из списка/Тизмеден тандоо/Рўйхатдан танлаш', notGot: 'Пока не понял. Напишите подробнее или/Азырынча түшүнгөн жокмун. Кененирээк жазыңыз же/Ҳозирча тушунмадим. Батафсилроқ ёзинг ёки', pickOwn: 'выберите сами/өзүңүз тандаңыз/ўзингиз танланг', pickT: 'Выберите работы/Иштерди тандаңыз/Ишларни танланг',
   askMono: 'Монолит тоже делаете?/Монолит да жасайсызбы?/Монолит ҳам қиласизми?', askBrick: 'Кладку тоже делаете?/Кыш да тизесизби?/Ғишт ҳам терасизми?', add: 'Добавить/Кошуу/Қўшиш',
   back: 'Назад/Артка/Орқага', menu: 'Меню', bell: 'Уведомления/Билдирүүлөр/Билдиришномалар', close: 'Закрыть/Жабуу/Ёпиш',
   canStart: 'Можно начинать работу/Ишти баштасаңыз болот/Ишни бошлашингиз мумкин', startWork: 'Начать работу/Ишти баштоо/Ишни бошлаш',
@@ -480,10 +480,11 @@ function understand(text) {
   const only = (...d) => found.get('inside')?.size && [...found.get('inside')].every((x) => d.some((y) => x.startsWith(y)));
   if (((found.has('front') || found.has('roof')) && only('покраска', 'штукатурка')) || (found.has('pave') && only('плитка'))) found.delete('inside');
   // The word still being typed: «кирп» → masonry.
-  const last = parts.at(-1)?.split(/[^a-zа-я']+/).at(-1);
-  if (!found.size && last?.length > 2 && !/[\s.,!]$/.test(text)) {
-    const g = RULES.find(([, stems]) => stems.some((x) => !x.endsWith('=') && x.startsWith(last)));
-    if (g) add(g[0], g[2]);
+  const words = parts.at(-1)?.split(/[^a-zа-я']+/) ?? [], last = words.at(-1);
+  if (!found.size && last?.length > (words.length > 1 ? 2 : 1) && !/[\s.,!]$/.test(text)) {
+    for (const [k, stems, d] of RULES) if (found.size < 3 && stems.some((x) => x.replace('=', '').startsWith(last))) add(k, d);
+    if (found.size < 3 && ['двери', 'эшик', 'eshik'].some((x) => x.startsWith(last))) { add('door'); }
+    found.guess = found.size > 1;
   }
   return found;
 }
@@ -503,7 +504,7 @@ let mine = [];                                   // works the builder does; empt
 const houses = [{ works: [] }, { works: [] }];   // today's house, tomorrow's house
 const done = {};                                 // stages of today's house, by work
 const marks = CREW.map(() => null);
-let said = '', typed = new Map(), othOpen = false;   // «Другое»: the text, the works taken from it, field opened
+let said = '', heard = new Map(), typed = new Map(), othOpen = false;   // «Другое»: the text, what it suggests, works already chosen there, field opened
 let mode = 'reg', picked = new Set();            // works screen: 'reg' | 'mine' | 'house'
 const need = new Set();
 
@@ -516,7 +517,7 @@ function openWorks(m) {
     // Works chosen earlier stay visible in the field.
     typed = new Map([...typed].filter(([k]) => picked.has(k)));
     mine.filter((k) => !BASE.includes(k) && !typed.has(k)).forEach((k) => typed.set(k, new Set()));
-    othOpen = !!said || typed.size > 0;
+    othOpen = typed.size > 0;
   }
   drawWorks();
   show('trade');
@@ -539,28 +540,45 @@ function drawWorks() {
 function drawPick() {
   const all = choices().every((k) => picked.has(k));
   document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.trade === 'all' ? all : picked.has(b.dataset.trade)));
-  $('tradeOk').textContent = t('ok') + (picked.size ? ` (${picked.size})` : '');
-  $('tradeOk').disabled = !picked.size;
+  const n = new Set([...picked, ...sure()]).size;
+  $('tradeOk').textContent = t('ok') + (n ? ` (${n})` : '');
+  $('tradeOk').disabled = !n;
+}
+// Works that «Готово» takes from the text even if nobody tapped them; several guesses are not certain.
+const sure = () => (mode === 'house' || heard.guess ? [] : [...heard.keys()]);
+function take(k) {
+  typed.set(k, new Set([...(typed.get(k) ?? []), ...(heard.get(k) ?? [])]));
+  picked.add(k);
 }
 let sayIcon = '';
 function drawSaid() {
-  const keys = [...typed.keys()].filter((k) => picked.has(k)), first = keys[0] ?? 'other';
+  const mineNow = [...typed.keys()].filter((k) => picked.has(k));
+  const fresh = [...heard.keys()].filter((k) => !picked.has(k) || [...heard.get(k)].some((d) => !typed.get(k)?.has(d)));
+  const first = [...heard.keys()][0] ?? 'other';
   if (first !== sayIcon) { sayIcon = first; $('sayI').className = 'bx'; void $('sayI').offsetWidth; $('sayI').className = 'bx pop'; $('sayI').innerHTML = logo(first); }
   $('say').classList.add('one');
   if ($('say').scrollHeight > 50) $('say').classList.remove('one');
-  const ask = picked.has('full') ? '' : keys.includes('brick') && !picked.has('mono') ? 'mono' : keys.includes('mono') && !picked.has('brick') ? 'brick' : '';
-  const more = (key) => `<button class="tx rp" data-pick>${t(key)}</button>`;
-  $('got').innerHTML = keys.map((k) => { const d = [...typed.get(k)].map(pick).join(', ') || (TRADES[k]?.about && !BASE.includes(k) ? pick(TRADES[k].about) : ''); return `<div><span class="bx">${logo(k)}</span><span><b>${nm(k)}</b>${d ? `<small>${d}</small>` : ''}</span></div>`; }).join('')
+  const row = (k, on) => {
+    const d = [...((on ? typed : heard).get(k) ?? [])].map(pick).join(', ') || (TRADES[k]?.about && !BASE.includes(k) ? pick(TRADES[k].about) : '');
+    return `<button class="pickc wr" ${on ? 'data-drop' : 'data-take'}="${k}" aria-pressed="${on}"><span class="bx">${logo(k)}</span><span><b>${nm(k)}</b>${d ? `<small>${d}</small>` : ''}</span><span class="okc"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button>`;
+  };
+  const ask = picked.has('full') ? '' : mineNow.includes('brick') && !picked.has('mono') ? 'mono' : mineNow.includes('mono') && !picked.has('brick') ? 'brick' : '';
+  $('got').innerHTML = (fresh.length ? `<div class="hint">${t('tapIt')}</div>` : '') + fresh.map((k) => row(k, false)).join('') + mineNow.filter((k) => !fresh.includes(k)).map((k) => row(k, true)).join('')
     + (ask ? `<div class="ask"><span>${t(ask === 'mono' ? 'askMono' : 'askBrick')}</span><button class="tx rp" data-more="${ask}">${t('add')}</button></div>` : '')
-    + (keys.length ? `${said ? t('byWords') + ' ·' : ''}${more('edit')}` : said.trim().length > 7 ? t('notGot') + more('pickOwn') : '');
+    + (!heard.size && said.trim().length > 7 ? `${t('notGot')}<button class="tx rp" data-pick>${t('pickOwn')}</button>` : `<button class="tx rp" data-pick>${t('fromList')}</button>`);
 }
-// The field changed: works it gave before go away, new ones are ticked.
-function heard() {
+function listen() {
   said = $('say').value;
-  const now = understand(said);
-  for (const k of typed.keys()) if (!now.has(k)) picked.delete(k);
-  for (const k of now.keys()) if (!typed.has(k)) picked.add(k);
-  typed = now;
+  heard = understand(said);
+  drawSaid();
+  drawPick();
+}
+// A suggestion was tapped: it is chosen at once, the field is free for the next work.
+function choose(k) {
+  take(k);
+  heard.delete(k);
+  if (!heard.size || heard.guess) $('say').value = '';
+  if (!$('say').value) { said = ''; heard = new Map(); $('say').blur(); }
   drawSaid();
   drawPick();
 }
@@ -572,6 +590,9 @@ function openPicker() {
   $('trade').append(p);
 }
 function saveWorks() {
+  sure().forEach(take);
+  said = '';
+  heard = new Map();
   const list = ALL.filter((k) => picked.has(k));
   if (mode === 'house') houses[0].works = list;
   else {
@@ -724,6 +745,7 @@ function reset() {
   langFrom = null;
   mine = [];
   said = '';
+  heard = new Map();
   typed = new Map();
   othOpen = false;
   need.clear();
@@ -777,11 +799,13 @@ document.addEventListener('click', (e) => {
   else if (d.mark) { const [i, j] = d.mark.split(',').map(Number); marks[i] = marks[i] === j ? null : j; drawCrew(); $('people').querySelector(`[data-mark="${d.mark}"]`).focus({ preventScroll: true }); }
   else if (d.role) { role = d.role; $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC'); show('name'); }
   else if (d.trade === 'all') { const c = choices(); picked = new Set(c.every((k) => picked.has(k)) ? [] : c); drawPick(); }
-  else if (d.trade) { toggle(picked, d.trade); drawSaid(); drawPick(); }
+  else if (d.trade) { toggle(picked, d.trade); if (mode !== 'house' && !picked.has(d.trade)) typed.delete(d.trade); drawSaid(); drawPick(); }
   else if (b.id === 'oth') { othOpen = true; $('oth').hidden = true; $('othF').hidden = false; $('say').focus(); $('othF').scrollIntoView({ block: 'nearest' }); }
+  else if (d.take) choose(d.take);
+  else if (d.drop) { picked.delete(d.drop); typed.delete(d.drop); drawSaid(); drawPick(); }
   else if (d.more) { picked.add(d.more); typed.set(d.more, new Set()); drawSaid(); drawPick(); }
   else if ('pick' in d) openPicker();
-  else if (d.own) { toggle(picked, d.own); if (picked.has(d.own) && !BASE.includes(d.own)) typed.set(d.own, new Set()); b.setAttribute('aria-pressed', picked.has(d.own)); drawSaid(); drawPick(); }
+  else if (d.own) { toggle(picked, d.own); if (!picked.has(d.own)) typed.delete(d.own); else if (!BASE.includes(d.own)) typed.set(d.own, new Set()); b.setAttribute('aria-pressed', picked.has(d.own)); drawSaid(); drawPick(); }
   else if ('close' in d) b.parentNode.remove();
   else if (d.stage) { const [k, i] = d.stage.split(','); done[k][i] = !done[k][i]; drawStages(); }
   else if (d.need) { toggle(need, d.need); b.setAttribute('aria-pressed', need.has(d.need)); }
@@ -805,7 +829,7 @@ $('nameForm').addEventListener('submit', (e) => {
   $('userName').blur();
   if (role === 'builder') openWorks('reg'); else go('client');
 });
-$('say').addEventListener('input', () => { heard(); $('othF').scrollIntoView({ block: 'nearest' }); });
+$('say').addEventListener('input', () => { listen(); $('othF').scrollIntoView({ block: 'nearest' }); });
 $('say').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('say').blur(); } });
 $('userName').addEventListener('input', () => { drawName(); signName(); });
 // Ink ripple from the touch point, as in main taxi.
