@@ -3,45 +3,56 @@
 <head>
 <meta charset="utf-8">
 <title>main usta — просмотр</title>
-<meta name="description" content="Просмотр мобильного приложения main usta для строителей: выбор языка, регистрация, работы по домам, отметка учеников. Данные придуманы для примера.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Просмотр мобильного приложения main usta для строителей: при регистрации на экране строится дом, дальше работы по домам и отметка учеников. Данные придуманы для примера.">
+<meta name="theme-color" content="#1746A8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--b:#1D4FA3;--l:#6FA3EE;--ink:#1A1E24;--mut:#5C6570;--line:#E2E5E9;--edge:#C3C9D1;--t:#F1F5FB;--ok:#1E6B43}
+:root{color-scheme:light;--b:#1F5BD0;--d:#143F98;--l:#6FA3EE;--ink:#10192B;--mut:#56617A;--line:#E3E9F4;--bg:#EEF3FB;--t:#E6EFFE;--c:#E2512A;--sh:0 10px 28px -12px rgba(23,64,143,.28)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:#E9ECF0;color:var(--ink);font:400 16px/1.4 Inter,system-ui,sans-serif}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
-:focus-visible{outline:2px solid var(--b);outline-offset:2px}
-b,h1,h2{font-weight:600;margin:0}
-h1{font-size:26px;line-height:1.2;letter-spacing:-.3px}
-h2{font-size:17px}
-p{margin:0;color:var(--mut)}
-small{font-size:14px;color:var(--mut);display:block}
+body{margin:0;background:#C9DAF5;color:var(--ink);font:500 16px/1.4 Manrope,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}button{transition:transform .15s}
+:focus-visible{outline:3px solid #10192B;outline-offset:2px}
+b,h1,h2{font-weight:800;margin:0}
+h1{font-size:27px;line-height:1.15;letter-spacing:-.6px}h2{font-size:18px;letter-spacing:-.2px}
+p{margin:0;color:var(--mut)}small{font-size:14px;color:var(--mut);display:block}
 .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 0}
-.phone{position:relative;width:390px;height:min(844px,calc(100dvh - 96px));min-height:560px;background:#fff;border-radius:40px;overflow:hidden;box-shadow:0 0 0 8px #1A1E24}
-#again{height:44px;padding:0 20px;border-radius:10px;background:#fff;border:1px solid var(--edge);font-weight:500}
-@media(max-width:480px){.wrap{padding:0;gap:0}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}#again{display:none}}
-.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
-.top{flex:none;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;border-bottom:1px solid var(--line)}
-.top>b{font-size:17px}
-.ic{width:48px;height:48px;display:grid;place-items:center}
-svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.brand{display:flex;align-items:center;gap:8px;font:500 20px Manrope,sans-serif}.brand b,.word b{font-weight:800}.word{font-family:Manrope,Inter,sans-serif}
-.body{flex:1;overflow-y:auto}
-.pad{padding:28px 20px;display:flex;flex-direction:column;gap:12px}
-.sec{padding:20px;border-bottom:1px solid var(--line)}
+.phone{position:relative;width:390px;height:min(844px,calc(100dvh - 96px));min-height:600px;background:var(--bg);border-radius:46px;overflow:hidden;box-shadow:0 0 0 10px #10192B,0 40px 80px -20px rgba(16,40,100,.5)}
+#again{height:46px;padding:0 22px;border-radius:23px;background:#fff;font-weight:700;box-shadow:var(--sh)}
+@media(max-width:480px){.wrap{padding:0;gap:0}.phone{width:100%;height:100vh;height:100dvh;min-height:0;border-radius:0;box-shadow:none}#again{display:none}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+.ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:#fff;box-shadow:var(--sh);flex:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.body{flex:1;overflow-y:auto;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.card{background:#fff;border-radius:24px;padding:18px;box-shadow:var(--sh);width:100%}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
-.btn{min-height:50px;padding:6px 16px;border-radius:10px;border:1px solid var(--edge);font-weight:500;text-align:center;width:100%;display:flex;align-items:center;justify-content:center;line-height:1.2}
-.pri{background:var(--b);border-color:var(--b);color:#fff}
-.link{color:var(--b);font-weight:500;min-height:44px;flex:none}
-.foot{flex:none;border-top:1px solid var(--line);padding:12px 20px 16px;background:#fff}
-.step{flex:none;height:2px;background:var(--line)}.step i{display:block;height:100%;background:var(--b)}
-.list button{width:100%;min-height:52px;display:flex;align-items:center;gap:16px;padding:8px 20px}
-.list button>span{flex:1}.list svg{color:var(--mut)}
-@keyframes in{from{opacity:0}}
-.scr:not([hidden])>.body{animation:in .2s ease-out}
+.btn{min-height:56px;padding:8px 18px;border-radius:18px;font-weight:800;font-size:17px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;line-height:1.2;background:var(--t);color:var(--d)}
+.pri{background:linear-gradient(135deg,#3F86F2,#1A4CB0);color:#fff;box-shadow:0 12px 24px -10px rgba(26,76,176,.75)}
+.pri[data-off=true]{background:#7E8CA8;box-shadow:none}
+.dark{background:#10192B;color:#fff}
+.chip{min-height:44px;padding:4px 16px;border-radius:14px;background:var(--t);color:var(--d);font-weight:800;font-size:15px;flex:none;display:flex;align-items:center}
+.tile{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:var(--k);flex:none}
+.brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:500}
+/* building scene */
+.scene{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#3F84EA}
+.scene svg{width:100%;height:100%;display:block}
+#scene{height:46%;transition:height .5s cubic-bezier(.3,.9,.3,1)}#scene.low{height:25%}
+.p{opacity:0;transform:translateY(-70px);transition:transform .75s cubic-bezier(.3,1.35,.5,1),opacity .35s}.p.on{opacity:1;transform:none}.p.late.on{transition-delay:.35s}.p.fade{transform:none}
+.cl{animation:cl 26s linear infinite alternate}@keyframes cl{to{transform:translateX(60px)}}
+.swing{transform-box:view-box;transform-origin:195px 50px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-2.500deg)}to{transform:rotate(2.500deg)}}
+.arm{transform-box:view-box;transform-origin:76px 279px;animation:arm 1.3s ease-in-out infinite alternate}@keyframes arm{from{transform:rotate(-8deg)}to{transform:rotate(16deg)}}
+.smoke circle{animation:smk 3.600s ease-out infinite}@keyframes smk{from{opacity:.8;transform:none}to{opacity:0;transform:translate(14px,-34px)}}
+/* onboarding sheet */
+.ob{top:42%;background:#fff;border-radius:32px 32px 0 0;box-shadow:0 -12px 40px -10px rgba(16,40,100,.35)}
+.ob.tall{top:21%;background:var(--bg)}
+.ob .in{flex:1;overflow-y:auto;scrollbar-width:none;padding:28px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.ob:not([hidden]){animation:up .45s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(50px);opacity:.3}}
+#obBack{position:absolute;left:16px;top:16px;z-index:3}
+.dots{position:absolute;left:50%;transform:translateX(-50%);top:calc(42% + 11px);transition:top .5s;z-index:3;display:flex;gap:6px}.dots i{width:8px;height:6px;border-radius:5px;background:#C3D0E6;transition:width .3s}.dots .on{width:26px;background:var(--b)}#scene.low~.dots{top:calc(21% + 11px)}
+.badge{width:84px;height:84px;border-radius:28px;background:#fff;display:grid;place-items:center;margin:-66px auto 0;box-shadow:var(--sh);flex:none}
+@media(max-height:700px){.ob .in{padding-top:26px;gap:9px}h1{font-size:24px}.btn{min-height:52px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -50,99 +61,115 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <symbol id="arc" viewBox="0 0 100 100"><path transform="scale(1.5625)" d="M37.21 2.46A30 30 0 0 1 61.54 26.79L49.97 28.83A18.25 18.25 0 0 0 35.17 14.03Z"/></symbol>
 <symbol id="ham" viewBox="0 0 100 100"><g transform="rotate(35 50 50) translate(6 6) scale(.88)"><rect x="43.5" y="40" width="7" height="31" rx="3" fill="#6FA3EE"/><rect x="32.5" y="30" width="7.5" height="15" rx="1.8" fill="#1D4FA3"/><path d="M39 32.5H55C62 32.5 67 36 69 43C64 40 60 41 55 42.5H39Z" fill="#1D4FA3"/></g></symbol>
 <symbol id="logo" viewBox="0 0 100 100"><use href="#arc" fill="#6FA3EE"/><g fill="#1D4FA3"><use href="#arc" transform="rotate(90 50 50)"/><use href="#arc" transform="rotate(180 50 50)"/><use href="#arc" transform="rotate(270 50 50)"/></g><use href="#ham"/></symbol>
-</svg>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1746A8"/><stop offset=".55" stop-color="#3F84EA"/><stop offset="1" stop-color="#B9D8FF"/></linearGradient>
+<linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A4D"/><stop offset="1" stop-color="#D9431C"/></linearGradient>
+<linearGradient id="wallG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE6D6"/></linearGradient>
+<linearGradient id="landG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C62C4"/><stop offset="1" stop-color="#17408F"/></linearGradient>
+<linearGradient id="cardB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F86F2"/><stop offset="1" stop-color="#1A4CB0"/></linearGradient>
+<linearGradient id="cardC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A6B"/><stop offset="1" stop-color="#E2512A"/></linearGradient>
+<pattern id="bricks" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5H16M0 6.500H16M4 0V6M12 6V12" stroke="#F0B596" stroke-width="1" fill="none"/></pattern>
+</defs></svg>
 <div class="wrap">
 <main class="phone">
 
-<section class="scr" id="lang" hidden>
-<style>.lng button{min-height:62px;border-top:1px solid var(--line);font-size:19px;font-weight:500;justify-content:space-between}.lng button:last-child{border-bottom:1px solid var(--line)}</style>
-<div class="body" style="display:flex;flex-direction:column;justify-content:center;gap:28px">
-<div style="text-align:center"><svg width="72" height="72" aria-hidden="true"><use href="#logo"/></svg>
-<p style="margin-top:20px;font-size:17px;line-height:1.6"><span lang="uz">Тилни танланг</span><br><span lang="ky">Тилди тандаңыз</span><br><span lang="ru">Выберите язык</span></p></div>
-<div class="list lng"><button data-lang="uz" lang="uz">Ўзбекча<svg class="i"><use href="#x-next"/></svg></button><button data-lang="ky" lang="ky">Кыргызча<svg class="i"><use href="#x-next"/></svg></button><button data-lang="ru" lang="ru">Русский<svg class="i"><use href="#x-next"/></svg></button></div></div>
+<div class="scene" id="scene"></div>
+<button class="ic" id="obBack" data-a="back"><svg class="i"><use href="#x-back"/></svg></button>
+<div class="dots" id="dots"><i></i><i></i><i></i></div>
+
+<section class="scr ob" id="lang" hidden>
+<style>.lng{display:flex;align-items:center;gap:14px;border-radius:20px;background:var(--bg);padding:10px 16px 10px 12px;min-height:66px;width:100%}.lng svg:first-child{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:0 3px 8px rgba(16,40,100,.25)}.lng span{flex:1}.lng b{font-size:18px;display:block;line-height:1.2}.lng .i{color:var(--b)}</style>
+<div style="flex:none"><div class="badge"><svg width="60" height="60" aria-hidden="true"><use href="#logo"/></svg></div></div>
+<div class="in" style="padding-top:12px;justify-content:center"><h1 style="text-align:center;margin-bottom:6px">main usta</h1>
+<button class="lng" data-lang="uz" lang="uz"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#1EB0D8" d="M0 0h44v15H0z"/><path fill="#fff" d="M0 14h44v16H0z"/><path fill="#2BA84A" d="M0 29h44v15H0z"/><path fill="#D8344A" d="M0 14h44v1.500H0zM0 28.500h44V30H0z"/><circle cx="15" cy="8" r="4.500" fill="#fff"/><circle cx="17" cy="8" r="4.200" fill="#1EB0D8"/><g fill="#fff"><circle cx="24" cy="10" r="1"/><circle cx="28" cy="10" r="1"/><circle cx="32" cy="10" r="1"/><circle cx="28" cy="6" r="1"/><circle cx="32" cy="6" r="1"/></g></svg><span><b>Ўзбекча</b><small>Хуш келибсиз</small></span><svg class="i"><use href="#x-next"/></svg></button>
+<button class="lng" data-lang="ky" lang="ky"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#E4002B" d="M0 0h44v44H0z"/><circle cx="22" cy="22" r="12.500" fill="none" stroke="#FFD500" stroke-width="4" stroke-dasharray="1.700 1.572"/><circle cx="22" cy="22" r="9.500" fill="#FFD500"/><path d="M15 19q7 4 14 0M15 25q7-4 14 0M19 15q3 7 0 14M25 15q-3 7 0 14" stroke="#E4002B" stroke-width="1.200" fill="none"/></svg><span><b>Кыргызча</b><small>Кош келиңиз</small></span><svg class="i"><use href="#x-next"/></svg></button>
+<button class="lng" data-lang="ru" lang="ru"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#fff" d="M0 0h44v15H0z"/><path fill="#1C4DB5" d="M0 14.700h44v15H0z"/><path fill="#D8283A" d="M0 29.300h44V44H0z"/></svg><span><b>Русский</b><small>Добро пожаловать</small></span><svg class="i"><use href="#x-next"/></svg></button></div>
 </section>
 
-<section class="scr" id="login" hidden>
-<div class="top" style="border:0"><button class="ic" data-go="lang" data-a="back"><svg class="i"><use href="#x-back"/></svg></button></div>
-<div class="body pad" style="justify-content:center;padding-bottom:90px">
-<svg width="72" height="72" style="margin:0 auto 12px" aria-hidden="true"><use href="#logo"/></svg>
-<h1 style="text-align:center" data-t="welcome"></h1><p style="text-align:center;margin-bottom:20px" data-t="loginP"></p>
-<button class="btn pri" data-go="role" data-t="google"></button><button class="btn" data-go="role" data-t="apple"></button></div>
+<section class="scr ob" id="login" hidden>
+<div style="flex:none"><div class="badge"><svg width="60" height="60" aria-hidden="true"><use href="#logo"/></svg></div></div>
+<div class="in" style="justify-content:center;padding-top:10px"><h1 style="text-align:center;font-size:30px" data-t="welcome"></h1><p style="text-align:center;margin:0 10px 14px" data-t="loginP"></p>
+<button class="btn pri" data-go="role" data-t="google"></button><button class="btn dark" data-go="role" data-t="apple"></button></div>
 </section>
 
-<section class="scr" id="role" hidden>
-<style>.role{border:1px solid var(--edge);border-radius:12px;padding:20px 18px;display:flex;align-items:center;gap:16px;width:100%}.role b{font-size:18px;display:block;margin-bottom:3px}.role>span{flex:1}.role>svg:first-child{color:var(--b)}.role>svg:last-child{color:var(--mut);width:20px}</style>
-<div class="top"><button class="ic" data-go="login" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><b data-t="reg"></b><span class="ic"></span></div>
-<div class="step"><i style="width:33%"></i></div>
-<div class="body pad"><h1 style="margin-bottom:8px" data-t="whoq"></h1>
-<button class="role" data-role="builder"><svg class="i"><use href="#x-hammer"/></svg><span><b data-t="builder"></b><small data-t="builderP"></small></span><svg class="i"><use href="#x-next"/></svg></button>
-<button class="role" data-role="client"><svg class="i"><use href="#x-search"/></svg><span><b data-t="client"></b><small data-t="clientP"></small></span><svg class="i"><use href="#x-next"/></svg></button>
-<small style="margin-top:4px" data-t="later"></small></div>
+<section class="scr ob" id="role" hidden>
+<style>.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 0 auto;max-height:285px}.rl{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:16px 14px;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;box-shadow:var(--sh)}.rl svg{position:absolute;left:0;top:0;width:100%;height:100%}.rl b{position:relative;font-size:clamp(15px,4.6vw,18px);letter-spacing:-.4px;line-height:1.15}.rl small{position:relative;color:#fff;font-size:13.500px;line-height:1.3;margin-top:5px;font-weight:600}</style>
+<div class="in"><h1 data-t="whoq"></h1><div class="roles">
+<button class="rl" data-role="builder"><svg viewBox="0 0 170 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="url(#cardB)" d="M0 0h170v260H0z"/><circle cx="85" cy="78" r="58" fill="#fff" opacity=".16"/><path d="M37 160q4-42 48-42t48 42z" fill="#FF7A4D"/><path d="M62 122l10 38M108 122l-10 38" stroke="#FFE9A8" stroke-width="7"/><path d="M76 104h18v18q-9 9-18 0z" fill="#E8AE86"/><ellipse cx="85" cy="86" rx="24" ry="27" fill="#F6C6A2"/><path d="M57 72a28 30 0 0 1 56 0z" fill="#fff"/><rect x="50" y="69" width="70" height="8" rx="4" fill="#E6EEFB"/><rect x="80" y="41" width="10" height="26" rx="5" fill="#CFE0FA"/><circle cx="76" cy="89" r="2.700" fill="#10192B"/><circle cx="94" cy="89" r="2.700" fill="#10192B"/><path d="M76 99q9 8 18 0" stroke="#10192B" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M0 150h170v110H0z" fill="#1A4CB0"/></svg><b data-t="builder"></b><small data-t="builderP"></small></button>
+<button class="rl" data-role="client"><svg viewBox="0 0 170 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="url(#cardC)" d="M0 0h170v260H0z"/><circle cx="85" cy="82" r="58" fill="#fff" opacity=".18"/><path d="M50 76h64v64H50z" fill="#fff"/><path d="M40 80L82 42l42 38z" fill="#1F5BD0"/><path d="M73 108h18v32H73z" fill="#1F5BD0"/><path d="M57 88h13v13H57zM94 88h13v13H94z" fill="#A9CBFA"/><circle cx="116" cy="108" r="22" fill="#fff" opacity=".45"/><circle cx="116" cy="108" r="22" fill="none" stroke="#10192B" stroke-width="7"/><path d="M132 125l15 17" stroke="#10192B" stroke-width="10" stroke-linecap="round"/><path d="M0 150h170v110H0z" fill="#C63F19"/></svg><b data-t="client"></b><small data-t="clientP"></small></button>
+</div></div>
 </section>
 
-<section class="scr" id="name" hidden>
-<style>#userName{width:100%;height:52px;border:1px solid var(--edge);border-radius:10px;padding:0 14px;font:400 18px Inter,system-ui,sans-serif;color:var(--ink);background:#fff}.err{color:#A3231F;min-height:22px;font-size:15px}</style>
-<div class="top"><button class="ic" data-go="role" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><b data-t="reg"></b><span class="ic"></span></div>
-<div class="step"><i id="nameStep"></i></div>
-<form class="body pad" id="nameForm" novalidate><h1><label for="userName" data-t="nameq"></label></h1><p id="nameHint"></p>
-<input id="userName" autocomplete="given-name" maxlength="24" aria-describedby="nameErr" style="margin-top:8px">
-<div class="err" id="nameErr" aria-live="polite"></div><button class="btn pri" style="margin-top:auto" data-t="next"></button></form>
+<section class="scr ob" id="name" hidden>
+<style>#userName{width:100%;height:64px;border:2.500px solid #B9CBEA;border-radius:20px;padding:0 20px;font:800 22px Manrope,system-ui,sans-serif;color:var(--ink);background:#fff}#userName::placeholder{color:#65718A;font-weight:600}#userName:focus{outline:0;border-color:var(--b);box-shadow:0 0 0 5px var(--t)}.err{color:#B3261E;font-weight:700;min-height:22px;font-size:15px}</style>
+<form class="in" id="nameForm" novalidate><h1><label for="userName" data-t="nameq"></label></h1><p id="nameHint"></p>
+<input id="userName" autocomplete="given-name" maxlength="16" aria-describedby="nameErr"><div class="err" id="nameErr" aria-live="polite"></div><button class="btn pri" style="margin-top:auto" data-t="next"></button></form>
 </section>
 
-<section class="scr" id="trade" hidden>
-<style>#trades button{min-height:66px;border-top:1px solid var(--line)}#trades{border-bottom:1px solid var(--line)}#trades b{font-weight:500;display:block}
-.ck{width:24px;height:24px;border-radius:6px;border:1.5px solid #8C95A0;display:grid;place-items:center;flex:none}.ck svg{width:16px;height:16px;color:#fff!important;stroke-width:3;opacity:0}
-[aria-pressed=true]>.ck{background:var(--b);border-color:var(--b)}[aria-pressed=true]>.ck svg{opacity:1}#trades [aria-pressed=true]{background:var(--t)}#trades [aria-pressed=true]>svg{color:var(--b)}</style>
-<div class="top"><button class="ic" id="tradeBack" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><b id="tradeTitle"></b><span class="ic"></span></div>
-<div class="step" id="tradeStep"><i style="width:100%"></i></div>
-<div class="body"><div style="padding:24px 20px 6px"><h1 id="tradeH"></h1><p style="margin-top:6px" id="tradeP"></p><button class="link" id="allWorks" style="margin-top:6px"></button></div><div class="list" id="trades"></div></div>
-<div class="foot"><button class="btn pri" id="tradeOk"></button><button class="link" id="tradeSkip" style="width:100%;text-align:center;margin-bottom:-8px" data-t="skip"></button></div>
+<section class="scr ob tall" id="trade" hidden>
+<style>.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl{position:relative;background:#fff;border-radius:22px;padding:14px;min-height:128px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh);border:2.500px solid transparent}.tl b{margin-top:auto;font-size:16px;line-height:1.2}.tl small{font-size:13px;line-height:1.3}.tl .ck{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #A9B6CD;display:grid;place-items:center;color:transparent}.tl .ck svg{width:17px;height:17px;stroke-width:3.500}.tl[aria-pressed=true]{border-color:var(--k)}.tl[aria-pressed=true] .ck{background:var(--k);border-color:var(--k);color:#fff}</style>
+<div class="in" style="padding-top:30px"><div><h1 id="tradeH"></h1><p style="margin-top:4px" id="tradeP"></p></div><button class="btn" id="allWorks" style="background:#fff;flex:none;min-height:50px;font-size:16px;box-shadow:var(--sh)"></button><div class="tiles" id="trades"></div></div>
+<div style="flex:none;padding:12px 20px 14px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 24px -12px rgba(16,40,100,.3)"><button class="btn pri" id="tradeOk"></button><button id="tradeSkip" style="width:100%;height:42px;text-align:center;color:var(--mut);font-weight:700;margin-bottom:-6px" data-t="skip"></button></div>
+</section>
+
+<section class="scr" id="cheer" hidden>
+<style>#cheer{background:linear-gradient(160deg,#3F86F2,#143F98);color:#fff;align-items:center;justify-content:center;gap:24px;text-align:center;overflow:hidden}#cheer .o{width:128px;height:128px;border-radius:50%;background:#fff;display:grid;place-items:center;animation:pop .6s cubic-bezier(.3,1.700,.5,1)}@keyframes pop{from{transform:scale(0)}}#cheer .f{position:absolute;top:-20px;width:11px;height:18px;border-radius:3px;animation:fall 2s linear both}@keyframes fall{to{transform:translateY(920px) rotate(640deg)}}</style>
+<div id="conf"></div><div class="o"><svg width="96" height="96" aria-hidden="true"><use href="#logo"/></svg></div><h1 style="font-size:30px;padding:0 24px" id="cheerT"></h1>
 </section>
 
 <section class="scr" id="home" hidden>
 <style>
-.quick{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
-.quick button{min-height:64px;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 20px;line-height:1.25;font-size:15px}
-.quick svg{color:var(--b)}.quick button:nth-child(odd){border-right:1px solid var(--line)}.quick button:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.wk{display:flex;justify-content:space-between;font-weight:500;color:var(--mut);font-size:15px;margin-top:14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.st{display:flex;align-items:center;gap:12px;width:100%;min-height:44px}.st[aria-pressed=true]{color:var(--mut)}.st[aria-pressed=true]>.ck{background:var(--ok);border-color:var(--ok)}
-.mt{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.mt b,.nums b{font-weight:500}
-.bar{height:4px;border-radius:2px;background:var(--line);margin:14px 0;overflow:hidden}.bar i{display:block;width:61%;height:100%;background:var(--b)}
-.nums{display:flex;justify-content:space-between;gap:10px}
-.tabs{flex:none;height:68px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
-.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--mut)}.tabs [aria-current]{color:var(--b);font-weight:500}
+.hero{position:relative;height:334px;overflow:hidden;margin-bottom:-52px}.hero .scene{height:100%}
+.htop{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.hbrand{background:#fff;border-radius:16px;padding:0 14px 0 9px;height:46px;box-shadow:var(--sh)}
+.stack{padding:0 16px 104px;display:flex;flex-direction:column;gap:14px;position:relative}
+.stack>*{flex:none}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;font-weight:700;line-height:1.2}.quick .tile{width:60px;height:60px;border-radius:20px;box-shadow:var(--sh)}.quick .i{width:28px;height:28px}
+.av{display:flex}.av i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;margin-left:-10px;font:800 15px/34px Manrope,sans-serif;text-align:center;color:#fff}.av i:first-child{margin-left:0}
+.wk{display:flex;align-items:center;gap:12px;margin:16px 0 10px}.wk>span{flex:1;font-weight:800}
+.pct{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--k) var(--v),#DFE7F4 0);font-size:12.500px;font-weight:800}.pct::before{content:"";grid-area:1/1;width:37px;height:37px;border-radius:50%;background:#fff}.pct em{grid-area:1/1;font-style:normal;z-index:1}
+.sts{display:flex;flex-wrap:wrap;gap:8px}.st{min-height:44px;padding:4px 14px;border-radius:14px;background:var(--bg);font-weight:700;font-size:14.500px;display:flex;align-items:center;gap:7px}.st svg{width:18px;height:18px;stroke-width:3.200;display:none}.st[aria-pressed=true]{background:#1B7A4B;color:#fff}.st[aria-pressed=true] svg{display:block}
+#mats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:12px -18px -4px;padding:0 18px 4px}.mt{flex:none;min-width:112px;border-radius:18px;background:var(--bg);padding:13px 14px}.mt b{font-size:19px;display:block;white-space:nowrap}
+.pie{width:104px;height:104px;border-radius:50%;background:conic-gradient(#E2512A 0 61%,#3F86F2 0);display:grid;place-items:center;flex:none}.pie b{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:19px}
+.nums{flex:1;display:grid;gap:7px}.nums div{display:flex;justify-content:space-between;gap:8px;font-size:15px}.nums b{white-space:nowrap}
+.tabs{position:absolute;left:14px;right:14px;bottom:14px;height:70px;background:#fff;border-radius:26px;box-shadow:0 14px 34px -8px rgba(16,40,100,.45);display:grid;grid-template-columns:repeat(4,1fr);padding:7px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.500px;font-weight:700;color:var(--mut);border-radius:20px}.tabs [aria-current]{background:var(--t);color:var(--d)}
 </style>
-<div class="top"><button class="ic" data-go="menu" data-a="menu"><svg class="i"><use href="#x-menu"/></svg></button><div class="brand"><svg width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-soon="bell" data-a="bell"><svg class="i"><use href="#x-bell"/></svg></button></div>
-<div class="body">
-<div class="sec"><small id="date"></small><h1 style="margin:4px 0" data-t="addr1"></h1><p id="jobText"></p><div class="row" style="margin-top:16px"><button class="btn pri" data-soon="call" data-t="call"></button><button class="btn" data-soon="route" data-t="route"></button></div></div>
-<button class="sec row" data-go="crew"><span><h2 data-t="att"></h2><small id="homeCrew"></small></span><span class="link" style="display:flex;align-items:center" id="homeBtn"></span></button>
+<div class="body" style="background:var(--bg)">
+<div class="hero"><div class="scene" id="scene2"></div><div class="htop"><button class="ic" data-go="menu" data-a="menu"><svg class="i"><use href="#x-menu"/></svg></button><div class="brand hbrand"><svg width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-soon="bell" data-a="bell"><svg class="i"><use href="#x-bell"/></svg></button></div></div>
+<div class="stack">
+<div class="card"><small style="font-weight:700;color:var(--b)" id="date"></small><h1 style="margin:3px 0" data-t="addr1"></h1><p id="jobText"></p><div class="row" style="margin-top:14px;gap:8px"><button class="btn pri" style="padding:8px 10px;font-size:16px;gap:8px" data-soon="call"><svg class="i"><use href="#x-phone"/></svg><span data-t="call"></span></button><button class="btn" style="padding:8px 10px;font-size:16px;gap:8px" data-soon="route"><svg class="i"><use href="#x-pin"/></svg><span data-t="route"></span></button></div></div>
 <div class="quick" id="quick"></div>
-<div class="sec"><div class="row"><h2 data-t="worksHere"></h2><button class="link" id="editHouse" data-t="change"></button></div><div id="stages"></div></div>
-<div class="sec" id="matCard"><h2 style="margin-bottom:6px" data-t="mats"></h2><div id="mats"></div></div>
-<div class="sec"><h2 data-t="money"></h2><div class="bar"><i></i></div><div class="nums"><span><small data-t="given"></small><b>350 000</b></span><span><small data-t="spent"></small><b>214 000</b></span><span><small data-t="left"></small><b>136 000 сом</b></span></div></div>
-<div class="sec row" style="border:0"><span><small data-t="tomorrow"></small><h2 data-t="addr2"></h2><span id="nextText"></span></span><span style="text-align:right"><small data-t="prepay"></small><b>5 000 сом</b></span></div>
-</div>
+<button class="card" data-go="crew"><div class="row"><span><h2 data-t="att"></h2><small id="homeCrew"></small></span><span class="chip" id="homeBtn"></span></div><div class="av" id="av" style="margin-top:12px"></div></button>
+<div class="card"><div class="row"><h2 data-t="worksHere"></h2><button class="chip" id="editHouse" data-t="change"></button></div><div id="stages"></div></div>
+<div class="card" id="matCard" style="overflow:hidden"><h2 data-t="mats"></h2><div id="mats"></div></div>
+<div class="card"><h2 style="margin-bottom:14px" data-t="money"></h2><div class="row" style="gap:18px"><div class="pie"><b>61%</b></div><div class="nums"><div><span data-t="given"></span><b>350 000</b></div><div style="color:#B93A16"><span data-t="spent"></span><b>214 000</b></div><div style="color:var(--b)"><span data-t="left"></span><b>136 000</b></div></div></div></div>
+<div class="card row" style="background:linear-gradient(135deg,#FF8A5C,#C63F19);color:#fff"><span><small style="color:#fff;font-weight:700" data-t="tomorrow"></small><h2 data-t="addr2"></h2><span id="nextText"></span></span><span style="text-align:right;flex:none"><small style="color:#fff;font-weight:700" data-t="prepay"></small><b style="font-size:19px">5 000 сом</b></span></div>
+</div></div>
 <nav class="tabs"><button aria-current="page"><svg class="i"><use href="#x-cal"/></svg><span data-t="today"></span></button><button data-soon="myHomes"><svg class="i"><use href="#x-house"/></svg><span data-t="homes"></span></button><button data-go="crew"><svg class="i"><use href="#x-people"/></svg><span data-t="crew"></span></button><button data-soon="cash"><svg class="i"><use href="#x-wallet"/></svg><span data-t="cash"></span></button></nav>
 </section>
 
-<section class="scr" id="crewScr" hidden>
-<style>.opts{display:flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin-top:10px}.opts button{flex:1 1 auto;min-height:44px;padding:4px 5px;font-size:13px;line-height:1.15;text-align:center;border-right:1px solid var(--line)}.opts button:last-child{border:0}.opts [aria-pressed=true]{font-weight:600;color:var(--c);background:var(--cb)}</style>
-<div class="top"><button class="ic" data-go="home" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><b data-t="att"></b><button class="ic" data-go="menu" data-a="menu"><svg class="i"><use href="#x-menu"/></svg></button></div>
-<div class="body"><div class="sec row" style="padding-block:12px"><span><b data-t="addr1"></b><small id="count"></small></span><button class="link" id="all" data-t="everyone"></button></div><div id="people"></div></div>
-<div class="foot row"><span aria-live="polite" style="flex:1"><small data-t="payToday"></small><b style="font-size:20px" id="sum"></b></span><button class="btn pri" data-go="home" style="width:auto;padding:0 32px" data-t="ok"></button></div>
+<section class="scr" id="crewScr" hidden style="background:var(--bg)">
+<style>.bluetop{flex:none;background:linear-gradient(140deg,#3F86F2,#143F98);color:#fff;padding:14px 16px 24px;border-radius:0 0 30px 30px}.bluetop small{color:#fff}.bluetop .ic{color:var(--ink)}
+.opts{display:flex;gap:6px;margin-top:12px}.opts button{flex:1 1 auto;min-height:46px;padding:4px 3px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:700;letter-spacing:-.2px;line-height:1.1;text-align:center}.opts [aria-pressed=true]{background:var(--c);color:#fff}
+.who{width:42px;height:42px;border-radius:50%;color:#fff;font:800 17px/42px Manrope,sans-serif;text-align:center;flex:none}</style>
+<div class="bluetop"><div class="row"><button class="ic" data-go="home" data-a="back"><svg class="i"><use href="#x-back"/></svg></button><h2 style="font-size:20px" data-t="att"></h2><button class="ic" data-go="menu" data-a="menu"><svg class="i"><use href="#x-menu"/></svg></button></div>
+<div class="row" style="margin-top:16px"><span><b data-t="addr1"></b><small id="count"></small></span><button class="chip" style="background:#fff" id="all" data-t="everyone"></button></div></div>
+<div class="body" style="padding:14px 16px"><div id="people" style="display:grid;gap:12px"></div></div>
+<div class="row" style="flex:none;background:#fff;border-radius:26px 26px 0 0;padding:14px 20px 18px;box-shadow:0 -8px 24px -12px rgba(16,40,100,.3)"><span aria-live="polite" style="flex:1"><small data-t="payToday"></small><b style="font-size:23px" id="sum"></b></span><button class="btn pri" data-go="home" style="width:auto;padding:0 30px" data-t="ok"></button></div>
 </section>
 
-<section class="scr" id="menu" hidden>
-<style>.gh{padding:18px 20px 4px;font-size:14px;color:var(--mut)}.list+.gh{border-top:1px solid var(--line);margin-top:8px}</style>
-<div class="top" style="height:76px;padding-left:20px"><div><b style="font-size:19px" id="who"></b><small id="whoTrade"></small></div><button class="ic" data-go="home" data-a="close"><svg class="i"><use href="#x-close"/></svg></button></div>
-<div class="body" id="menuBody" style="padding-bottom:16px"></div>
+<section class="scr" id="menu" hidden style="background:var(--bg)">
+<style>.gh{padding:18px 6px 8px;font-weight:800;color:var(--mut)}.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mg button{background:#fff;border-radius:20px;padding:12px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-weight:700;font-size:15px;line-height:1.2;box-shadow:var(--sh)}.mg .tile{width:42px;height:42px;border-radius:14px}</style>
+<div class="bluetop"><div class="row"><i class="who" style="background:#fff;color:var(--d);width:56px;height:56px;line-height:56px;font-size:23px" id="ava"></i><span style="flex:1"><b style="font-size:21px" id="who"></b><small id="whoTrade"></small></span><button class="ic" data-go="home" data-a="close"><svg class="i"><use href="#x-close"/></svg></button></div></div>
+<div class="body" id="menuBody" style="padding:0 16px 24px"></div>
 </section>
 
-<section class="scr" id="clientScr" hidden>
-<div class="top"><button class="ic" data-go="lang" data-a="lang"><svg class="i"><use href="#x-globe"/></svg></button><div class="brand"><svg width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-go="login" data-a="out"><svg class="i"><use href="#x-out"/></svg></button></div>
-<div class="body"><div style="padding:24px 20px 14px"><h1 id="hello"></h1><p style="margin-top:6px" data-t="needq"></p></div><style>#need button{border-top:1px solid var(--line)}#need [aria-pressed=true]{background:var(--t)}#need [aria-pressed=true]>svg{color:var(--b)}</style><div class="list" id="need"></div>
-<button class="sec row" id="toBuilder" style="border-top:1px solid var(--line)"><span><b style="font-weight:500" data-t="self"></b><small data-t="selfP"></small></span><svg class="i" style="color:var(--mut)"><use href="#x-next"/></svg></button></div>
-<div class="foot"><button class="btn pri" id="findBtn" data-t="find"></button></div>
+<section class="scr" id="clientScr" hidden style="background:var(--bg)">
+<div class="bluetop"><div class="row"><button class="ic" data-go="lang" data-a="lang"><svg class="i"><use href="#x-globe"/></svg></button><div class="brand hbrand" style="color:var(--ink)"><svg width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div><button class="ic" data-go="login" data-a="out"><svg class="i"><use href="#x-out"/></svg></button></div><h1 style="margin-top:18px" id="hello"></h1><small style="font-size:16px;margin-top:4px" data-t="needq"></small></div>
+<div class="body" style="padding:16px"><div class="tiles" id="need"></div>
+<button class="card row" id="toBuilder" style="margin-top:14px"><span><b data-t="self"></b><small data-t="selfP"></small></span><svg class="i" style="color:var(--b)"><use href="#x-next"/></svg></button></div>
+<div style="flex:none;padding:12px 20px 18px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 24px -12px rgba(16,40,100,.3)"><button class="btn pri" id="findBtn"><svg class="i"><use href="#x-search"/></svg><span data-t="find"></span></button></div>
 </section>
 
 <section class="scr" id="splash" style="background:#fff;align-items:center;justify-content:center;gap:22px;transition:opacity .35s">
@@ -161,18 +188,47 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @keyframes word{from{opacity:0;transform:translateY(16px)}}
 </style>
 <div class="mark"><div class="rip"></div><svg width="148" height="148" viewBox="0 0 100 100" role="img" aria-label="Логотип main usta"><g class="ring"><g class="seg"><use href="#arc" width="100" height="100" fill="#6FA3EE"/></g><g class="seg" style="animation-delay:.1s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(90 50 50)"/></g><g class="seg" style="animation-delay:.2s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(180 50 50)"/></g><g class="seg" style="animation-delay:.3s"><use href="#arc" width="100" height="100" fill="#1D4FA3" transform="rotate(270 50 50)"/></g></g><g class="ham"><use href="#ham" width="100" height="100"/></g></svg></div>
-<div class="word"><div style="font-size:38px;line-height:1.2"><b>main</b> usta</div><span style="color:var(--mut)" data-t="slogan"></span></div>
+<div class="word"><div style="font-size:38px;font-weight:500;line-height:1.2"><b>main</b> usta</div><span style="color:var(--mut)" data-t="slogan"></span></div>
 <div style="position:absolute;bottom:48px;font-size:14px;color:var(--mut);letter-spacing:1px" data-t="from"></div>
 </section>
 
-<div id="toast" role="status" style="position:absolute;left:20px;right:20px;bottom:88px;background:#1A1E24;color:#fff;border-radius:10px;padding:13px 16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s"></div>
+<div id="toast" role="status" style="position:absolute;left:20px;right:20px;bottom:100px;z-index:9;background:#10192B;color:#fff;border-radius:18px;padding:14px 18px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s"></div>
 </main>
 <button id="again" data-t="restart"></button>
 </div>
 <script>
 {
 const $ = (id) => document.getElementById(id);
+// The building scene. A part with data-k appears once the step reaches k.
+const SCENE = `<svg viewBox="0 0 390 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="url(#sky)" d="M0 0h390v380H0z"/><circle cx="92" cy="128" r="62" fill="#fff" opacity=".13"/><circle cx="92" cy="128" r="36" fill="#FFF3E6"/>
+<g class="cl" fill="#fff"><path opacity=".9" d="M150 98h64a13 13 0 0 0-5-25 20 20 0 0 0-37-5 15 15 0 0 0-22 30z"/><path opacity=".55" d="M-10 190h58a11 11 0 0 0-4-22 17 17 0 0 0-32-3 13 13 0 0 0-22 25z"/></g>
+<path fill="#86B2F2" d="M-10 272L52 196l38 40 60-74 62 74 48-46 54 52 38-34 48 50v60H-10z"/><path fill="#fff" opacity=".85" d="M150 162l22 27-13-4-9 9-10-9-11 4zM52 196l15 16-9-2-7 6-6-6-7 3z"/>
+<path fill="#4C86DE" d="M-10 296q60-44 130-22t130-6 150 16v60H-10z"/><path fill="url(#landG)" d="M-10 316q200-24 420 0v80H-10z"/>
+<g data-k="5" class="p late"><path d="M330 250l26 52h-52zM330 226l20 42h-40z" fill="#1D8A5B"/><path d="M326 300h8v20h-8z" fill="#7A4A2E"/><path d="M42 262l20 42H22zM42 244l15 32H27z" fill="#1D8A5B"/><path d="M39 302h6v18h-6z" fill="#7A4A2E"/></g>
+<g class="crane"><path d="M334 320V44M350 320V44M334 60l16 18-16 18 16 18-16 18 16 18-16 18 16 18-16 18 16 18-16 18 16 18-16 18" stroke="#fff" stroke-width="3.500" fill="none"/><path d="M110 50h270M342 20L190 50M342 20l38 30M342 20v26" stroke="#fff" stroke-width="3.500" fill="none"/><path d="M362 50h20v24h-20z" fill="#E2512A"/><path d="M328 54h26v24h-26z" fill="#FF7A4D"/><path d="M333 59h12v10h-12z" fill="#D6E7FF"/><path d="M324 314h36v10h-36z" fill="#D6E2F5"/></g>
+<g class="swing"><g class="p fade load" data-k="1"><path d="M195 50v34" stroke="#fff" stroke-width="2.500"/><path d="M195 84l-20 12h40z" fill="none" stroke="#fff" stroke-width="2"/><path d="M171 96h48v13h-48z" fill="url(#roofG)"/></g>
+<g class="p sign" data-k="4"><path d="M130 50v20M260 50v20" stroke="#fff" stroke-width="2.500"/><rect x="100" y="66" width="190" height="42" rx="12" fill="#fff"/><text class="nameText" x="195" y="95" text-anchor="middle" font-size="22" font-weight="800" fill="#143F98" font-family="Manrope,sans-serif"></text></g></g>
+<g data-k="1" class="p"><path d="M112 310v-24M140 310v-24M168 310v-24M222 310v-24M250 310v-24M278 310v-24" stroke="#DCE6F6" stroke-width="3"/><rect x="96" y="306" width="198" height="18" rx="4" fill="#D3DEEF"/></g>
+<g data-k="5" class="p fade smoke" fill="#fff"><circle cx="256" cy="116" r="6"/><circle cx="258" cy="112" r="8" style="animation-delay:1.200s"/><circle cx="256" cy="114" r="7" style="animation-delay:2.400s"/></g>
+<g data-k="3" class="p late"><path d="M248 124h17v36h-17z" fill="#B9380F"/></g>
+<g data-k="1" class="p late"><path d="M106 238h178v70H106z" fill="url(#wallG)"/><path d="M106 238h178v70H106z" fill="url(#bricks)"/><path d="M122 254h38v32h-38zM230 254h38v32h-38zM177 256h36v52h-36z" fill="#2F5FB5"/></g>
+<g data-k="2" class="p"><path d="M118 176h154v58H118z" fill="url(#wallG)"/><path d="M98 231h194v9H98z" fill="#C9D7EC"/><path d="M132 190h32v28h-32zM179 190h32v28h-32zM226 190h32v28h-32z" fill="#2F5FB5"/></g>
+<g data-k="3" class="p"><path d="M96 180l99-68 99 68z" fill="url(#roofG)"/><path d="M116 166h158M137 152h116M158 138h74" stroke="#fff" stroke-width="2" opacity=".3"/><circle cx="195" cy="155" r="11" fill="#FFE6D6"/></g>
+<g data-k="4" class="p fade"><path d="M122 254h38v32h-38zM230 254h38v32h-38zM132 190h32v28h-32zM179 190h32v28h-32zM226 190h32v28h-32z" fill="#FFD9A6"/><path d="M141 254v32M249 254v32M148 190v28M195 190v28M242 190v28" stroke="#fff" stroke-width="3"/><path d="M177 256h36v52h-36z" fill="#D9431C"/><circle cx="206" cy="283" r="2.500" fill="#fff"/></g>
+<g class="man"><path d="M60 300h9v26h-9zM73 300h9v26h-9z" fill="#143F98"/><path d="M56 272q0-8 8-8h14q8 0 8 8v30H56z" fill="#FF7A4D"/><path d="M64 264v38M78 264v38" stroke="#FFF1D6" stroke-width="4"/><path class="arm" d="M82 272l18-16" stroke="#FF7A4D" stroke-width="8" stroke-linecap="round"/><circle cx="71" cy="252" r="11" fill="#F6C6A2"/><path d="M58 249a13 14 0 0 1 26 0z" fill="#fff"/><path d="M56 247h30v4H56z" fill="#D6E2F5"/></g></svg>`;
+function build(id, step) {
+  const s = $(id);
+  if (!s.firstChild) { s.innerHTML = SCENE; void s.offsetWidth; }
+  s.querySelectorAll('.p').forEach((g) => g.classList.toggle('on', step >= g.dataset.k));
+  // The crane carries bricks first, then the sign with the name; a finished house needs neither.
+  s.querySelector('.load').classList.toggle('on', step < 4);
+  s.querySelector('.sign').classList.toggle('on', step === 4);
+  s.querySelector('.crane').style.display = s.querySelector('.swing').style.display = step >= 5 ? 'none' : '';
+}
 const ICONS = {
+  phone: 'M6 3.500h3.500l1.800 4.700-2.300 1.600a12 12 0 0 0 5.200 5.200l1.600-2.300 4.700 1.800V18a2.500 2.500 0 0 1-2.700 2.500A16 16 0 0 1 3.500 6.200 2.500 2.500 0 0 1 6 3.500z',
+  pin: 'M12 21c-4.500-5-7-8.200-7-11.500a7 7 0 0 1 14 0c0 3.300-2.500 6.500-7 11.500zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
   next: 'M9 5l7 7-7 7',
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
   hammer: 'M4 9l5-5 7 3.500-3.500 3.500L9 8.500zM10.500 10l-1.500 1.500 8.500 8.500 2.500-2.500-8-8',
@@ -218,7 +274,7 @@ const TEXT = {
   loginP: 'Войдите, чтобы ваши данные не потерялись/Маалыматыңыз жоголбошу үчүн кириңиз/Маълумотларингиз йўқолмаслиги учун киринг',
   google: 'Войти через Google/Google аркылуу кирүү/Google орқали кириш', apple: 'Войти через Apple/Apple аркылуу кирүү/Apple орқали кириш',
   reg: 'Регистрация/Каттоо/Рўйхатдан ўтиш', whoq: 'Кто вы?/Сиз кимсиз?/Сиз кимсиз?',
-  builder: 'Я строитель/Мен курулушчумун/Мен қурувчиман', builderP: 'Веду дома, учеников и расходы/Үйлөрдү, шакирттерди жана чыгымдарды башкарам/Уйлар, шогирдлар ва харажатларни юритаман',
+  builder: 'Я строитель/Мен курулушчумун/Мен қурувчиман', builderP: 'Веду дома, учеников и расходы/Үйлөр, шакирттер, чыгымдар/Уйлар, шогирдлар, харажатлар',
   client: 'Ищу строителя/Курулушчу издейм/Қурувчи излайман', clientP: 'Хочу построить дом или сделать ремонт/Үй курам же ремонт кылам/Уй қураман ёки таъмирлайман',
   later: 'Потом можно изменить в меню/Кийин менюдан өзгөртсө болот/Кейин менюдан ўзгартириш мумкин',
   nameq: 'Как вас зовут?/Атыңыз ким?/Исмингиз нима?', nameB: 'Это имя увидят хозяева домов в отчёте/Бул атты үй ээлери отчёттон көрөт/Бу исмни уй эгалари ҳисоботда кўради',
@@ -254,26 +310,27 @@ const PCS = 'шт/даана/дона', BAG = 'мешков/кап/қоп';
 
 // In the order of work on site: icon, name, about, today's job, tomorrow's job, stages, materials [name, amount, unit]
 const TRADES = {
-  mono: { ic: 'mono', name: 'Монолит', about: 'Фундамент, колонны, перекрытия/Пайдубал, мамылар, плита/Пойдевор, устунлар, плита', job: 'Заливка перекрытия/Плита куюу/Плита қуйиш', next: 'Вязка арматуры/Арматура байлоо/Арматура боғлаш',
+  mono: { k: '#1F5BD0', ic: 'mono', name: 'Монолит', about: 'Фундамент, колонны, перекрытия/Пайдубал, мамылар, плита/Пойдевор, устунлар, плита', job: 'Заливка перекрытия/Плита куюу/Плита қуйиш', next: 'Вязка арматуры/Арматура байлоо/Арматура боғлаш',
     stages: ['Опалубка', 'Арматура', 'Заливка бетона/Бетон куюу/Бетон қуйиш', 'Набор прочности/Бетондун катышы/Бетон қотиши', 'Снятие опалубки/Опалубканы чечүү/Опалубкани ечиш'], mats: [['Бетон', 18, 'м³'], ['Арматура', 1200, 'кг'], ['Проволока/Зым/Сим', 25, 'кг']] },
-  brick: { ic: 'brick', name: 'Кладка/Кыш тизүү/Ғишт териш', about: 'Кирпич, блок, перегородки/Кыш, блок, тосмо дубал/Ғишт, блок, оралиқ девор', job: 'Кладка стен/Дубал тизүү/Девор териш', next: 'Кладка перегородок/Тосмо дубал тизүү/Оралиқ девор териш',
+  brick: { k: '#D9481F', ic: 'brick', name: 'Кладка/Кыш тизүү/Ғишт териш', about: 'Кирпич, блок, перегородки/Кыш, блок, тосмо дубал/Ғишт, блок, оралиқ девор', job: 'Кладка стен/Дубал тизүү/Девор териш', next: 'Кладка перегородок/Тосмо дубал тизүү/Оралиқ девор териш',
     stages: ['Разметка/Белгилөө/Белгилаш', 'Первый ряд/Биринчи катар/Биринчи қатор', 'Стены/Дубалдар/Деворлар', 'Перемычки/Перемычка/Перемичка', 'Армопояс'], mats: [['Кирпич/Кыш/Ғишт', 5000, PCS], ['Цемент', 200, 'кг'], ['Песок/Кум/Қум', 6, 'м³']] },
-  roof: { ic: 'roof', name: 'Крыши/Чатыр/Том', about: 'Стропила, кровля, водостоки/Стропила, чатыр жабуу, суу агызгыч/Стропила, том ёпиш, тарнов', job: 'Укладка профнастила/Профнастил жабуу/Профнастил ёпиш', next: 'Замер крыши/Чатырды өлчөө/Томни ўлчаш',
+  roof: { k: '#7446D0', ic: 'roof', name: 'Крыши/Чатыр/Том', about: 'Стропила, кровля, водостоки/Стропила, чатыр жабуу, суу агызгыч/Стропила, том ёпиш, тарнов', job: 'Укладка профнастила/Профнастил жабуу/Профнастил ёпиш', next: 'Замер крыши/Чатырды өлчөө/Томни ўлчаш',
     stages: ['Замер/Өлчөө/Ўлчаш', 'Стропила', 'Обрешётка', 'Кровля/Чатыр жабуу/Том ёпиш', 'Водосток/Суу агызгыч/Тарнов'], mats: [['Профнастил', 120, 'м²'], ['Брус', 3, 'м³'], ['Саморезы/Саморез/Саморез', 900, PCS]] },
-  front: { ic: 'wall', name: 'Фасад', about: 'Утепление, травертин, покраска/Жылуулоо, травертин, боёо/Изоляция, травертин, бўяш', job: 'Утепление стены/Дубалды жылуулоо/Девор изоляцияси', next: 'Покраска фасада/Фасадды боёо/Фасадни бўяш',
+  front: { k: '#0B8086', ic: 'wall', name: 'Фасад', about: 'Утепление, травертин, покраска/Жылуулоо, травертин, боёо/Изоляция, травертин, бўяш', job: 'Утепление стены/Дубалды жылуулоо/Девор изоляцияси', next: 'Покраска фасада/Фасадды боёо/Фасадни бўяш',
     stages: ['Леса/Леса/Ҳавоза', 'Подготовка/Даярдоо/Тайёрлаш', 'Утепление/Жылуулоо/Изоляция', 'Штукатурка/Шыбак/Сувоқ', 'Покраска/Боёо/Бўяш'], mats: [['Пенопласт', 140, 'м²'], ['Клей/Клей/Елим', 35, BAG], ['Сетка/Тор/Тўр', 150, 'м²']] },
-  electro: { ic: 'bolt', name: 'Электрика/Электр/Электр', about: 'Проводка, щиты, розетки/Зымдар, щит, розетка/Симлар, щит, розетка', job: 'Прокладка кабеля/Кабель тартуу/Кабель тортиш', next: 'Сборка щита/Щит жыйноо/Щит йиғиш',
+  electro: { k: '#C43380', ic: 'bolt', name: 'Электрика/Электр/Электр', about: 'Проводка, щиты, розетки/Зымдар, щит, розетка/Симлар, щит, розетка', job: 'Прокладка кабеля/Кабель тартуу/Кабель тортиш', next: 'Сборка щита/Щит жыйноо/Щит йиғиш',
     stages: ['Схема', 'Штробы/Штроба/Штроба', 'Кабель', 'Щит', 'Розетки и свет/Розетка жана жарык/Розетка ва чироқ'], mats: [['Кабель', 300, 'м'], ['Розетки/Розетка/Розетка', 28, PCS], ['Автоматы/Автомат/Автомат', 12, PCS]] },
-  water: { ic: 'drop', name: 'Сантехника', about: 'Вода, отопление, канализация/Суу, жылытуу, канализация/Сув, иситиш, канализация', job: 'Разводка труб/Түтүк тартуу/Қувур тортиш', next: 'Установка котла/Котёл орнотуу/Қозон ўрнатиш',
+  water: { k: '#1479B8', ic: 'drop', name: 'Сантехника', about: 'Вода, отопление, канализация/Суу, жылытуу, канализация/Сув, иситиш, канализация', job: 'Разводка труб/Түтүк тартуу/Қувур тортиш', next: 'Установка котла/Котёл орнотуу/Қозон ўрнатиш',
     stages: ['Схема', 'Канализация', 'Вода/Суу/Сув', 'Отопление/Жылытуу/Иситиш', 'Установка приборов/Жабдууларды орнотуу/Жиҳозларни ўрнатиш'], mats: [['Трубы/Түтүк/Қувур', 90, 'м'], ['Фитинги/Фитинг/Фитинг', 64, PCS], ['Радиаторы/Радиатор/Радиатор', 8, PCS]] },
-  inside: { ic: 'roller', name: 'Внутренняя отделка/Ички жасалга/Ички пардоз', about: 'Штукатурка, плитка, обои, полы/Шыбак, плитка, обой, пол/Сувоқ, плитка, обой, пол', job: 'Штукатурка стен/Дубал шыбоо/Девор сувоқлаш', next: 'Стяжка пола/Пол стяжкасы/Пол стяжкаси',
+  inside: { k: '#B85A12', ic: 'roller', name: 'Внутренняя отделка/Ички жасалга/Ички пардоз', about: 'Штукатурка, плитка, обои, полы/Шыбак, плитка, обой, пол/Сувоқ, плитка, обой, пол', job: 'Штукатурка стен/Дубал шыбоо/Девор сувоқлаш', next: 'Стяжка пола/Пол стяжкасы/Пол стяжкаси',
     stages: ['Штукатурка/Шыбак/Сувоқ', 'Стяжка', 'Шпаклёвка', 'Плитка', 'Покраска и обои/Боёо жана обой/Бўяш ва обой'], mats: [['Штукатурка/Шыбак/Сувоқ', 40, BAG], ['Плитка', 32, 'м²'], ['Краска/Боёк/Бўёқ', 20, 'л']] }
 };
 const ALL = Object.keys(TRADES);
 const nm = (k) => pick(TRADES[k].name);
 const num = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+const SHADES = ['#1F5BD0', '#D9481F', '#0B8086', '#7446D0', '#C43380'];
 const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
-const OPTS = [['Пришёл/Келди/Келди', '#1E6B43', '#EAF4EE', 1], ['Полдня/Жарым күн/Ярим кун', '#6B3FA0', '#F2ECF9', .5], ['Не пришёл/Келген жок/Келмади', '#A3231F', '#FAECEB', 0], ['Отпросился/Суранды/Жавоб олди', '#3C444E', '#ECEEF1', 0]];
+const OPTS = [['Пришёл/Келди/Келди', '#1B7A4B', 1], ['Полдня/Жарым күн/Ярим кун', '#7446D0', .5], ['Не пришёл/Келген жок/Келмади', '#C0301F', 0], ['Отпросился/Суранды/Жавоб олди', '#4A556B', 0]];
 const MENU = [
   ['gWork', [['cal', 'main', 'home'], ['house', 'myHomes'], ['plan', 'plan'], ['book', 'bookings']]],
   ['gPeople', [['people', 'att', 'crew'], ['wallet', 'wages']]],
@@ -295,21 +352,21 @@ function openWorks(m) {
   picked = new Set(m === 'house' ? houses[0].works : mine);
   drawWorks();
   show('trade');
-  $('trade').querySelector('.body').scrollTop = 0;
+  $('trade').querySelector('.in').scrollTop = 0;
 }
 function drawWorks() {
   const house = mode === 'house', reg = mode === 'reg';
-  $('tradeTitle').textContent = t({ reg: 'reg', mine: 'myWorks', house: 'addr1' }[mode]);
   $('tradeH').textContent = t(house ? 'houseq' : 'worksq');
   $('tradeP').textContent = t(house ? 'houseP' : 'worksP');
-  $('tradeStep').hidden = $('tradeSkip').hidden = !reg;
-  $('trades').innerHTML = choices().map((k) => `<button data-trade="${k}">${icon(TRADES[k].ic)}<span><b>${nm(k)}</b><small>${pick(TRADES[k].about)}</small></span><i class="ck">${icon('check')}</i></button>`).join('');
+  $('tradeSkip').hidden = !reg;
+  $('trades').innerHTML = choices().map((k) => `<button class="tl" data-trade="${k}" style="--k:${TRADES[k].k}"><span class="tile">${icon(TRADES[k].ic)}</span><i class="ck">${icon('check')}</i><b>${nm(k)}</b><small>${pick(TRADES[k].about)}</small></button>`).join('');
   drawPick();
 }
 function drawPick() {
   document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', picked.has(b.dataset.trade)));
   $('allWorks').textContent = t(choices().every((k) => picked.has(k)) ? 'unmark' : mode === 'house' ? 'markAll' : 'allB');
   $('tradeOk').textContent = t('ok') + (picked.size ? ` (${picked.size})` : '');
+  $('tradeOk').dataset.off = !picked.size;
 }
 function saveWorks() {
   const list = ALL.filter((k) => picked.has(k));
@@ -325,17 +382,34 @@ function saveWorks() {
   enterBuilder();
 }
 function enterBuilder() {
+  const first = !registered;
   registered = true;
   drawHome();
-  show('home');
+  if (first) cheer(() => show('home')); else show('home');
   $('home').querySelector('.body').scrollTop = 0;
+}
+let cheerTimer;
+function cheer(then) {
+  $('cheerT').textContent = `${t('welcome')}, ${userName}\u00a0уста!`;
+  $('conf').innerHTML = Array.from({ length: 34 }, (_, i) => `<i class="f" style="left:${(i * 37) % 100}%;background:${['#FF8A5C', '#fff', '#9CC4FF', '#7BE0B0'][i % 4]};animation-delay:${(i * 53 % 90) / 100}s"></i>`).join('');
+  show('cheer');
+  cheerTimer = setTimeout(then, 2100);
+}
+function progress() {
+  const all = houses[0].works.flatMap((k) => done[k]);
+  return all.length ? all.filter(Boolean).length / all.length : 0;
 }
 function drawStages() {
   $('stages').innerHTML = houses[0].works.map((k, n) => {
     const st = TRADES[k].stages;
     done[k] ??= st.map((_, i) => !n && i < 2);
-    return `<div class="wk"><span>${nm(k)}</span><span>${Math.round(done[k].filter(Boolean).length / st.length * 100)}%</span></div>` + st.map((x, i) => `<button class="st" data-stage="${k},${i}" aria-pressed="${done[k][i]}"><i class="ck">${icon('check')}</i>${pick(x)}</button>`).join('');
-  }).join('') || `<small>${t('noWorks')}</small>`;
+    return (() => {
+      const v = Math.round(done[k].filter(Boolean).length / st.length * 100);
+      return `<div class="wk" style="--k:${TRADES[k].k};--v:${v}%"><i class="tile">${icon(TRADES[k].ic)}</i><span>${nm(k)}</span><div class="pct"><em>${v}%</em></div></div><div class="sts">` + st.map((x, i) => `<button class="st" data-stage="${k},${i}" aria-pressed="${done[k][i]}">${icon('check')}${pick(x)}</button>`).join('') + '</div>';
+    })();
+  }).join('') || `<small style="margin-top:8px">${t('noWorks')}</small>`;
+  const p = progress();
+  build('scene2', p === 1 ? 5 : p >= .7 ? 3 : p >= .4 ? 2 : 1);
 }
 function drawHome() {
   const [today, next] = houses.map((h) => h.works);
@@ -343,7 +417,8 @@ function drawHome() {
   $('jobText').textContent = `${today.length ? pick(TRADES[today[0]].job) : t('jobAny')}, ${t('owner')}`;
   $('nextText').textContent = next.length ? pick(TRADES[next[0]].next) : t('nextAny');
   $('matCard').hidden = !today.length;
-  $('mats').innerHTML = today.flatMap((k) => TRADES[k].mats).map(([n, q, u]) => `<div class="mt"><span>${pick(n)}</span><b>${num(q)} ${pick(u)}</b></div>`).join('');
+  $('mats').innerHTML = today.flatMap((k) => TRADES[k].mats).map(([n, q, u]) => `<div class="mt"><small>${pick(n)}</small><b>${num(q)} ${pick(u)}</b></div>`).join('');
+  $('ava').textContent = (userName[0] ?? '').toUpperCase();
   $('who').textContent = `${userName} уста`;
   $('whoTrade').textContent = mine.length === ALL.length ? t('turnkey') : mine.length ? mine.slice(0, 2).map(nm).join(', ') + (mine.length > 2 ? ' ' + t('more', { n: mine.length - 2 }) : '') : t('noTrade');
   drawStages();
@@ -351,19 +426,20 @@ function drawHome() {
 function drawCrew() {
   let sum = 0;
   $('people').innerHTML = CREW.map(([name, day], i) => {
-    const pay = marks[i] === null ? 0 : day * OPTS[marks[i]][3];
+    const pay = marks[i] === null ? 0 : day * OPTS[marks[i]][2];
     sum += pay;
-    return `<div class="sec" style="padding-block:14px"><div class="row"><b>${name}</b><small>${marks[i] === null ? t('unm') : num(pay) + ' сом'}</small></div><div class="opts">${OPTS.map(([x, c, cb], j) => `<button data-mark="${i},${j}" aria-pressed="${marks[i] === j}" style="--c:${c};--cb:${cb}">${pick(x)}</button>`).join('')}</div></div>`;
+    return `<div class="card" style="padding:14px"><div class="row"><i class="who" style="background:${SHADES[i]}">${name[0]}</i><b style="flex:1;font-size:18px">${name}</b><small style="font-weight:700">${marks[i] === null ? t('unm') : num(pay) + ' сом'}</small></div><div class="opts">${OPTS.map(([x, c], j) => `<button data-mark="${i},${j}" aria-pressed="${marks[i] === j}" style="--c:${c}">${pick(x)}</button>`).join('')}</div></div>`;
   }).join('');
   const n = marks.filter((m) => m !== null).length, m = CREW.length;
   $('sum').textContent = num(sum) + ' сом';
   $('count').textContent = t('marked', { n, m });
   $('homeCrew').textContent = t(n ? 'marked' : 'none', { n, m });
+  $('av').innerHTML = CREW.map(([name], i) => `<i style="background:${marks[i] === null ? SHADES[i] : OPTS[marks[i]][1]}">${name[0]}</i>`).join('');
   $('homeBtn').textContent = t(n ? 'change' : 'mark');
 }
 function drawClient() {
   $('hello').textContent = t('hello', { n: userName });
-  $('need').innerHTML = ['full', ...ALL].map((k) => `<button data-need="${k}" aria-pressed="${need.has(k)}">${icon(k === 'full' ? 'key' : TRADES[k].ic)}<span>${k === 'full' ? t('full') : nm(k)}</span><i class="ck">${icon('check')}</i></button>`).join('');
+  $('need').innerHTML = ['full', ...ALL].map((k) => `<button class="tl" data-need="${k}" aria-pressed="${need.has(k)}" style="min-height:112px;--k:${k === 'full' ? '#10192B' : TRADES[k].k}"><span class="tile">${icon(k === 'full' ? 'key' : TRADES[k].ic)}</span><i class="ck">${icon('check')}</i><b>${k === 'full' ? t('full') : nm(k)}</b></button>`).join('');
 }
 function drawAll() {
   document.documentElement.lang = lang;
@@ -371,19 +447,36 @@ function drawAll() {
   document.querySelectorAll('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a === 'lang' ? 'langT' : e.dataset.a)));
   $('userName').placeholder = t('namePh');
   $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC');
-  $('quick').innerHTML = [['bill', 'expense'], ['photo', 'photo'], ['book', 'booking'], ['report', 'report']].map(([ic, k]) => `<button data-soon="${k}">${icon(ic)}<span>${t(k)}</span></button>`).join('');
-  $('menuBody').innerHTML = MENU.map(([g, rows]) => `<div class="gh">${t(g)}</div><div class="list">${rows.map(([ic, k, to]) => `<button ${to ? `data-go="${to}"` : `data-soon="${k}"`}>${icon(ic)}<span>${t(k)}</span></button>`).join('')}</div>`).join('');
+  $('quick').innerHTML = [['bill', 'expense', '#D9481F'], ['photo', 'photo', '#7446D0'], ['book', 'booking', '#0B8086'], ['report', 'report', '#1F5BD0']].map(([ic, k, c]) => `<button data-soon="${k}"><span class="tile" style="--k:${c}">${icon(ic)}</span>${t(k)}</button>`).join('');
+  $('menuBody').innerHTML = MENU.map(([g, rows], n) => `<div class="gh">${t(g)}</div><div class="mg">${rows.map(([ic, k, to], i) => `<button ${to ? `data-go="${to}"` : `data-soon="${k}"`}><span class="tile" style="--k:${SHADES[(n * 2 + i) % 5]}">${icon(ic)}</span>${t(k)}</button>`).join('')}</div>`).join('');
   drawWorks();
   drawHome();
   drawCrew();
   drawClient();
 }
 
+// Registration screens: step of the house, back target.
+const STEPS = { lang: 1, login: 2, role: 3, name: 4, trade: 5 };
 function show(id) {
   current = id;
+  const step = STEPS[id];
+  $('scene').hidden = $('obBack').hidden = !step;
+  $('dots').hidden = !step || step < 3 || registered;
+  if (step) {
+    build('scene', step);
+    signName();
+    $('scene').classList.toggle('low', id === 'trade');
+    $('obBack').hidden = id === 'lang' && !langFrom;
+    [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === step - 3));
+  }
   for (const x of document.querySelectorAll('.scr')) if (x.id !== 'splash') x.hidden = x.id !== id;
 }
+function signName() {
+  const v = $('userName').value.trim();
+  $('scene').querySelector('.nameText').textContent = v ? v + (role === 'builder' && v.length < 11 ? ' уста' : '') : 'main usta';
+}
 function reset() {
+  clearTimeout(cheerTimer);
   registered = false;
   langFrom = null;
   mine = [];
@@ -433,7 +526,7 @@ document.addEventListener('click', (e) => {
   else if (d.go) go(d.go);
   else if (d.soon) say(t('soon', { n: t(d.soon) }));
   else if (d.mark) { const [i, j] = d.mark.split(',').map(Number); marks[i] = marks[i] === j ? null : j; drawCrew(); $('people').querySelector(`[data-mark="${d.mark}"]`).focus({ preventScroll: true }); }
-  else if (d.role) { role = d.role; $('nameStep').style.width = role === 'builder' ? '66%' : '100%'; $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC'); show('name'); }
+  else if (d.role) { role = d.role; $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC'); show('name'); }
   else if (d.trade) { toggle(picked, d.trade); drawPick(); }
   else if (d.stage) { const [k, i] = d.stage.split(','); done[k][i] = !done[k][i]; drawStages(); }
   else if (d.need) { toggle(need, d.need); b.setAttribute('aria-pressed', need.has(d.need)); }
@@ -441,7 +534,11 @@ document.addEventListener('click', (e) => {
   else if (b.id === 'allWorks') { const c = choices(); picked = new Set(c.every((k) => picked.has(k)) ? [] : c); drawPick(); }
   else if (b.id === 'tradeOk') { if (picked.size) saveWorks(); else say(t('need1')); }
   else if (b.id === 'tradeSkip') enterBuilder();
-  else if (b.id === 'tradeBack') show({ reg: 'name', mine: 'menu', house: 'home' }[mode]);
+  else if (b.id === 'obBack') {
+    if (current === 'trade') show({ reg: 'name', mine: 'menu', house: 'home' }[mode]);
+    else if (current === 'lang') { show(langFrom); langFrom = null; }
+    else go({ login: 'lang', role: 'login', name: 'role' }[current]);
+  }
   else if (b.id === 'editHouse') openWorks('house');
   else if (b.id === 'toBuilder') registered ? show('home') : openWorks('reg');
   else if (b.id === 'findBtn') say(t('notOpen'));
@@ -454,7 +551,7 @@ $('nameForm').addEventListener('submit', (e) => {
   if (!userName) return $('userName').focus();
   if (role === 'builder') openWorks('reg'); else go('client');
 });
-$('userName').addEventListener('input', () => { $('nameErr').textContent = ''; });
+$('userName').addEventListener('input', () => { $('nameErr').textContent = ''; signName(); });
 showSplash();
 }
 </script>
