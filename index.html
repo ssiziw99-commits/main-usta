@@ -49,7 +49,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sign div::before,.sign div::after{content:"";position:absolute;bottom:calc(100% - 1px);width:2px;height:60px;background:linear-gradient(90deg,#4B5564,#C3CCD9)}.sign div::before{left:26px}.sign div::after{right:26px}
 /* onboarding sheet */
 .ob{top:42%;background:#fff;border-radius:32px 32px 0 0;box-shadow:0 -12px 40px -10px rgba(16,40,100,.35)}
-.ob.tall{top:21%;background:var(--bg)}
+.ob.tall{overflow:hidden;top:21%;background:var(--bg)}
 .ob .in{flex:1;overflow-y:auto;scrollbar-width:none;padding:28px 20px 20px;display:flex;flex-direction:column;gap:12px}
 .ob:not([hidden]){animation:up .45s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(50px);opacity:.3}}
 #obBack{position:absolute;left:16px;top:16px;z-index:3}
@@ -103,8 +103,18 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </section>
 
 <section class="scr ob tall" id="trade" hidden>
-<style>.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl{position:relative;background:#fff;border-radius:22px;padding:14px;min-height:128px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh);border:2.500px solid transparent}.tl b{margin-top:auto;font-size:16px;line-height:1.2}.tl small{font-size:13px;line-height:1.3}.tl .ck{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #A9B6CD;display:grid;place-items:center;color:transparent}.tl .ck svg{width:17px;height:17px;stroke-width:3.500}.tl[aria-pressed=true]{border-color:var(--k)}.tl[aria-pressed=true] .ck{background:var(--k);border-color:var(--k);color:#fff}</style>
-<div class="in" style="padding-top:30px"><div><h1 id="tradeH"></h1><p style="margin-top:4px" id="tradeP"></p></div><button class="btn" id="allWorks" style="background:#fff;flex:none;min-height:50px;font-size:16px;box-shadow:var(--sh)"></button><div class="tiles" id="trades"></div></div>
+<style>
+#trades{display:grid;grid-template-columns:1fr 1fr;gap:12px}#trades .ph:last-child:nth-child(odd){grid-column:span 2}
+.ph{position:relative;height:172px;width:100%;flex:none;border-radius:24px;overflow:hidden;color:#fff;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--sh);background:#22355E}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,20,48,0) 42%,rgba(8,20,48,.66) 68%,rgba(8,20,48,.92))}
+.ph::after{content:"";position:absolute;inset:0;z-index:2;border-radius:24px;border:4px solid transparent;transition:border-color .2s}
+.ph b,.ph small{position:relative;z-index:3}.ph b{font-size:17px;line-height:1.15;letter-spacing:-.2px}.ph small{color:#E4ECFA;font-size:12.500px;line-height:1.25;margin-top:3px;font-weight:600}
+.ph .on{position:absolute;z-index:3;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:2.500px solid #fff;background:rgba(8,20,48,.35);display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.700,.5,1),background .2s}.ph .on svg{width:19px;height:19px;stroke-width:3.600;opacity:0}
+.ph[aria-pressed=true] img{transform:scale(1.07)}.ph[aria-pressed=true]::after{border-color:#3F86F2}.ph[aria-pressed=true] .on{background:var(--b);border-color:#fff;transform:scale(1.12)}.ph[aria-pressed=true] .on svg{opacity:1}
+.ph.wide{height:132px;justify-content:center}.ph.wide::before{background:linear-gradient(90deg,rgba(8,20,48,.9),rgba(8,20,48,.55) 50%,rgba(8,20,48,0) 82%)}.ph.wide b{font-size:21px;max-width:58%}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl{position:relative;background:#fff;border-radius:22px;padding:14px;min-height:128px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh);border:2.500px solid transparent}.tl b{margin-top:auto;font-size:16px;line-height:1.2}.tl small{font-size:13px;line-height:1.3}.tl .ck{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #A9B6CD;display:grid;place-items:center;color:transparent}.tl .ck svg{width:17px;height:17px;stroke-width:3.500}.tl[aria-pressed=true]{border-color:var(--k)}.tl[aria-pressed=true] .ck{background:var(--k);border-color:var(--k);color:#fff}</style>
+<div class="in" style="margin-top:26px;padding-top:4px"><div><h1 id="tradeH"></h1><p style="margin-top:4px" id="tradeP"></p></div><button class="ph wide" id="allWorks"><img src="img/work-full.jpg" alt=""><i class="on"><svg class="i"><use href="#x-check"/></svg></i><b id="allText"></b></button><div id="trades"></div></div>
 <div style="flex:none;padding:12px 20px 14px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 24px -12px rgba(16,40,100,.3)"><button class="btn pri" id="tradeOk"></button><button id="tradeSkip" style="width:100%;height:42px;text-align:center;color:var(--mut);font-weight:700;margin-bottom:-6px" data-t="skip"></button></div>
 </section>
 
@@ -258,7 +268,7 @@ const TEXT = {
   namePh: 'Имя/Атыңыз/Исмингиз', nameErr: 'Напишите своё имя/Атыңызды жазыңыз/Исмингизни ёзинг', next: 'Дальше/Улантуу/Давом этиш',
   worksq: 'Что вы делаете?/Кандай иш кыласыз?/Қандай иш қиласиз?', worksP: 'Отметьте всё, что подходит/Туура келгендин баарын белгилеңиз/Мос келганларининг барчасини белгиланг',
   houseq: 'Что делаете в этом доме?/Бул үйдө эмне кыласыз?/Бу уйда нима иш қиласиз?', houseP: 'Этапы и материалы покажем только по этим работам/Этаптар жана материалдар ушул иштер боюнча гана көрүнөт/Босқичлар ва материаллар фақат шу ишлар бўйича кўринади',
-  allB: 'Делаю всё, строю под ключ/Баарын кылам, даяр үй курам/Ҳаммасини қиламан, тайёр уй қураман', markAll: 'Отметить все/Баарын белгилөө/Барчасини белгилаш', unmark: 'Снять все/Баарын алып салуу/Барчасини олиб ташлаш',
+  allB: 'Делаю всё, строю под ключ/Баарын кылам, даяр үй курам/Ҳаммасини қиламан, тайёр уй қураман', markAll: 'Отметить все/Баарын белгилөө/Барчасини белгилаш',
   need1: 'Отметьте хотя бы одну работу/Жок дегенде бир ишти белгилеңиз/Камида битта ишни белгиланг', skip: 'Выбрать потом/Кийин тандоо/Кейин танлаш',
   today: 'Сегодня/Бүгүн/Бугун', owner: 'хозяин Бакыт/ээси Бакыт/эгаси Бақит', addr1: 'ул. Навои, 12/Навои көчөсү, 12/Навоий кўчаси, 12', addr2: 'ул. Токтогула, 45/Токтогул көчөсү, 45/Тўхтағул кўчаси, 45',
   call: 'Позвонить/Чалуу/Қўнғироқ', route: 'Маршрут/Маршрут/Маршрут', jobAny: 'Работа на доме/Үйдөгү иш/Уйдаги иш', nextAny: 'Осмотр дома/Үйдү көрүү/Уйни кўриш',
@@ -335,12 +345,13 @@ function drawWorks() {
   $('tradeH').textContent = t(house ? 'houseq' : 'worksq');
   $('tradeP').textContent = t(house ? 'houseP' : 'worksP');
   $('tradeSkip').hidden = !reg;
-  $('trades').innerHTML = choices().map((k) => `<button class="tl" data-trade="${k}" style="--k:${TRADES[k].k}"><span class="tile">${icon(TRADES[k].ic)}</span><i class="ck">${icon('check')}</i><b>${nm(k)}</b><small>${pick(TRADES[k].about)}</small></button>`).join('');
+  $('trades').innerHTML = choices().map((k) => `<button class="ph" data-trade="${k}"><img src="img/work-${k}.jpg" alt=""><i class="on">${icon('check')}</i><b>${nm(k)}</b><small>${pick(TRADES[k].about)}</small></button>`).join('');
   drawPick();
 }
 function drawPick() {
   document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', picked.has(b.dataset.trade)));
-  $('allWorks').textContent = t(choices().every((k) => picked.has(k)) ? 'unmark' : mode === 'house' ? 'markAll' : 'allB');
+  $('allText').textContent = t(mode === 'house' ? 'markAll' : 'allB');
+  $('allWorks').setAttribute('aria-pressed', choices().every((k) => picked.has(k)));
   $('tradeOk').textContent = t('ok') + (picked.size ? ` (${picked.size})` : '');
   $('tradeOk').dataset.off = !picked.size;
 }
