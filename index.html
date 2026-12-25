@@ -70,7 +70,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 .fadeIn{animation:fd .45s ease}@keyframes fd{from{opacity:0}}
 #obBack{position:absolute;left:16px;top:16px;z-index:4;width:48px;height:48px;border-radius:50%;color:var(--tx);box-shadow:0 2px 10px rgba(15,46,51,.15);overflow:hidden}
 #obLogo{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:2;height:48px;padding:0 16px 0 10px;border-radius:24px;background:#fff;box-shadow:0 2px 10px rgba(15,46,51,.15);white-space:nowrap;letter-spacing:-.2px;font-weight:400;color:var(--b)}#obLogo b{color:var(--tx)}
-@media(max-height:700px){h1{font-size:24px}}
+@media(max-height:700px){h1{font-size:24px}#trade .in{padding-top:18px}#trades{margin-top:9px!important}#trade .wr,#oth{min-height:0!important;padding:4px 12px!important;margin-bottom:6px}#trade .wr .bx,#oth .bx{width:38px;height:38px}#trade .wr>b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -120,12 +120,19 @@ svg.m{fill:currentColor;flex:none;display:block}
 
 <section class="scr ob tall" id="trade" hidden>
 <style>
-#trades{display:grid;grid-template-columns:1fr 1fr;gap:10px}#trades .wc:last-child:nth-child(odd){grid-column:span 2}#trades .wc:last-child:nth-child(odd) img{object-position:50% 58%}
-.wc{position:relative;overflow:hidden;display:flex;flex-direction:column}.wc img{display:block;width:100%;height:104px;object-fit:cover;object-position:50% 40%}.wc b{font-size:16px;line-height:1.25;padding:10px 12px 0}.wc small{font-size:13px;line-height:1.3;padding:2px 12px 12px}
-.wc .okc{position:absolute;right:8px;top:8px;border-radius:50%;background:#fff}
-.wa{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;margin:16px 0 10px}.wa img{width:84px;height:60px;border-radius:12px;object-fit:cover;object-position:46% 50%;flex:none}.wa b{flex:1;font-size:17px;line-height:1.25}
+#trades{margin-top:14px}.bx{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--b);flex:none}.bx svg,.pk svg{stroke-width:1.700}.bx svg{width:26px;height:26px}
+.wr{display:flex;align-items:center;gap:12px;padding:7px 12px;margin-bottom:8px;min-height:62px}.wr>b{flex:1;font-size:17px;line-height:1.25}.wr[aria-pressed=true] .bx{background:#fff}
+#oth{display:flex;align-items:center;gap:12px;width:100%;padding:7px 12px;min-height:62px;border-radius:18px;border:2px dashed #9DB4DA;color:var(--tx);position:relative;overflow:hidden}#oth b{font-size:17px;line-height:1.25;display:block}#oth small{font-size:13px}
+#othF{animation:fd .25s}#othF label{display:block;font-size:13px;font-weight:700;color:var(--tm);margin:14px 0 8px 4px}.of{display:flex;align-items:center;gap:10px;border:2px solid var(--b);border-radius:16px;padding:7px 12px 7px 8px}
+#say{flex:1;border:0;outline:0;resize:none;background:none;height:46px;padding:0;margin:0;font:700 17px/23px Manrope,system-ui,sans-serif;color:var(--tx);display:block}#say.one{padding-top:11px}#say::placeholder{color:#5B7579;font-weight:500}
+.pop svg{animation:pp .32s cubic-bezier(.3,1.600,.5,1)}@keyframes pp{from{transform:scale(.4);opacity:0}}
+#got{padding:10px 4px 0;font-size:14px;color:var(--tm);font-weight:400}#got>div{display:flex;align-items:center;gap:10px;color:var(--tx);margin-bottom:8px}#got .bx{width:36px;height:36px;border-radius:10px}#got .bx svg{width:22px;height:22px}#got b{font-size:17px;line-height:1.25;display:block}#got small{font-size:13px}#got .tx{min-height:40px;padding:0 8px;font-size:14px;font-weight:700;border-radius:12px}
+#got .ask{background:var(--ts);border-radius:14px;padding:4px 6px 4px 14px;justify-content:space-between;font-size:15px;font-weight:600}
+.pk{position:absolute;inset:0;z-index:3;background:#fff;display:flex;flex-direction:column;animation:first .3s cubic-bezier(.215,.61,.355,1)}.pk>div{flex:1;overflow-y:auto;padding:20px 14px 10px}.pk h2{font-size:22px;margin:0 6px 12px}.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pg button{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;border-radius:16px;border:2px solid transparent;padding:11px 3px 9px;font-weight:700;font-size:13px;line-height:1.2;overflow-wrap:anywhere;color:var(--tx);transition:background-color .18s,border-color .18s}.pg button[aria-pressed=true]{background:var(--soft);border-color:var(--b)}.pg svg{width:32px;height:32px;color:var(--b)}.pk>.tb{flex:none;margin:12px 20px 18px;width:auto}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl{position:relative;background:#fff;border-radius:22px;padding:14px;min-height:128px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh);border:2.500px solid transparent}.tl b{margin-top:auto;font-size:16px;line-height:1.2}.tl small{font-size:13px;line-height:1.3}.tl .ck{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #A9B6CD;display:grid;place-items:center;color:transparent}.tl .ck svg{width:17px;height:17px;stroke-width:3.500}.tl[aria-pressed=true]{border-color:var(--k)}.tl[aria-pressed=true] .ck{background:var(--k);border-color:var(--k);color:#fff}</style>
-<div class="in"><h1 id="tradeH"></h1><p style="font-size:14px;margin-top:4px" id="tradeP"></p><button class="pickc wa" id="allWorks"><img src="img/work-full.jpg" alt=""><b id="allText"></b><span class="okc"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button><div id="trades"></div></div>
+<div class="in"><h1 id="tradeH"></h1><p style="font-size:14px;margin-top:4px" id="tradeP"></p><div id="trades"></div>
+<button class="rp" id="oth"><span class="bx"></span><span><b data-t="other"></b><small data-t="otherP"></small></span></button>
+<div id="othF" hidden><label for="say" data-t="other"></label><div class="of"><span class="bx" id="sayI"></span><textarea id="say" rows="2" maxlength="160" enterkeyhint="done" autocomplete="off"></textarea></div><div id="got" aria-live="polite"></div></div></div>
 <div style="flex:none;padding:12px 20px 14px;background:#fff;border-top:1px solid var(--tl);display:grid"><button class="tb rp" id="tradeOk"></button><button class="tx rp" id="tradeSkip" style="justify-self:center;margin:4px 0 -6px;font-size:15px" data-t="skip"></button></div>
 </section>
 
@@ -146,7 +153,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 .pass .pin{padding:0 18px 20px;text-align:center}.pass .lg{width:80px;height:80px;background:#fff;border-radius:26px;padding:8px;margin-top:-42px;position:relative}
 .pass b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.8px;margin-top:2px;overflow-wrap:anywhere}.pass small{font-size:15px;font-weight:600}
 #passW{display:flex;gap:8px;margin-top:14px}#passW:empty{display:none}#passW span{position:relative;flex:1;height:clamp(66px,10.500cqh,88px);border-radius:16px;overflow:hidden;color:#fff;font-weight:800;font-size:13.500px;line-height:1.15;display:flex;align-items:flex-end;text-align:left;padding:8px 10px;background:var(--d);animation:pup .6s 1.700s both}#passW span:nth-child(3),#passW span:has(~span~span),#passW span:nth-child(2):has(+span){font-size:12px;letter-spacing:-.5px;padding:7px 6px}#passW span:nth-child(2){animation-delay:1.850s}#passW span:nth-child(3){animation-delay:2s}
-#passW img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#passW span::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 15%,rgba(6,16,42,.92))}#passW em{font-style:normal;position:relative;z-index:2}
+#passW span.no{background:linear-gradient(150deg,#3F7FE0,#143F98)}#passW span .i{position:absolute;z-index:1;left:10px;top:9px;width:26px;height:26px;stroke-width:1.700}#passW img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#passW span::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 15%,rgba(6,16,42,.92))}#passW em{font-style:normal;position:relative;z-index:2}
 @keyframes pup{from{opacity:0;transform:translateY(20px)}}
 .go{flex:none;padding:0 20px clamp(16px,3.400cqh,30px);display:grid;gap:10px;position:relative;z-index:3;animation:pup .7s 2.100s both}.go p{color:#fff;text-align:center;font-weight:700;font-size:18px;margin-bottom:4px}
 .go .tb{background:#fff;color:var(--b)}
@@ -292,6 +299,9 @@ const TEXT = {
   docsT: 'Продолжая, вы принимаете документы main usta:/Улантуу менен main usta документтерин кабыл аласыз:/Давом этиб, main usta ҳужжатларини қабул қиласиз:', terms: 'Пользовательское соглашение/Колдонуучу келишими/Фойдаланувчи келишуви', privacy: 'Политика конфиденциальности/Купуялык саясаты/Махфийлик сиёсати',
   langQ: 'Выберите язык/Тилди тандаңыз/Тилни танланг', langH: 'Его можно поменять в любой момент в меню/Аны каалаган убакта менюдан өзгөртсөңүз болот/Уни исталган вақтда менюдан ўзгартириш мумкин',
   modeB: 'Режим строителя/Курулушчу режими/Қурувчи режими', modeC: 'Режим заказчика/Буйрутмачы режими/Буюртмачи режими', nameL: 'Имя/Аты/Исм', nameWhy: 'Чтобы продолжить, укажите имя/Улантуу үчүн атыңызды жазыңыз/Давом этиш учун исмингизни ёзинг',
+  other: 'Другое/Башка/Бошқа', otherP: 'Напишите своими словами/Өз сөзүңүз менен жазыңыз/Ўз сўзингиз билан ёзинг', otherPh: 'Например: ставлю кирпичи/Мисалы: кыш тизем/Масалан: ғишт тераман',
+  byWords: 'Подобрано по словам/Сөздөр боюнча тандалды/Сўзлар бўйича танланди', edit: 'Изменить/Өзгөртүү/Ўзгартириш', notGot: 'Пока не понял. Напишите подробнее или/Азырынча түшүнгөн жокмун. Кененирээк жазыңыз же/Ҳозирча тушунмадим. Батафсилроқ ёзинг ёки', pickOwn: 'выберите сами/өзүңүз тандаңыз/ўзингиз танланг', pickT: 'Выберите работы/Иштерди тандаңыз/Ишларни танланг',
+  askMono: 'Монолит тоже делаете?/Монолит да жасайсызбы?/Монолит ҳам қиласизми?', askBrick: 'Кладку тоже делаете?/Кыш да тизесизби?/Ғишт ҳам терасизми?', add: 'Добавить/Кошуу/Қўшиш',
   back: 'Назад/Артка/Орқага', menu: 'Меню', bell: 'Уведомления/Билдирүүлөр/Билдиришномалар', close: 'Закрыть/Жабуу/Ёпиш',
   canStart: 'Можно начинать работу/Ишти баштасаңыз болот/Ишни бошлашингиз мумкин', startWork: 'Начать работу/Ишти баштоо/Ишни бошлаш',
   welcome: 'Добро пожаловать/Кош келиңиз/Хуш келибсиз',
@@ -332,24 +342,151 @@ const dateText = () => { const d = new Date(), m = MONTHS[lang].split(',')[d.get
 const PCS = 'шт/даана/дона', BAG = 'мешков/кап/қоп';
 
 // In the order of work on site: icon, name, about, today's job, tomorrow's job, stages, materials [name, amount, unit]
-const TRADES = {
-  mono: { k: '#1F5BD0', ic: 'mono', name: 'Монолит', about: 'Фундамент, колонны, перекрытия/Пайдубал, мамылар, плита/Пойдевор, устунлар, плита', job: 'Заливка перекрытия/Плита куюу/Плита қуйиш', next: 'Вязка арматуры/Арматура байлоо/Арматура боғлаш',
-    stages: ['Опалубка', 'Арматура', 'Заливка бетона/Бетон куюу/Бетон қуйиш', 'Набор прочности/Бетондун катышы/Бетон қотиши', 'Снятие опалубки/Опалубканы чечүү/Опалубкани ечиш'], mats: [['Бетон', 18, 'м³'], ['Арматура', 1200, 'кг'], ['Проволока/Зым/Сим', 25, 'кг']] },
-  brick: { k: '#D9481F', ic: 'brick', name: 'Кладка/Кыш тизүү/Ғишт териш', about: 'Кирпич, блок, перегородки/Кыш, блок, тосмо дубал/Ғишт, блок, оралиқ девор', job: 'Кладка стен/Дубал тизүү/Девор териш', next: 'Кладка перегородок/Тосмо дубал тизүү/Оралиқ девор териш',
-    stages: ['Разметка/Белгилөө/Белгилаш', 'Первый ряд/Биринчи катар/Биринчи қатор', 'Стены/Дубалдар/Деворлар', 'Перемычки/Перемычка/Перемичка', 'Армопояс'], mats: [['Кирпич/Кыш/Ғишт', 5000, PCS], ['Цемент', 200, 'кг'], ['Песок/Кум/Қум', 6, 'м³']] },
-  roof: { k: '#7446D0', ic: 'roof', name: 'Крыши/Чатыр/Том', about: 'Стропила, кровля, водостоки/Стропила, чатыр жабуу, суу агызгыч/Стропила, том ёпиш, тарнов', job: 'Укладка профнастила/Профнастил жабуу/Профнастил ёпиш', next: 'Замер крыши/Чатырды өлчөө/Томни ўлчаш',
-    stages: ['Замер/Өлчөө/Ўлчаш', 'Стропила', 'Обрешётка', 'Кровля/Чатыр жабуу/Том ёпиш', 'Водосток/Суу агызгыч/Тарнов'], mats: [['Профнастил', 120, 'м²'], ['Брус', 3, 'м³'], ['Саморезы/Саморез/Саморез', 900, PCS]] },
-  front: { k: '#0B8086', ic: 'wall', name: 'Фасад', about: 'Утепление, травертин, покраска/Жылуулоо, травертин, боёо/Изоляция, травертин, бўяш', job: 'Утепление стены/Дубалды жылуулоо/Девор изоляцияси', next: 'Покраска фасада/Фасадды боёо/Фасадни бўяш',
-    stages: ['Леса/Леса/Ҳавоза', 'Подготовка/Даярдоо/Тайёрлаш', 'Утепление/Жылуулоо/Изоляция', 'Штукатурка/Шыбак/Сувоқ', 'Покраска/Боёо/Бўяш'], mats: [['Пенопласт', 140, 'м²'], ['Клей/Клей/Елим', 35, BAG], ['Сетка/Тор/Тўр', 150, 'м²']] },
-  electro: { k: '#C43380', ic: 'bolt', name: 'Электрика/Электр/Электр', about: 'Проводка, щиты, розетки/Зымдар, щит, розетка/Симлар, щит, розетка', job: 'Прокладка кабеля/Кабель тартуу/Кабель тортиш', next: 'Сборка щита/Щит жыйноо/Щит йиғиш',
-    stages: ['Схема', 'Штробы/Штроба/Штроба', 'Кабель', 'Щит', 'Розетки и свет/Розетка жана жарык/Розетка ва чироқ'], mats: [['Кабель', 300, 'м'], ['Розетки/Розетка/Розетка', 28, PCS], ['Автоматы/Автомат/Автомат', 12, PCS]] },
-  water: { k: '#1479B8', ic: 'drop', name: 'Сантехника', about: 'Вода, отопление, канализация/Суу, жылытуу, канализация/Сув, иситиш, канализация', job: 'Разводка труб/Түтүк тартуу/Қувур тортиш', next: 'Установка котла/Котёл орнотуу/Қозон ўрнатиш',
-    stages: ['Схема', 'Канализация', 'Вода/Суу/Сув', 'Отопление/Жылытуу/Иситиш', 'Установка приборов/Жабдууларды орнотуу/Жиҳозларни ўрнатиш'], mats: [['Трубы/Түтүк/Қувур', 90, 'м'], ['Фитинги/Фитинг/Фитинг', 64, PCS], ['Радиаторы/Радиатор/Радиатор', 8, PCS]] },
-  inside: { k: '#B85A12', ic: 'roller', name: 'Внутренняя отделка/Ички жасалга/Ички пардоз', about: 'Штукатурка, плитка, обои, полы/Шыбак, плитка, обой, пол/Сувоқ, плитка, обой, пол', job: 'Штукатурка стен/Дубал шыбоо/Девор сувоқлаш', next: 'Стяжка пола/Пол стяжкасы/Пол стяжкаси',
-    stages: ['Штукатурка/Шыбак/Сувоқ', 'Стяжка', 'Шпаклёвка', 'Плитка', 'Покраска и обои/Боёо жана обой/Бўяш ва обой'], mats: [['Штукатурка/Шыбак/Сувоқ', 40, BAG], ['Плитка', 32, 'м²'], ['Краска/Боёк/Бўёқ', 20, 'л']] }
+const LOGO = {
+  full: '<path d="M3 11.5L12 4l9 7.5M5.500 9.500V20.500h13V9.500"/><circle cx="10.200" cy="14.500" r="1.800"/><path d="M12 14.500h4.200M15 14.500v1.800"/>',
+  roof: '<path d="M2.500 13.500L12 5l9.500 8.500M6 10.500V8M5.500 16.500L12 10.700l6.500 5.800M8.500 19.500L12 16.300l3.500 3.200"/>',
+  inside: '<path d="M4 4h13v5H4zM17 6.500h3v5h-8V15M10.500 15h3v6h-3z"/>',
+  electro: '<path d="M13 2.500L5 13.500h6L10 21.500l8.500-11.500h-6z"/>',
+  brick: '<path d="M3 5h18v14H3zM3 9.700h18M3 14.300h18M12 5v4.700M7.500 9.700v4.600M16.500 9.700v4.600M12 14.300V19"/>',
+  mono: '<path d="M3 4.500h18v3.500H3zM3 17h18v3.500H3zM6 8v9M9 8v9M15 8v9M18 8v9"/>',
+  front: '<path d="M5 21V3.500h14V21M3 21h18M8.500 7.500h2M13.500 7.500h2M8.500 11.500h2M13.500 11.500h2M10 21v-5h4v5"/>',
+  water: '<path d="M3 8.500h9a5 5 0 0 1 5 5v1.500h-4.500v-1a1.500 1.500 0 0 0-1.500-1.500H3zM8 8.500V5M5 4.500h6M14.800 18v.01M14.800 21v.01"/>',
+  window: '<path d="M4.500 3.500h15v15h-15zM12 3.500v15M4.500 10h15M3 21h18"/>',
+  door: '<path d="M6 21V3h12v18M3.500 21h17M15 12v1"/>',
+  weld: '<path d="M3.500 4.500h17v7c0 5-3.500 9-8.500 9s-8.500-4-8.500-9zM7 8.500h10v4H7zM10 16.500h4"/>',
+  fence: '<path d="M4 21V7l2-3 2 3v14zM10 21V7l2-3 2 3v14zM16 21V7l2-3 2 3v14zM2 11h2M8 11h2M14 11h2M20 11h2M2 17h2M8 17h2M14 17h2M20 17h2"/>',
+  wood: '<path d="M2.500 7.500L17 14.500l4.500-1V9L4 4.500zM5 9l.5 2 1.700-1 .5 2.100 1.800-1 .5 2.100 1.700-1 .5 2"/><path d="M5 20h14"/>',
+  pave: '<path d="M2.500 6h8v5h-8zM13.500 6h8v5h-8zM8 13.500h8v5H8zM2.500 13.500h3v5h-3M21.500 13.500h-3v5h3"/>',
+  dig: '<path d="M2.500 17.500h10v3h-10zM3.500 17.500v-6h5l1.500 3v3M7 11.500L13 4l6 5.500M19 9.500v4M16 13.500h6a4 4 0 0 1-4 4z"/>',
+  plan: '<path d="M3 20.500V5l15.500 15.500zM7 16.500v-3.500l3.500 3.500zM14 4l6 6M14 4l2-1.500 5.500 5.500L20 10"/>',
+  demo: '<path d="M4 9.500L9.500 4l6.500 3-4.500 4.500L9.500 9.500 6.500 12zM11 10.500l8.500 9M3 20.500h6M5 17h2"/>',
+  other: '<path d="M12 2.500l8.500 4.500v10L12 21.500 3.500 17V7z"/><path d="M3.500 7L12 11.500 20.500 7M12 11.500v10"/>',
 };
-const ALL = Object.keys(TRADES);
-const nm = (k) => pick(TRADES[k].name);
+const logo = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${LOGO[k]}</svg>`;
+const TRADES = {
+  mono: { k: '#1F5BD0', name: 'Монолит', about: 'Перекрытия, колонны, второй этаж/Плита, мамылар, экинчи кабат/Плита, устунлар, иккинчи қават', job: 'Заливка перекрытия/Плита куюу/Плита қуйиш', next: 'Вязка арматуры/Арматура байлоо/Арматура боғлаш',
+    stages: ['Опалубка', 'Арматура', 'Заливка бетона/Бетон куюу/Бетон қуйиш', 'Набор прочности/Бетондун катышы/Бетон қотиши', 'Снятие опалубки/Опалубканы чечүү/Опалубкани ечиш'], mats: [['Бетон', 18, 'м³'], ['Арматура', 1200, 'кг'], ['Проволока/Зым/Сим', 25, 'кг']] },
+  brick: { k: '#D9481F', name: 'Фундамент и кладка/Пайдубал жана кыш/Пойдевор ва ғишт', about: 'Фундамент, кирпич, блок/Пайдубал, кыш, блок/Пойдевор, ғишт, блок', job: 'Кладка стен/Дубал тизүү/Девор териш', next: 'Кладка перегородок/Тосмо дубал тизүү/Оралиқ девор териш',
+    stages: ['Фундамент/Пайдубал/Пойдевор', 'Первый ряд/Биринчи катар/Биринчи қатор', 'Стены/Дубалдар/Деворлар', 'Перемычки/Перемычка/Перемичка', 'Армопояс'], mats: [['Кирпич/Кыш/Ғишт', 5000, PCS], ['Цемент', 200, 'кг'], ['Песок/Кум/Қум', 6, 'м³']] },
+  roof: { k: '#7446D0', name: 'Крыша/Чатыр/Том', about: 'Стропила, кровля, водостоки/Стропила, чатыр жабуу, суу агызгыч/Стропила, том ёпиш, тарнов', job: 'Укладка профнастила/Профнастил жабуу/Профнастил ёпиш', next: 'Замер крыши/Чатырды өлчөө/Томни ўлчаш',
+    stages: ['Замер/Өлчөө/Ўлчаш', 'Стропила', 'Обрешётка', 'Кровля/Чатыр жабуу/Том ёпиш', 'Водосток/Суу агызгыч/Тарнов'], mats: [['Профнастил', 120, 'м²'], ['Брус', 3, 'м³'], ['Саморезы/Саморез/Саморез', 900, PCS]] },
+  front: { k: '#0B8086', name: 'Фасад', about: 'Утепление, травертин, покраска/Жылуулоо, травертин, боёо/Изоляция, травертин, бўяш', job: 'Утепление стены/Дубалды жылуулоо/Девор изоляцияси', next: 'Покраска фасада/Фасадды боёо/Фасадни бўяш',
+    stages: ['Леса/Леса/Ҳавоза', 'Подготовка/Даярдоо/Тайёрлаш', 'Утепление/Жылуулоо/Изоляция', 'Штукатурка/Шыбак/Сувоқ', 'Покраска/Боёо/Бўяш'], mats: [['Пенопласт', 140, 'м²'], ['Клей/Клей/Елим', 35, BAG], ['Сетка/Тор/Тўр', 150, 'м²']] },
+  electro: { k: '#C43380', name: 'Электрика/Электр/Электр', about: 'Проводка, щиты, розетки/Зымдар, щит, розетка/Симлар, щит, розетка', job: 'Прокладка кабеля/Кабель тартуу/Кабель тортиш', next: 'Сборка щита/Щит жыйноо/Щит йиғиш',
+    stages: ['Схема', 'Штробы/Штроба/Штроба', 'Кабель', 'Щит', 'Розетки и свет/Розетка жана жарык/Розетка ва чироқ'], mats: [['Кабель', 300, 'м'], ['Розетки/Розетка/Розетка', 28, PCS], ['Автоматы/Автомат/Автомат', 12, PCS]] },
+  water: { k: '#1479B8', name: 'Сантехника', about: 'Вода, отопление, канализация/Суу, жылытуу, канализация/Сув, иситиш, канализация', job: 'Разводка труб/Түтүк тартуу/Қувур тортиш', next: 'Установка котла/Котёл орнотуу/Қозон ўрнатиш',
+    stages: ['Схема', 'Канализация', 'Вода/Суу/Сув', 'Отопление/Жылытуу/Иситиш', 'Установка приборов/Жабдууларды орнотуу/Жиҳозларни ўрнатиш'], mats: [['Трубы/Түтүк/Қувур', 90, 'м'], ['Фитинги/Фитинг/Фитинг', 64, PCS], ['Радиаторы/Радиатор/Радиатор', 8, PCS]] },
+  inside: { k: '#B85A12', name: 'Внутренняя отделка/Ички жасалга/Ички пардоз', about: 'Штукатурка, плитка, обои, полы, двери/Шыбак, плитка, обой, пол, эшик/Сувоқ, плитка, обой, пол, эшик', job: 'Штукатурка стен/Дубал шыбоо/Девор сувоқлаш', next: 'Стяжка пола/Пол стяжкасы/Пол стяжкаси',
+    stages: ['Штукатурка/Шыбак/Сувоқ', 'Стяжка', 'Шпаклёвка', 'Плитка', 'Покраска и обои/Боёо жана обой/Бўяш ва обой'], mats: [['Штукатурка/Шыбак/Сувоқ', 40, BAG], ['Плитка', 32, 'м²'], ['Краска/Боёк/Бўёқ', 20, 'л']] },
+  // Crews that work apart from the house builders; a master adds them through «Другое».
+  window: { k: '#1479B8', name: 'Окна/Терезе/Дераза', job: 'Установка окон/Терезе орнотуу/Дераза ўрнатиш', next: 'Замер окон/Терезе өлчөө/Дераза ўлчаш',
+    stages: ['Замер/Өлчөө/Ўлчаш', 'Изготовление/Жасоо/Ясаш', 'Доставка/Жеткирүү/Етказиш', 'Установка/Орнотуу/Ўрнатиш', 'Откосы/Откос/Откос'], mats: [['Окна/Терезе/Дераза', 9, PCS], ['Пена/Көбүк/Кўпик', 12, PCS], ['Подоконники/Подоконник/Подоконник', 9, PCS]] },
+  door: { k: '#7446D0', name: 'Двери/Эшик/Эшик', job: 'Установка дверей/Эшик орнотуу/Эшик ўрнатиш', next: 'Замер дверей/Эшик өлчөө/Эшик ўлчаш',
+    stages: ['Замер/Өлчөө/Ўлчаш', 'Изготовление/Жасоо/Ясаш', 'Доставка/Жеткирүү/Етказиш', 'Установка/Орнотуу/Ўрнатиш', 'Замки и ручки/Кулпу жана тутка/Қулф ва тутқич'], mats: [['Двери/Эшик/Эшик', 7, PCS], ['Замки/Кулпу/Қулф', 7, PCS], ['Пена/Көбүк/Кўпик', 8, PCS]] },
+  weld: { k: '#4A556B', name: 'Сварка/Ширетүү/Пайвандлаш', job: 'Сварка ворот/Дарбаза ширетүү/Дарвоза пайвандлаш', next: 'Установка навеса/Навес орнотуу/Айвон ўрнатиш',
+    stages: ['Замер/Өлчөө/Ўлчаш', 'Резка металла/Темир кесүү/Темир кесиш', 'Сварка/Ширетүү/Пайвандлаш', 'Покраска/Боёо/Бўяш', 'Установка/Орнотуу/Ўрнатиш'], mats: [['Профильная труба/Профиль түтүк/Профиль қувур', 60, 'м'], ['Электроды/Электрод/Электрод', 10, 'кг'], ['Краска/Боёк/Бўёқ', 6, 'л']] },
+  fence: { k: '#1B7A4B', name: 'Забор/Короо тосмосу/Девор ва тўсиқ', job: 'Установка забора/Тосмо орнотуу/Тўсиқ ўрнатиш', next: 'Разметка забора/Тосмону белгилөө/Тўсиқни белгилаш',
+    stages: ['Разметка/Белгилөө/Белгилаш', 'Столбы/Мамылар/Устунлар', 'Секции/Секциялар/Секциялар', 'Ворота/Дарбаза/Дарвоза', 'Покраска/Боёо/Бўяш'], mats: [['Столбы/Мамы/Устун', 24, PCS], ['Секции/Секция/Секция', 23, PCS], ['Цемент', 600, 'кг']] },
+  wood: { k: '#B85A12', name: 'Дерево и мебель/Жыгач жана эмерек/Ёғоч ва мебель', job: 'Сборка кухни/Ашкана жыйноо/Ошхона йиғиш', next: 'Замер шкафа/Шкаф өлчөө/Шкаф ўлчаш',
+    stages: ['Замер/Өлчөө/Ўлчаш', 'Чертёж/Чийме/Чизма', 'Распил/Кесүү/Кесиш', 'Сборка/Жыйноо/Йиғиш', 'Установка/Орнотуу/Ўрнатиш'], mats: [['Плиты ЛДСП/ЛДСП/ЛДСП', 12, PCS], ['Петли/Петля/Петля', 40, PCS], ['Саморезы/Саморез/Саморез', 500, PCS]] },
+  pave: { k: '#0B8086', name: 'Брусчатка', job: 'Укладка брусчатки/Брусчатка төшөө/Брусчатка ётқизиш', next: 'Подготовка двора/Короону даярдоо/Ҳовлини тайёрлаш',
+    stages: ['Разметка/Белгилөө/Белгилаш', 'Основание/Негиз/Асос', 'Бордюры/Бордюр/Бордюр', 'Укладка/Төшөө/Ётқизиш', 'Уплотнение/Тыгыздоо/Зичлаш'], mats: [['Брусчатка', 180, 'м²'], ['Песок/Кум/Қум', 12, 'м³'], ['Бордюры/Бордюр/Бордюр', 60, PCS]] },
+  dig: { k: '#8A5A12', name: 'Земляные работы/Жер казуу/Ер қазиш', job: 'Копка котлована/Котлован казуу/Котлован қазиш', next: 'Копка траншеи/Траншея казуу/Траншея қазиш',
+    stages: ['Разметка/Белгилөө/Белгилаш', 'Копка/Казуу/Қазиш', 'Вывоз земли/Топурак чыгаруу/Тупроқ чиқариш', 'Выравнивание/Тегиздөө/Текислаш'], mats: [['Солярка', 150, 'л'], ['Гравий/Шагыл/Шағал', 10, 'м³']] },
+  plan: { k: '#1F5BD0', name: 'Проект и чертёж/Долбоор жана чийме/Лойиҳа ва чизма', job: 'Чертёж дома/Үйдүн чиймеси/Уй чизмаси', next: 'Замер участка/Жерди өлчөө/Ерни ўлчаш',
+    stages: ['Замер/Өлчөө/Ўлчаш', 'Эскиз', 'Чертежи/Чиймелер/Чизмалар', 'Смета', 'Сдача/Тапшыруу/Топшириш'], mats: [['Чертежи/Чийме/Чизма', 24, PCS]] },
+  demo: { k: '#C0301F', name: 'Демонтаж/Бузуу/Бузиш', job: 'Снос стены/Дубал бузуу/Девор бузиш', next: 'Вывоз мусора/Таштанды чыгаруу/Чиқинди чиқариш',
+    stages: ['Осмотр/Кароо/Кўрик', 'Отключение света и воды/Жарык жана сууну өчүрүү/Чироқ ва сувни ўчириш', 'Снос/Бузуу/Бузиш', 'Вывоз мусора/Таштанды чыгаруу/Чиқинди чиқариш'], mats: [['Мешки/Кап/Қоп', 80, PCS]] },
+};
+const HOUSE = ['mono', 'brick', 'roof', 'front', 'electro', 'water', 'inside'];   // what a turnkey builder does
+const ALL = ['full', ...Object.keys(TRADES)];
+const BASE = ['full', 'roof', 'inside', 'electro'];
+const PHOTO = new Set(HOUSE);
+const nm = (k) => (k === 'full' ? t('allB') : pick(TRADES[k].name));
+
+/* Understanding a master's own words («ставлю кирпичи» → masonry), the way main ordo picks a category logo.
+   Stem = the beginning of a word, «=» = the whole word. All finishing work is one trade; what exactly was
+   written is kept as a detail so that a tiler can still be found. */
+const FINISH = {
+  'обои/обой/обой': 'обои обоев обоя обой oboy',
+  'покраска/боёо/бўяш': 'крашу красим красить краск покраск покраш маляр боек боем боейм буяш буяй boyoq',
+  'штукатурка/шыбак/сувоқ': 'штукатур шпакл шпатл ротбан родбан ротбант шыба сувок suvoq',
+  'плитка/плитка/плитка': 'плитк плиточ кафел керамогранит kafel',
+  'полы/пол/пол': 'пол= полы= пола= полов= ламинат паркет стяжк линолеум laminat',
+  'потолки/шып/шифт': 'потолок потолк натяжн шып= шыпты= шифт',
+  'гипсокартон/гипсокартон/гипсокартон': 'гипсокартон гипсокар гкл=',
+};
+const STEMS = {
+  roof: 'крыш кровл кровел стропил черепиц профнастил шифер водосток чатыр том= томни= томлар tom= tomlar',
+  inside: 'отделк отделыва отделочник пардоз жасалга pardoz',
+  electro: 'электр проводк розетк выключател щит= щиты= щиток свет= люстр кабел провод= провода= симлар elektr',
+  brick: "кирпич кладк каменщик каменьщик фундамент газоблок газаблок пеноблок пенаблок пескоблок пескаблок песоблок шлакоблок полистиролблок блок= блоки= блоков= кыш гишт пайдубал пойдевор gisht g'isht poydevor",
+  mono: 'монолит бетон опалубк арматур колонн перекрыт плита= заливка= заливку= устун beton',
+  front: 'фасад травертин утепл сайдинг короед пеноплекс снаружи fasad',
+  water: 'сантех сантек труб кран= краны= унитаз водопровод канализ раковин ванна= ванны= ванну= смесител душ= вода= воду= суу= сув= отоплен отопит котел котл радиатор батаре бойлер жылыту иситиш santex',
+  window: 'окно окна окон окошк стеклопакет балкон терезе дераза deraza',
+  weld: 'сварк сварщ сварив варю= ворота навес решетк металлоконстр ширет пайванд дарбаза дарвоза payvand',
+  fence: 'забор огражд',
+  wood: 'плотник столяр дерев мебел шкаф беседк кухни= кухню= жыгач егоч yogoch',
+  pave: 'брусчат асфальт тротуар бордюр',
+  dig: 'копаю копаем экскаватор котлован транше яма= яму= ямы= скважин колодец колодц септик',
+  plan: 'проект чертеж черчу чертим архитектор дизайн',
+  demo: 'демонтаж сношу ломаю сносим',
+};
+const PHRASES = {
+  full: 'под ключ|до ключ', water: 'теплый пол|теплые пол|теплых пол', fence: 'короо тос',
+  brick: 'поднимаю стен|стены подним|строю стен|стены строю|дубал тур|девор кур',
+};
+// Taken only when nothing more exact is found.
+const VAGUE = {
+  full: 'строю дом|дома строю|дом строю|строим дом|строю все|делаю все строю|уй кур|уй салам|uy qur', mono: 'заливаю', inside: 'ремонт|выравниваю стен|стены выравн|ровняю стен',
+};
+// Kyrgyz and Uzbek letters are folded, so a word is understood with or without them.
+const norm = (x) => x.toLowerCase().replace(/[ёқғҳўүөңʻ’`]/g, (c) => ({ ё: 'е', қ: 'к', ғ: 'г', ҳ: 'х', ў: 'у', ү: 'у', ө: 'о', ң: 'н' }[c] ?? "'"));
+const list = (x) => norm(x).split(' ');
+const RULES = Object.entries(STEMS).map(([k, w]) => [k, list(w)]).concat(Object.entries(FINISH).map(([d, w]) => ['inside', list(w), d]));
+// One wrong, missing or extra letter is forgiven in long words.
+function near(a, b) {
+  if (a[0] !== b[0]) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+function hit(word, stem) {
+  if (stem.endsWith('=')) return word === stem.slice(0, -1);
+  if (stem === 'кыш' && /^кыш(ы|к)/.test(word)) return false;   // «winter»
+  if (word.startsWith(stem)) return true;
+  return stem.length > 5 && [0, 1, -1].some((d) => word.length >= stem.length + d && near(word.slice(0, stem.length + d), stem));
+}
+// «кирпичи не ставлю», «кыш тизбейм», «ғишт термайман»
+const REFUSE = /(^| )не (?!только)[а-я]+(ю|юсь|у|усь|ем|емся|им|имся)( |$)|[а-я]{2,}([бп][аеоу]й(м|мын|быз|биз|буз)|май(ман|миз))( |$)/;
+function understand(text) {
+  const found = new Map(), parts = norm(text).split(/[.,;!?\n]+| но | а | только /).map((x) => x.split(/ кроме /)[0].trim()).filter((x) => x && !REFUSE.test(x));
+  const add = (k, d) => { if (!found.has(k)) found.set(k, new Set()); if (d) found.get(k).add(d); };
+  for (const part of parts) {
+    const words = part.split(/[^a-zа-я']+/).filter(Boolean), has = (x) => x.split('|').some((p) => part.includes(p));
+    words.forEach((w, i) => {
+      for (const [k, stems, d] of RULES) if (stems.some((x) => hit(w, x)) && !(/^теплы/.test(words[i - 1] ?? '') && /^пол/.test(w))) add(k, d);
+      // Hanging doors is finishing work; making them is a trade of its own.
+      if (/^(двер|эшик|eshik)/.test(w)) {
+        const made = has('входн|металл|желез|изготав|произв|делаю|делаем|цех|жаса|ясай|темир'), hung = has('став|устан|монтаж|межкомн|орнот|урнат');
+        if (made || !hung) add('door'); else add('inside', 'двери/эшик/эшик');
+      }
+    });
+    for (const k in PHRASES) if (has(PHRASES[k])) add(k);
+  }
+  if (!found.size) for (const k in VAGUE) if (parts.some((p) => VAGUE[k].split('|').some((x) => p.includes(x)))) { add(k); break; }
+  // Paint on a facade or a roof, and tiles in a yard, are not finishing.
+  const only = (...d) => found.get('inside')?.size && [...found.get('inside')].every((x) => d.some((y) => x.startsWith(y)));
+  if (((found.has('front') || found.has('roof')) && only('покраска', 'штукатурка')) || (found.has('pave') && only('плитка'))) found.delete('inside');
+  // The word still being typed: «кирп» → masonry.
+  const last = parts.at(-1)?.split(/[^a-zа-я']+/).at(-1);
+  if (!found.size && last?.length > 2 && !/[\s.,!]$/.test(text)) {
+    const g = RULES.find(([, stems]) => stems.some((x) => !x.endsWith('=') && x.startsWith(last)));
+    if (g) add(g[0], g[2]);
+  }
+  return found;
+}
 const num = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
 const SHADES = ['#1F5BD0', '#D9481F', '#0B8086', '#7446D0', '#C43380'];
 const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
@@ -366,13 +503,21 @@ let mine = [];                                   // works the builder does; empt
 const houses = [{ works: [] }, { works: [] }];   // today's house, tomorrow's house
 const done = {};                                 // stages of today's house, by work
 const marks = CREW.map(() => null);
+let said = '', typed = new Map(), othOpen = false;   // «Другое»: the text, the works taken from it, field opened
 let mode = 'reg', picked = new Set();            // works screen: 'reg' | 'mine' | 'house'
 const need = new Set();
 
-const choices = () => (mode === 'house' && mine.length ? mine : ALL);
+const skills = () => (mine.includes('full') ? [...new Set([...HOUSE, ...mine])].filter((k) => k !== 'full') : mine);
+const choices = () => (mode === 'house' ? (mine.length ? skills() : HOUSE) : BASE);
 function openWorks(m) {
   mode = m;
   picked = new Set(m === 'house' ? houses[0].works : mine);
+  if (m === 'mine') {
+    // Works chosen earlier stay visible in the field.
+    typed = new Map([...typed].filter(([k]) => picked.has(k)));
+    mine.filter((k) => !BASE.includes(k) && !typed.has(k)).forEach((k) => typed.set(k, new Set()));
+    othOpen = !!said || typed.size > 0;
+  }
   drawWorks();
   show('trade');
   $('trade').querySelector('.in').scrollTop = 0;
@@ -382,25 +527,60 @@ function drawWorks() {
   $('tradeH').textContent = t(house ? 'houseq' : 'worksq');
   $('tradeP').textContent = t(house ? 'houseP' : 'worksP');
   $('tradeSkip').hidden = !reg;
-  $('trades').innerHTML = choices().map((k) => `<button class="pickc wc" data-trade="${k}"><img src="img/work-${k}.jpg" alt=""><span class="okc"><svg class="m" style="width:28px;height:28px" aria-hidden="true"><use href="#m-okc"/></svg></span><b>${nm(k)}</b><small>${pick(TRADES[k].about)}</small></button>`).join('');
+  $('trades').innerHTML = (house ? ['all', ...choices()] : choices()).map((k) => `<button class="pickc wr" data-trade="${k}"><span class="bx">${logo(k === 'all' ? 'full' : k)}</span><b>${k === 'all' ? t('markAll') : nm(k)}</b><span class="okc"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button>`).join('');
+  $('oth').hidden = house || othOpen;
+  $('oth').querySelector('.bx').innerHTML = logo('other');
+  $('othF').hidden = house || !othOpen;
+  $('say').placeholder = t('otherPh');
+  $('say').value = said;
+  drawSaid();
   drawPick();
 }
 function drawPick() {
-  document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', picked.has(b.dataset.trade)));
-  $('allText').textContent = t(mode === 'house' ? 'markAll' : 'allB');
-  $('allWorks').setAttribute('aria-pressed', choices().every((k) => picked.has(k)));
+  const all = choices().every((k) => picked.has(k));
+  document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.trade === 'all' ? all : picked.has(b.dataset.trade)));
   $('tradeOk').textContent = t('ok') + (picked.size ? ` (${picked.size})` : '');
   $('tradeOk').disabled = !picked.size;
+}
+let sayIcon = '';
+function drawSaid() {
+  const keys = [...typed.keys()].filter((k) => picked.has(k)), first = keys[0] ?? 'other';
+  if (first !== sayIcon) { sayIcon = first; $('sayI').className = 'bx'; void $('sayI').offsetWidth; $('sayI').className = 'bx pop'; $('sayI').innerHTML = logo(first); }
+  $('say').classList.add('one');
+  if ($('say').scrollHeight > 50) $('say').classList.remove('one');
+  const ask = picked.has('full') ? '' : keys.includes('brick') && !picked.has('mono') ? 'mono' : keys.includes('mono') && !picked.has('brick') ? 'brick' : '';
+  const more = (key) => `<button class="tx rp" data-pick>${t(key)}</button>`;
+  $('got').innerHTML = keys.map((k) => { const d = [...typed.get(k)].map(pick).join(', ') || (TRADES[k]?.about && !BASE.includes(k) ? pick(TRADES[k].about) : ''); return `<div><span class="bx">${logo(k)}</span><span><b>${nm(k)}</b>${d ? `<small>${d}</small>` : ''}</span></div>`; }).join('')
+    + (ask ? `<div class="ask"><span>${t(ask === 'mono' ? 'askMono' : 'askBrick')}</span><button class="tx rp" data-more="${ask}">${t('add')}</button></div>` : '')
+    + (keys.length ? `${said ? t('byWords') + ' ·' : ''}${more('edit')}` : said.trim().length > 7 ? t('notGot') + more('pickOwn') : '');
+}
+// The field changed: works it gave before go away, new ones are ticked.
+function heard() {
+  said = $('say').value;
+  const now = understand(said);
+  for (const k of typed.keys()) if (!now.has(k)) picked.delete(k);
+  for (const k of now.keys()) if (!typed.has(k)) picked.add(k);
+  typed = now;
+  drawSaid();
+  drawPick();
+}
+function openPicker() {
+  $('say').blur();
+  const p = document.createElement('div');
+  p.className = 'pk';
+  p.innerHTML = `<div><h2>${t('pickT')}</h2><div class="pg">${ALL.map((k) => `<button data-own="${k}" aria-pressed="${picked.has(k)}">${logo(k)}${nm(k)}</button>`).join('')}</div></div><button class="tb rp" data-close>${t('ok')}</button>`;
+  $('trade').append(p);
 }
 function saveWorks() {
   const list = ALL.filter((k) => picked.has(k));
   if (mode === 'house') houses[0].works = list;
   else {
     mine = list;
+    const can = skills();
     // Keep what the houses already have; give a fresh sample when nothing is left.
     houses.forEach((h, i) => {
-      h.works = h.works.filter((k) => mine.includes(k));
-      if (!h.works.length) h.works = i ? mine.slice(-1) : mine.slice(0, 2);
+      h.works = h.works.filter((k) => can.includes(k));
+      if (!h.works.length) h.works = i ? can.slice(-1) : can.slice(0, 2);
     });
   }
   enterBuilder();
@@ -415,9 +595,9 @@ function enterBuilder() {
 // The pass: the works the builder has just chosen, at most three tiles.
 function drawPass() {
   $('passName').textContent = `${userName} уста`;
-  const tile = (img, text) => `<span><img src="img/work-${img}.jpg" alt=""><em>${text}</em></span>`;
+  const tile = (k, text) => (k === 'full' || PHOTO.has(k) ? `<span><img src="img/work-${k}.jpg" alt=""><em>${text}</em></span>` : `<span class="no">${logo(k)}<em>${text}</em></span>`);
   const rest = mine.length - 2;
-  $('passW').innerHTML = mine.length === ALL.length ? tile('full', t('turnkey'))
+  $('passW').innerHTML = mine.includes('full') ? tile('full', t('turnkey'))
     : mine.length > 3 ? mine.slice(0, 2).map((k) => tile(k, nm(k))).join('') + tile(mine[2], t('more', { n: rest }))
       : mine.map((k) => tile(k, nm(k))).join('');
 }
@@ -431,7 +611,7 @@ function drawStages() {
     done[k] ??= st.map((_, i) => !n && i < 2);
     return (() => {
       const v = Math.round(done[k].filter(Boolean).length / st.length * 100);
-      return `<div class="wk" style="--k:${TRADES[k].k};--v:${v}%"><i class="tile">${icon(TRADES[k].ic)}</i><span>${nm(k)}</span><div class="pct"><em>${v}%</em></div></div><div class="sts">` + st.map((x, i) => `<button class="st" data-stage="${k},${i}" aria-pressed="${done[k][i]}">${icon('check')}${pick(x)}</button>`).join('') + '</div>';
+      return `<div class="wk" style="--k:${TRADES[k].k};--v:${v}%"><i class="tile">${logo(k)}</i><span>${nm(k)}</span><div class="pct"><em>${v}%</em></div></div><div class="sts">` + st.map((x, i) => `<button class="st" data-stage="${k},${i}" aria-pressed="${done[k][i]}">${icon('check')}${pick(x)}</button>`).join('') + '</div>';
     })();
   }).join('') || `<small style="margin-top:8px">${t('noWorks')}</small>`;
   const p = progress();
@@ -446,7 +626,7 @@ function drawHome() {
   $('mats').innerHTML = today.flatMap((k) => TRADES[k].mats).map(([n, q, u]) => `<div class="mt"><small>${pick(n)}</small><b>${num(q)} ${pick(u)}</b></div>`).join('');
   $('ava').textContent = (userName[0] ?? '').toUpperCase();
   $('who').textContent = `${userName} уста`;
-  $('whoTrade').textContent = mine.length === ALL.length ? t('turnkey') : mine.length ? mine.slice(0, 2).map(nm).join(', ') + (mine.length > 2 ? ' ' + t('more', { n: mine.length - 2 }) : '') : t('noTrade');
+  $('whoTrade').textContent = mine.includes('full') ? t('turnkey') : mine.length ? mine.slice(0, 2).map(nm).join(', ') + (mine.length > 2 ? ' ' + t('more', { n: mine.length - 2 }) : '') : t('noTrade');
   drawStages();
 }
 function drawCrew() {
@@ -465,7 +645,7 @@ function drawCrew() {
 }
 function drawClient() {
   $('hello').textContent = t('hello', { n: userName });
-  $('need').innerHTML = ['full', ...ALL].map((k) => `<button class="tl" data-need="${k}" aria-pressed="${need.has(k)}" style="min-height:112px;--k:${k === 'full' ? '#10192B' : TRADES[k].k}"><span class="tile">${icon(k === 'full' ? 'key' : TRADES[k].ic)}</span><i class="ck">${icon('check')}</i><b>${k === 'full' ? t('full') : nm(k)}</b></button>`).join('');
+  $('need').innerHTML = ['full', ...HOUSE].map((k) => `<button class="tl" data-need="${k}" aria-pressed="${need.has(k)}" style="min-height:112px;--k:${k === 'full' ? '#10192B' : TRADES[k].k}"><span class="tile">${logo(k)}</span><i class="ck">${icon('check')}</i><b>${k === 'full' ? t('full') : nm(k)}</b></button>`).join('');
 }
 function drawAll() {
   document.documentElement.lang = lang;
@@ -485,6 +665,7 @@ function drawAll() {
 const STEPS = { lang: 1, login: 2, role: 3, name: 4, trade: 5 };
 let slideTimer;
 function show(id) {
+  document.querySelector('.pk')?.remove();
   const from = current, a = $(from), b = $(id), step = STEPS[id];
   current = id;
   $('scene').hidden = !step;
@@ -542,6 +723,9 @@ function reset() {
   registered = false;
   langFrom = null;
   mine = [];
+  said = '';
+  typed = new Map();
+  othOpen = false;
   need.clear();
   houses.forEach((h) => { h.works = []; });
   for (const k in done) delete done[k];
@@ -592,11 +776,16 @@ document.addEventListener('click', (e) => {
   else if (d.soon) say(t('soon', { n: t(d.soon) }));
   else if (d.mark) { const [i, j] = d.mark.split(',').map(Number); marks[i] = marks[i] === j ? null : j; drawCrew(); $('people').querySelector(`[data-mark="${d.mark}"]`).focus({ preventScroll: true }); }
   else if (d.role) { role = d.role; $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC'); show('name'); }
-  else if (d.trade) { toggle(picked, d.trade); drawPick(); }
+  else if (d.trade === 'all') { const c = choices(); picked = new Set(c.every((k) => picked.has(k)) ? [] : c); drawPick(); }
+  else if (d.trade) { toggle(picked, d.trade); drawSaid(); drawPick(); }
+  else if (b.id === 'oth') { othOpen = true; $('oth').hidden = true; $('othF').hidden = false; $('say').focus(); $('othF').scrollIntoView({ block: 'nearest' }); }
+  else if (d.more) { picked.add(d.more); typed.set(d.more, new Set()); drawSaid(); drawPick(); }
+  else if ('pick' in d) openPicker();
+  else if (d.own) { toggle(picked, d.own); if (picked.has(d.own) && !BASE.includes(d.own)) typed.set(d.own, new Set()); b.setAttribute('aria-pressed', picked.has(d.own)); drawSaid(); drawPick(); }
+  else if ('close' in d) b.parentNode.remove();
   else if (d.stage) { const [k, i] = d.stage.split(','); done[k][i] = !done[k][i]; drawStages(); }
   else if (d.need) { toggle(need, d.need); b.setAttribute('aria-pressed', need.has(d.need)); }
   else if (b.id === 'all') { marks.fill(0); drawCrew(); }
-  else if (b.id === 'allWorks') { const c = choices(); picked = new Set(c.every((k) => picked.has(k)) ? [] : c); drawPick(); }
   else if (b.id === 'tradeOk') saveWorks();
   else if (b.id === 'tradeSkip') enterBuilder();
   else if (b.id === 'obBack') {
@@ -616,6 +805,8 @@ $('nameForm').addEventListener('submit', (e) => {
   $('userName').blur();
   if (role === 'builder') openWorks('reg'); else go('client');
 });
+$('say').addEventListener('input', () => { heard(); $('othF').scrollIntoView({ block: 'nearest' }); });
+$('say').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('say').blur(); } });
 $('userName').addEventListener('input', () => { drawName(); signName(); });
 // Ink ripple from the touch point, as in main taxi.
 document.addEventListener('pointerdown', (e) => {
