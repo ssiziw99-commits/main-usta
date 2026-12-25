@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <title>main usta — просмотр</title>
 <meta name="description" content="Просмотр мобильного приложения main usta для строителей: при регистрации на экране строится дом, дальше работы по домам и отметка учеников. Данные придуманы для примера.">
-<meta name="theme-color" content="#1746A8">
+<meta name="theme-color" content="#7FA3CC">
+<link rel="preload" as="image" href="img/house-1.jpg">
+<link rel="preload" as="image" href="img/house-2.jpg">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -37,13 +40,13 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:500}
 /* building scene */
 .scene{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#3F84EA}
-.scene svg{width:100%;height:100%;display:block}
 #scene{height:46%;transition:height .5s cubic-bezier(.3,.9,.3,1)}#scene.low{height:25%}
-.p{opacity:0;transform:translateY(-70px);transition:transform .75s cubic-bezier(.3,1.35,.5,1),opacity .35s}.p.on{opacity:1;transform:none}.p.late.on{transition-delay:.35s}.p.fade{transform:none}
-.cl{animation:cl 26s linear infinite alternate}@keyframes cl{to{transform:translateX(60px)}}
-.swing{transform-box:view-box;transform-origin:195px 50px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-2.500deg)}to{transform:rotate(2.500deg)}}
-.arm{transform-box:view-box;transform-origin:76px 279px;animation:arm 1.3s ease-in-out infinite alternate}@keyframes arm{from{transform:rotate(-8deg)}to{transform:rotate(16deg)}}
-.smoke circle{animation:smk 3.600s ease-out infinite}@keyframes smk{from{opacity:.8;transform:none}to{opacity:0;transform:translate(14px,-34px)}}
+.scene{background:#8FB2D8}.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.p{clip-path:inset(100% 0 0 0);transition:clip-path 0s}.p.on{clip-path:inset(0);transition:clip-path 1.3s cubic-bezier(.45,.05,.2,1)}
+.p[data-k="5"]{clip-path:none;opacity:0;transition:opacity .3s}.p[data-k="5"].on{opacity:1;transition:opacity 1.2s}
+.sign{position:absolute;left:0;right:0;top:-6px;z-index:2;display:flex;justify-content:center;transform-origin:50% -40px;pointer-events:none;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-1.800deg)}to{transform:rotate(1.800deg)}}
+.sign div{position:relative;margin-top:32px;min-width:170px;max-width:74%;padding:11px 24px;border-radius:10px;background:linear-gradient(180deg,#fff,#E7ECF4);color:#143F98;font-size:22px;font-weight:800;letter-spacing:-.3px;text-align:center;overflow-wrap:anywhere;line-height:1.15;box-shadow:0 2px 0 #B9C4D6,0 16px 26px -8px rgba(10,25,60,.55);animation:drop .8s cubic-bezier(.3,1.250,.5,1) both}@keyframes drop{from{translate:0 -130px}}
+.sign div::before,.sign div::after{content:"";position:absolute;bottom:calc(100% - 1px);width:2px;height:60px;background:linear-gradient(90deg,#4B5564,#C3CCD9)}.sign div::before{left:26px}.sign div::after{right:26px}
 /* onboarding sheet */
 .ob{top:42%;background:#fff;border-radius:32px 32px 0 0;box-shadow:0 -12px 40px -10px rgba(16,40,100,.35)}
 .ob.tall{top:21%;background:var(--bg)}
@@ -61,19 +64,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <symbol id="arc" viewBox="0 0 100 100"><path transform="scale(1.5625)" d="M37.21 2.46A30 30 0 0 1 61.54 26.79L49.97 28.83A18.25 18.25 0 0 0 35.17 14.03Z"/></symbol>
 <symbol id="ham" viewBox="0 0 100 100"><g transform="rotate(35 50 50) translate(6 6) scale(.88)"><rect x="43.5" y="40" width="7" height="31" rx="3" fill="#6FA3EE"/><rect x="32.5" y="30" width="7.5" height="15" rx="1.8" fill="#1D4FA3"/><path d="M39 32.5H55C62 32.5 67 36 69 43C64 40 60 41 55 42.5H39Z" fill="#1D4FA3"/></g></symbol>
 <symbol id="logo" viewBox="0 0 100 100"><use href="#arc" fill="#6FA3EE"/><g fill="#1D4FA3"><use href="#arc" transform="rotate(90 50 50)"/><use href="#arc" transform="rotate(180 50 50)"/><use href="#arc" transform="rotate(270 50 50)"/></g><use href="#ham"/></symbol>
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1746A8"/><stop offset=".55" stop-color="#3F84EA"/><stop offset="1" stop-color="#B9D8FF"/></linearGradient>
-<linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A4D"/><stop offset="1" stop-color="#D9431C"/></linearGradient>
-<linearGradient id="wallG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE6D6"/></linearGradient>
-<linearGradient id="landG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C62C4"/><stop offset="1" stop-color="#17408F"/></linearGradient>
-<linearGradient id="cardB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F86F2"/><stop offset="1" stop-color="#1A4CB0"/></linearGradient>
-<linearGradient id="cardC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A6B"/><stop offset="1" stop-color="#E2512A"/></linearGradient>
-<pattern id="bricks" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5H16M0 6.500H16M4 0V6M12 6V12" stroke="#F0B596" stroke-width="1" fill="none"/></pattern>
-</defs></svg>
+</svg>
 <div class="wrap">
 <main class="phone">
 
 <div class="scene" id="scene"></div>
+<div class="sign" id="sign" hidden><div id="signText"></div></div>
 <button class="ic" id="obBack" data-a="back"><svg class="i"><use href="#x-back"/></svg></button>
 <div class="dots" id="dots"><i></i><i></i><i></i></div>
 
@@ -93,10 +89,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </section>
 
 <section class="scr ob" id="role" hidden>
-<style>.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 0 auto;max-height:285px}.rl{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:16px 14px;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;box-shadow:var(--sh)}.rl svg{position:absolute;left:0;top:0;width:100%;height:100%}.rl b{position:relative;font-size:clamp(15px,4.6vw,18px);letter-spacing:-.4px;line-height:1.15}.rl small{position:relative;color:#fff;font-size:13.500px;line-height:1.3;margin-top:5px;font-weight:600}</style>
+<style>.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 0 auto;max-height:330px}.rl{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:16px 14px;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;box-shadow:var(--sh)}.rl img,.rl i{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}.rl b,.rl small{text-shadow:0 1px 8px rgba(0,0,0,.45)}.rl b{position:relative;font-size:clamp(15px,4.6vw,18px);letter-spacing:-.4px;line-height:1.15}.rl small{position:relative;color:#fff;font-size:13.500px;line-height:1.3;margin-top:5px;font-weight:600}</style>
 <div class="in"><h1 data-t="whoq"></h1><div class="roles">
-<button class="rl" data-role="builder"><svg viewBox="0 0 170 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="url(#cardB)" d="M0 0h170v260H0z"/><circle cx="85" cy="78" r="58" fill="#fff" opacity=".16"/><path d="M37 160q4-42 48-42t48 42z" fill="#FF7A4D"/><path d="M62 122l10 38M108 122l-10 38" stroke="#FFE9A8" stroke-width="7"/><path d="M76 104h18v18q-9 9-18 0z" fill="#E8AE86"/><ellipse cx="85" cy="86" rx="24" ry="27" fill="#F6C6A2"/><path d="M57 72a28 30 0 0 1 56 0z" fill="#fff"/><rect x="50" y="69" width="70" height="8" rx="4" fill="#E6EEFB"/><rect x="80" y="41" width="10" height="26" rx="5" fill="#CFE0FA"/><circle cx="76" cy="89" r="2.700" fill="#10192B"/><circle cx="94" cy="89" r="2.700" fill="#10192B"/><path d="M76 99q9 8 18 0" stroke="#10192B" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M0 150h170v110H0z" fill="#1A4CB0"/></svg><b data-t="builder"></b><small data-t="builderP"></small></button>
-<button class="rl" data-role="client"><svg viewBox="0 0 170 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="url(#cardC)" d="M0 0h170v260H0z"/><circle cx="85" cy="82" r="58" fill="#fff" opacity=".18"/><path d="M50 76h64v64H50z" fill="#fff"/><path d="M40 80L82 42l42 38z" fill="#1F5BD0"/><path d="M73 108h18v32H73z" fill="#1F5BD0"/><path d="M57 88h13v13H57zM94 88h13v13H94z" fill="#A9CBFA"/><circle cx="116" cy="108" r="22" fill="#fff" opacity=".45"/><circle cx="116" cy="108" r="22" fill="none" stroke="#10192B" stroke-width="7"/><path d="M132 125l15 17" stroke="#10192B" stroke-width="10" stroke-linecap="round"/><path d="M0 150h170v110H0z" fill="#C63F19"/></svg><b data-t="client"></b><small data-t="clientP"></small></button>
+<button class="rl" data-role="builder"><img src="img/builder.jpg" alt=""><i style="background:linear-gradient(180deg,transparent 42%,rgba(8,28,78,.86) 68%,#081C4E)"></i><b data-t="builder"></b><small data-t="builderP"></small></button>
+<button class="rl" data-role="client"><img src="img/client.jpg" alt=""><i style="background:linear-gradient(180deg,transparent 42%,rgba(66,24,6,.86) 68%,#421806)"></i><b data-t="client"></b><small data-t="clientP"></small></button>
 </div></div>
 </section>
 
@@ -199,32 +195,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <script>
 {
 const $ = (id) => document.getElementById(id);
-// The building scene. A part with data-k appears once the step reaches k.
-const SCENE = `<svg viewBox="0 0 390 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<path fill="url(#sky)" d="M0 0h390v380H0z"/><circle cx="92" cy="128" r="62" fill="#fff" opacity=".13"/><circle cx="92" cy="128" r="36" fill="#FFF3E6"/>
-<g class="cl" fill="#fff"><path opacity=".9" d="M150 98h64a13 13 0 0 0-5-25 20 20 0 0 0-37-5 15 15 0 0 0-22 30z"/><path opacity=".55" d="M-10 190h58a11 11 0 0 0-4-22 17 17 0 0 0-32-3 13 13 0 0 0-22 25z"/></g>
-<path fill="#86B2F2" d="M-10 272L52 196l38 40 60-74 62 74 48-46 54 52 38-34 48 50v60H-10z"/><path fill="#fff" opacity=".85" d="M150 162l22 27-13-4-9 9-10-9-11 4zM52 196l15 16-9-2-7 6-6-6-7 3z"/>
-<path fill="#4C86DE" d="M-10 296q60-44 130-22t130-6 150 16v60H-10z"/><path fill="url(#landG)" d="M-10 316q200-24 420 0v80H-10z"/>
-<g data-k="5" class="p late"><path d="M330 250l26 52h-52zM330 226l20 42h-40z" fill="#1D8A5B"/><path d="M326 300h8v20h-8z" fill="#7A4A2E"/><path d="M42 262l20 42H22zM42 244l15 32H27z" fill="#1D8A5B"/><path d="M39 302h6v18h-6z" fill="#7A4A2E"/></g>
-<g class="crane"><path d="M334 320V44M350 320V44M334 60l16 18-16 18 16 18-16 18 16 18-16 18 16 18-16 18 16 18-16 18 16 18-16 18" stroke="#fff" stroke-width="3.500" fill="none"/><path d="M110 50h270M342 20L190 50M342 20l38 30M342 20v26" stroke="#fff" stroke-width="3.500" fill="none"/><path d="M362 50h20v24h-20z" fill="#E2512A"/><path d="M328 54h26v24h-26z" fill="#FF7A4D"/><path d="M333 59h12v10h-12z" fill="#D6E7FF"/><path d="M324 314h36v10h-36z" fill="#D6E2F5"/></g>
-<g class="swing"><g class="p fade load" data-k="1"><path d="M195 50v34" stroke="#fff" stroke-width="2.500"/><path d="M195 84l-20 12h40z" fill="none" stroke="#fff" stroke-width="2"/><path d="M171 96h48v13h-48z" fill="url(#roofG)"/></g>
-<g class="p sign" data-k="4"><path d="M130 50v20M260 50v20" stroke="#fff" stroke-width="2.500"/><rect x="100" y="66" width="190" height="42" rx="12" fill="#fff"/><text class="nameText" x="195" y="95" text-anchor="middle" font-size="22" font-weight="800" fill="#143F98" font-family="Manrope,sans-serif"></text></g></g>
-<g data-k="1" class="p"><path d="M112 310v-24M140 310v-24M168 310v-24M222 310v-24M250 310v-24M278 310v-24" stroke="#DCE6F6" stroke-width="3"/><rect x="96" y="306" width="198" height="18" rx="4" fill="#D3DEEF"/></g>
-<g data-k="5" class="p fade smoke" fill="#fff"><circle cx="256" cy="116" r="6"/><circle cx="258" cy="112" r="8" style="animation-delay:1.200s"/><circle cx="256" cy="114" r="7" style="animation-delay:2.400s"/></g>
-<g data-k="3" class="p late"><path d="M248 124h17v36h-17z" fill="#B9380F"/></g>
-<g data-k="1" class="p late"><path d="M106 238h178v70H106z" fill="url(#wallG)"/><path d="M106 238h178v70H106z" fill="url(#bricks)"/><path d="M122 254h38v32h-38zM230 254h38v32h-38zM177 256h36v52h-36z" fill="#2F5FB5"/></g>
-<g data-k="2" class="p"><path d="M118 176h154v58H118z" fill="url(#wallG)"/><path d="M98 231h194v9H98z" fill="#C9D7EC"/><path d="M132 190h32v28h-32zM179 190h32v28h-32zM226 190h32v28h-32z" fill="#2F5FB5"/></g>
-<g data-k="3" class="p"><path d="M96 180l99-68 99 68z" fill="url(#roofG)"/><path d="M116 166h158M137 152h116M158 138h74" stroke="#fff" stroke-width="2" opacity=".3"/><circle cx="195" cy="155" r="11" fill="#FFE6D6"/></g>
-<g data-k="4" class="p fade"><path d="M122 254h38v32h-38zM230 254h38v32h-38zM132 190h32v28h-32zM179 190h32v28h-32zM226 190h32v28h-32z" fill="#FFD9A6"/><path d="M141 254v32M249 254v32M148 190v28M195 190v28M242 190v28" stroke="#fff" stroke-width="3"/><path d="M177 256h36v52h-36z" fill="#D9431C"/><circle cx="206" cy="283" r="2.500" fill="#fff"/></g>
-<g class="man"><path d="M60 300h9v26h-9zM73 300h9v26h-9z" fill="#143F98"/><path d="M56 272q0-8 8-8h14q8 0 8 8v30H56z" fill="#FF7A4D"/><path d="M64 264v38M78 264v38" stroke="#FFF1D6" stroke-width="4"/><path class="arm" d="M82 272l18-16" stroke="#FF7A4D" stroke-width="8" stroke-linecap="round"/><circle cx="71" cy="252" r="11" fill="#F6C6A2"/><path d="M58 249a13 14 0 0 1 26 0z" fill="#fff"/><path d="M56 247h30v4H56z" fill="#D6E2F5"/></g></svg>`;
+// Five renders of one house from one camera: a new stage rises over the previous one.
+const SCENE = [1, 2, 3, 4, 5].map((k) => `<img class="p" data-k="${k}" src="img/house-${k}.jpg" alt="" draggable="false">`).join('');
 function build(id, step) {
   const s = $(id);
   if (!s.firstChild) { s.innerHTML = SCENE; void s.offsetWidth; }
   s.querySelectorAll('.p').forEach((g) => g.classList.toggle('on', step >= g.dataset.k));
-  // The crane carries bricks first, then the sign with the name; a finished house needs neither.
-  s.querySelector('.load').classList.toggle('on', step < 4);
-  s.querySelector('.sign').classList.toggle('on', step === 4);
-  s.querySelector('.crane').style.display = s.querySelector('.swing').style.display = step >= 5 ? 'none' : '';
 }
 const ICONS = {
   phone: 'M6 3.500h3.500l1.800 4.700-2.300 1.600a12 12 0 0 0 5.200 5.200l1.600-2.300 4.700 1.800V18a2.500 2.500 0 0 1-2.700 2.500A16 16 0 0 1 3.500 6.200 2.500 2.500 0 0 1 6 3.500z',
@@ -461,6 +437,7 @@ function show(id) {
   current = id;
   const step = STEPS[id];
   $('scene').hidden = $('obBack').hidden = !step;
+  $('sign').hidden = id !== 'name';
   $('dots').hidden = !step || step < 3 || registered;
   if (step) {
     build('scene', step);
@@ -473,7 +450,7 @@ function show(id) {
 }
 function signName() {
   const v = $('userName').value.trim();
-  $('scene').querySelector('.nameText').textContent = v ? v + (role === 'builder' && v.length < 11 ? ' уста' : '') : 'main usta';
+  $('signText').textContent = v ? v + (role === 'builder' && v.length < 11 ? ' уста' : '') : 'main usta';
 }
 function reset() {
   clearTimeout(cheerTimer);
