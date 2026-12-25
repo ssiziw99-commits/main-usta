@@ -9,9 +9,9 @@
 <link rel="preload" as="image" href="img/house-2.jpg">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--b:#1F5BD0;--d:#143F98;--l:#6FA3EE;--ink:#10192B;--mut:#56617A;--line:#E3E9F4;--bg:#EEF3FB;--t:#E6EFFE;--c:#E2512A;--sh:0 10px 28px -12px rgba(23,64,143,.28)}
+:root{color-scheme:light;--b:#1E5BB8;--tx:#13201F;--tm:#3F5F64;--tl:#E3ECED;--tb:#C9D5D7;--ts:#F3F6F6;--soft:#EBF0F9;--tlight:#6D94D1;--d:#143F98;--l:#6FA3EE;--ink:#10192B;--mut:#56617A;--line:#E3E9F4;--bg:#EEF3FB;--t:#E6EFFE;--c:#E2512A;--sh:0 10px 28px -12px rgba(23,64,143,.28)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:#C9DAF5;color:var(--ink);font:500 16px/1.4 Manrope,system-ui,sans-serif}
@@ -47,21 +47,36 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sign{position:absolute;left:0;right:0;top:-6px;z-index:2;display:flex;justify-content:center;transform-origin:50% -40px;pointer-events:none;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-1.800deg)}to{transform:rotate(1.800deg)}}
 .sign div{position:relative;margin-top:32px;min-width:170px;max-width:74%;padding:11px 24px;border-radius:10px;background:linear-gradient(180deg,#fff,#E7ECF4);color:#143F98;font-size:22px;font-weight:800;letter-spacing:-.3px;text-align:center;overflow-wrap:anywhere;line-height:1.15;box-shadow:0 2px 0 #B9C4D6,0 16px 26px -8px rgba(10,25,60,.55);animation:drop .8s cubic-bezier(.3,1.250,.5,1) both}@keyframes drop{from{translate:0 -130px}}
 .sign div::before,.sign div::after{content:"";position:absolute;bottom:calc(100% - 1px);width:2px;height:60px;background:linear-gradient(90deg,#4B5564,#C3CCD9)}.sign div::before{left:26px}.sign div::after{right:26px}
-/* onboarding sheet */
-.ob{top:42%;background:#fff;border-radius:32px 32px 0 0;box-shadow:0 -12px 40px -10px rgba(16,40,100,.35)}
-.ob.tall{overflow:hidden;top:21%;background:var(--bg)}
-.ob .in{flex:1;overflow-y:auto;scrollbar-width:none;padding:28px 20px 20px;display:flex;flex-direction:column;gap:12px}
-.ob:not([hidden]){animation:up .45s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(50px);opacity:.3}}
-#obBack{position:absolute;left:16px;top:16px;z-index:3}
-.dots{position:absolute;left:50%;transform:translateX(-50%);top:calc(42% + 11px);transition:top .5s;z-index:3;display:flex;gap:6px}.dots i{width:8px;height:6px;border-radius:5px;background:#C3D0E6;transition:width .3s}.dots .on{width:26px;background:var(--b)}#scene.low~.dots{top:calc(21% + 11px)}
-.badge{width:84px;height:84px;border-radius:28px;background:#fff;display:grid;place-items:center;margin:-66px auto 0;box-shadow:var(--sh);flex:none}
-@media(max-height:700px){.ob .in{padding-top:26px;gap:9px}h1{font-size:24px}.btn{min-height:52px}}
+/* registration: components of main taxi */
+svg.m{fill:currentColor;flex:none;display:block}
+.ob{top:auto;bottom:0;min-height:58%;max-height:80%;background:#fff;color:var(--tx);border-radius:30px 30px 0 0;overflow:hidden}
+.ob.tall{top:21%;max-height:none}
+.ob .in{flex:1 1 auto;overflow-y:auto;scrollbar-width:none;padding:24px 20px 18px;display:flex;flex-direction:column}.ob .in::-webkit-scrollbar{display:none}.ob .in>*{flex:none}
+.ob h1{font-size:26px;line-height:1.25;letter-spacing:0}.ob p,.ob small{color:var(--tm);font-weight:400}
+.ob button:active,#cheer button:active,#obBack:active{transform:none}
+.tb{position:relative;overflow:hidden;width:100%;min-height:56px;padding:8px 20px;border-radius:18px;background:var(--b);color:#fff;font-weight:800;font-size:17px;line-height:1.25;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:background-color .2s,color .2s}
+.tb.h60{min-height:60px;gap:12px}.tb.out{background:#fff;color:var(--tx);border:2px solid var(--tb)}.tb:disabled{background:rgba(19,32,31,.12);color:rgba(19,32,31,.55);cursor:default}
+.tx{position:relative;overflow:hidden;color:var(--b);font-weight:600;border-radius:20px;min-height:44px;padding:0 12px;text-align:center}
+@media(hover:hover){.rp:not(:disabled):hover::after{content:"";position:absolute;inset:0;background:currentColor;opacity:.07;pointer-events:none}}
+.ink{position:absolute;border-radius:50%;background:currentColor;opacity:.14;pointer-events:none;transform:scale(0);animation:ink .35s cubic-bezier(.2,0,0,1) forwards;transition:opacity .3s}.ink.off{opacity:0}@keyframes ink{to{transform:scale(1)}}
+/* cards that are chosen: AnimatedContainer, 180 ms */
+.pickc{width:100%;border-radius:18px;background:#fff;border:2px solid var(--tl);color:var(--tx);transition:background-color .18s linear,border-color .18s linear}.pickc[aria-pressed=true]{background:var(--soft);border-color:var(--b)}
+.pickc .okc{color:var(--b);opacity:0;transition:opacity .18s linear}.pickc[aria-pressed=true] .okc{opacity:1}
+/* page change: the new sheet comes from the right, the old one goes a third to the left */
+.ob.inR{animation:inR .5s cubic-bezier(.32,.72,0,1);z-index:2;box-shadow:-8px 0 30px rgba(15,46,51,.18)}.ob.outL{animation:outL .5s cubic-bezier(.32,.72,0,1) forwards;pointer-events:none}
+.ob.inL{animation:inL .5s cubic-bezier(.32,.72,0,1)}.ob.outR{animation:outR .5s cubic-bezier(.32,.72,0,1) forwards;pointer-events:none;z-index:2}
+@keyframes inR{from{transform:translateX(100%)}}@keyframes outL{to{transform:translateX(-33%)}}@keyframes inL{from{transform:translateX(-33%)}}@keyframes outR{to{transform:translateX(100%)}}
+.ob.first{animation:first .55s .1s cubic-bezier(.215,.61,.355,1) both}@keyframes first{from{transform:translateY(25%);opacity:0}}
+.fadeIn{animation:fd .45s ease}@keyframes fd{from{opacity:0}}
+#obBack{position:absolute;left:16px;top:16px;z-index:4;width:48px;height:48px;border-radius:50%;color:var(--tx);box-shadow:0 2px 10px rgba(15,46,51,.15);overflow:hidden}
+#obLogo{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:2;height:48px;padding:0 16px 0 10px;border-radius:24px;background:#fff;box-shadow:0 2px 10px rgba(15,46,51,.15);white-space:nowrap;letter-spacing:-.2px;font-weight:400;color:var(--b)}#obLogo b{color:var(--tx)}
+@media(max-height:700px){h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="arc" viewBox="0 0 100 100"><path transform="scale(1.5625)" d="M37.21 2.46A30 30 0 0 1 61.54 26.79L49.97 28.83A18.25 18.25 0 0 0 35.17 14.03Z"/></symbol>
+<symbol id="m-okc" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol><symbol id="m-chev" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol><symbol id="m-badge" viewBox="0 0 24 24"><path d="M14 12h4v1.5h-4zm0 3h4v1.5h-4z"/><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-9 0V4h2v5h-2V7zm9 13H4V9h5c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2h5v11z"/><circle cx="9" cy="13.5" r="1.5"/><path d="M11.08 16.18c-.64-.28-1.34-.43-2.08-.43s-1.44.15-2.08.43c-.56.24-.92.78-.92 1.39V18h6v-.43c0-.61-.36-1.15-.92-1.39z"/></symbol><symbol id="m-person" viewBox="0 0 24 24"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 10c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol><symbol id="m-eng" viewBox="0 0 24 24"><path d="M9 15c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm13.1-8.16c.01-.11.02-.22.02-.34 0-.12-.01-.23-.03-.34l.74-.58c.07-.05.08-.15.04-.22l-.7-1.21c-.04-.08-.14-.1-.21-.08l-.86.35c-.18-.14-.38-.25-.59-.34l-.13-.93A.182.182 0 0 0 20.2 3h-1.4c-.09 0-.16.06-.17.15l-.13.93c-.21.09-.41.21-.59.34l-.87-.35c-.08-.03-.17 0-.21.08l-.7 1.21c-.04.08-.03.17.04.22l.74.58a1.953 1.953 0 0 0 0 .68l-.74.58c-.07.05-.08.15-.04.22l.7 1.21c.04.08.14.1.21.08l.87-.35c.18.14.38.25.59.34l.13.93c.01.09.08.15.17.15h1.4c.09 0 .16-.06.17-.15l.13-.93c.21-.09.41-.21.59-.34l.87.35c.08.03.17 0 .21-.08l.7-1.21c.04-.08.03-.17-.04-.22l-.73-.58zm-2.6.91a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm.42 3.93-.5-.87c-.03-.06-.1-.08-.15-.06l-.62.25c-.13-.1-.27-.18-.42-.24l-.09-.66A.15.15 0 0 0 18 10h-1c-.06 0-.11.04-.12.11l-.09.66c-.15.06-.29.15-.42.24l-.62-.25c-.06-.02-.12 0-.15.06l-.5.87c-.03.06-.02.12.03.16l.53.41c-.01.08-.02.16-.02.24 0 .08.01.17.02.24l-.53.41c-.05.04-.06.11-.03.16l.5.87c.03.06.1.08.15.06l.62-.25c.13.1.27.18.42.24l.09.66c.01.07.06.11.12.11h1c.06 0 .12-.04.12-.11l.09-.66c.15-.06.29-.15.42-.24l.62.25c.06.02.12 0 .15-.06l.5-.87c.03-.06.02-.12-.03-.16l-.52-.41c.01-.08.02-.16.02-.24 0-.08-.01-.17-.02-.24l.53-.41c.05-.04.06-.11.04-.17zm-2.42 1.65c-.46 0-.83-.38-.83-.83 0-.46.38-.83.83-.83s.83.38.83.83c0 .46-.37.83-.83.83zM4.74 9h8.53c.27 0 .49-.22.49-.49v-.02a.49.49 0 0 0-.49-.49H13c0-1.48-.81-2.75-2-3.45v.95c0 .28-.22.5-.5.5s-.5-.22-.5-.5V4.14C9.68 4.06 9.35 4 9 4s-.68.06-1 .14V5.5c0 .28-.22.5-.5.5S7 5.78 7 5.5v-.95C5.81 5.25 5 6.52 5 8h-.26a.49.49 0 0 0-.49.49v.03c0 .26.22.48.49.48zM9 13c1.86 0 3.41-1.28 3.86-3H5.14c.45 1.72 2 3 3.86 3z"/></symbol><symbol id="m-psearch" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M10.35 14.01C7.62 13.91 2 15.27 2 18v2h9.54c-2.47-2.76-1.23-5.89-1.19-5.99zm9.08 4.01c.36-.59.57-1.28.57-2.02 0-2.21-1.79-4-4-4s-4 1.79-4 4 1.79 4 4 4c.74 0 1.43-.22 2.02-.57L20.59 22 22 20.59l-2.57-2.57zM16 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></symbol><symbol id="m-tick" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol><symbol id="m-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol><symbol id="m-aback" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol><symbol id="arc" viewBox="0 0 100 100"><path transform="scale(1.5625)" d="M37.21 2.46A30 30 0 0 1 61.54 26.79L49.97 28.83A18.25 18.25 0 0 0 35.17 14.03Z"/></symbol>
 <symbol id="ham" viewBox="0 0 100 100"><g transform="rotate(35 50 50) translate(6 6) scale(.88)"><rect x="43.5" y="40" width="7" height="31" rx="3" fill="#6FA3EE"/><rect x="32.5" y="30" width="7.5" height="15" rx="1.8" fill="#1D4FA3"/><path d="M39 32.5H55C62 32.5 67 36 69 43C64 40 60 41 55 42.5H39Z" fill="#1D4FA3"/></g></symbol>
 <symbol id="logo" viewBox="0 0 100 100"><use href="#arc" fill="#6FA3EE"/><g fill="#1D4FA3"><use href="#arc" transform="rotate(90 50 50)"/><use href="#arc" transform="rotate(180 50 50)"/><use href="#arc" transform="rotate(270 50 50)"/></g><use href="#ham"/></symbol>
 </svg>
@@ -70,52 +85,53 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <div class="scene" id="scene"></div>
 <div class="sign" id="sign" hidden><div id="signText"></div></div>
-<button class="ic" id="obBack" data-a="back"><svg class="i"><use href="#x-back"/></svg></button>
-<div class="dots" id="dots"><i></i><i></i><i></i></div>
+<button class="ic rp" id="obBack" data-a="back"><svg class="m" style="width:24px;height:24px" aria-hidden="true"><use href="#m-aback"/></svg></button>
+<div class="brand" id="obLogo"><svg width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></div>
 
 <section class="scr ob" id="lang" hidden>
-<style>.lng{display:flex;align-items:center;gap:14px;border-radius:20px;background:var(--bg);padding:10px 16px 10px 12px;min-height:66px;width:100%}.lng svg:first-child{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:0 3px 8px rgba(16,40,100,.25)}.lng span{flex:1}.lng b{font-size:18px;display:block;line-height:1.2}.lng .i{color:var(--b)}</style>
-<div style="flex:none"><div class="badge"><svg width="60" height="60" aria-hidden="true"><use href="#logo"/></svg></div></div>
-<div class="in" style="padding-top:12px;justify-content:center"><h1 style="text-align:center;margin-bottom:6px">main usta</h1>
-<button class="lng" data-lang="uz" lang="uz"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#1EB0D8" d="M0 0h44v15H0z"/><path fill="#fff" d="M0 14h44v16H0z"/><path fill="#2BA84A" d="M0 29h44v15H0z"/><path fill="#D8344A" d="M0 14h44v1.500H0zM0 28.500h44V30H0z"/><circle cx="15" cy="8" r="4.500" fill="#fff"/><circle cx="17" cy="8" r="4.200" fill="#1EB0D8"/><g fill="#fff"><circle cx="24" cy="10" r="1"/><circle cx="28" cy="10" r="1"/><circle cx="32" cy="10" r="1"/><circle cx="28" cy="6" r="1"/><circle cx="32" cy="6" r="1"/></g></svg><span><b>Ўзбекча</b><small>Хуш келибсиз</small></span><svg class="i"><use href="#x-next"/></svg></button>
-<button class="lng" data-lang="ky" lang="ky"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#E4002B" d="M0 0h44v44H0z"/><circle cx="22" cy="22" r="12.500" fill="none" stroke="#FFD500" stroke-width="4" stroke-dasharray="1.700 1.572"/><circle cx="22" cy="22" r="9.500" fill="#FFD500"/><path d="M15 19q7 4 14 0M15 25q7-4 14 0M19 15q3 7 0 14M25 15q-3 7 0 14" stroke="#E4002B" stroke-width="1.200" fill="none"/></svg><span><b>Кыргызча</b><small>Кош келиңиз</small></span><svg class="i"><use href="#x-next"/></svg></button>
-<button class="lng" data-lang="ru" lang="ru"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#fff" d="M0 0h44v15H0z"/><path fill="#1C4DB5" d="M0 14.700h44v15H0z"/><path fill="#D8283A" d="M0 29.300h44V44H0z"/></svg><span><b>Русский</b><small>Добро пожаловать</small></span><svg class="i"><use href="#x-next"/></svg></button></div>
+<style>.lc{display:flex;align-items:center;gap:14px;padding:9px 14px;margin-bottom:8px}.lc>span{flex:1}.lc b{font-size:18px;line-height:1.35;display:block}.lc small{font-size:13px}.lc i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 14px Manrope,sans-serif;background:var(--ts);color:var(--b);transition:background-color .18s,color .18s;flex:none}.lc[aria-pressed=true] i{background:var(--b);color:#fff}</style>
+<div class="in"><h1 id="langT"></h1><p style="font-size:14px;margin:4px 0 16px" id="langP"></p>
+<button class="pickc lc" data-sel="uz" lang="uz"><i>UZ</i><span><b>Ўзбекча</b><small>Ўзбек тили</small></span><span class="okc" style="flex:none"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button>
+<button class="pickc lc" data-sel="ky" lang="ky"><i>KG</i><span><b>Кыргызча</b><small>Кыргыз тили</small></span><span class="okc" style="flex:none"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button>
+<button class="pickc lc" data-sel="ru" lang="ru"><i>RU</i><span><b>Русский</b><small>Русский язык</small></span><span class="okc" style="flex:none"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button>
+<button class="tb rp" id="langGo" style="margin-top:8px"></button></div>
 </section>
 
 <section class="scr ob" id="login" hidden>
-<div style="flex:none"><div class="badge"><svg width="60" height="60" aria-hidden="true"><use href="#logo"/></svg></div></div>
-<div class="in" style="justify-content:center;padding-top:10px"><h1 style="text-align:center;font-size:30px" data-t="welcome"></h1><p style="text-align:center;margin:0 10px 14px" data-t="loginP"></p>
-<button class="btn pri" data-go="role" data-t="google"></button><button class="btn dark" data-go="role" data-t="apple"></button></div>
+<div class="in" style="padding:28px 24px 14px"><h1 style="font-size:28px;margin-top:auto" data-t="loginT"></h1><p style="font-size:15px;line-height:1.4;margin:8px 0 28px" data-t="loginS"></p>
+<button class="tb h60 rp" data-go="role"><span style="font-size:20px" aria-hidden="true">G</span><span data-t="google"></span></button><button class="tb h60 out rp" style="margin-top:12px" data-go="role"><span data-t="apple"></span></button>
+<p style="font-size:12px;line-height:1.4;text-align:center;margin-top:auto;padding-top:20px" data-t="docsT"></p><div style="display:flex;flex-wrap:wrap;justify-content:center"><button class="tx rp" style="font-size:12px" data-soon="terms" data-t="terms"></button><button class="tx rp" style="font-size:12px" data-soon="privacy" data-t="privacy"></button></div></div>
 </section>
 
 <section class="scr ob" id="role" hidden>
-<style>.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 0 auto;max-height:330px}.rl{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:16px 14px;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;box-shadow:var(--sh)}.rl img,.rl i{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}.rl b,.rl small{text-shadow:0 1px 8px rgba(0,0,0,.45)}.rl b{position:relative;font-size:clamp(15px,4.6vw,18px);letter-spacing:-.4px;line-height:1.15}.rl small{position:relative;color:#fff;font-size:13.500px;line-height:1.3;margin-top:5px;font-weight:600}</style>
-<div class="in"><h1 data-t="whoq"></h1><div class="roles">
-<button class="rl" data-role="builder"><img src="img/builder.jpg" alt=""><i style="background:linear-gradient(180deg,transparent 42%,rgba(8,28,78,.86) 68%,#081C4E)"></i><b data-t="builder"></b><small data-t="builderP"></small></button>
-<button class="rl" data-role="client"><img src="img/client.jpg" alt=""><i style="background:linear-gradient(180deg,transparent 42%,rgba(66,24,6,.86) 68%,#421806)"></i><b data-t="client"></b><small data-t="clientP"></small></button>
-</div></div>
+<style>.rc{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;width:100%;padding:20px;border-radius:22px;background:var(--ts);color:var(--tx)}.rc i{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#fff;flex:none}.rc>span{flex:1}.rc b{font-size:20px;line-height:1.3;display:block}.rc small{margin-top:2px}.rc>svg{color:var(--tm)}</style>
+<div class="in" style="padding:32px 24px 24px"><h1 style="font-size:24px;line-height:1.2;text-align:center;margin-bottom:28px" data-t="whoq"></h1>
+<button class="rc rp" data-role="builder"><i style="background:var(--b)"><svg class="m" style="width:32px;height:32px" aria-hidden="true"><use href="#m-eng"/></svg></i><span><b data-t="builder"></b><small data-t="builderP"></small></span><svg class="m" style="width:24px;height:24px" aria-hidden="true"><use href="#m-chev"/></svg></button>
+<button class="rc rp" style="margin-top:14px" data-role="client"><i style="background:var(--tlight)"><svg class="m" style="width:32px;height:32px" aria-hidden="true"><use href="#m-psearch"/></svg></i><span><b data-t="client"></b><small data-t="clientP"></small></span><svg class="m" style="width:24px;height:24px" aria-hidden="true"><use href="#m-chev"/></svg></button>
+<p style="font-size:13px;text-align:center;margin-top:auto;padding-top:20px" data-t="later"></p></div>
 </section>
 
 <section class="scr ob" id="name" hidden>
-<style>#userName{width:100%;height:64px;border:2.500px solid #B9CBEA;border-radius:20px;padding:0 20px;font:800 22px Manrope,system-ui,sans-serif;color:var(--ink);background:#fff}#userName::placeholder{color:#65718A;font-weight:600}#userName:focus{outline:0;border-color:var(--b);box-shadow:0 0 0 5px var(--t)}.err{color:#B3261E;font-weight:700;min-height:22px;font-size:15px}</style>
-<form class="in" id="nameForm" novalidate><h1><label for="userName" data-t="nameq"></label></h1><p id="nameHint"></p>
-<input id="userName" autocomplete="given-name" maxlength="16" aria-describedby="nameErr"><div class="err" id="nameErr" aria-live="polite"></div><button class="btn pri" style="margin-top:auto" data-t="next"></button></form>
+<style>.fld{display:flex;align-items:center;border:1.500px solid var(--tl);border-radius:16px;padding-left:14px;color:var(--b)}.fld:focus-within{border:2px solid var(--b);padding-left:13.500px}.fld input{flex:1;height:58px;border:0;outline:0;background:none;padding:0 14px 0 12px;font:700 18px Manrope,system-ui,sans-serif;color:var(--tx)}.fld:focus-within input{height:57px}.fld input::placeholder{color:#6F878B;font-weight:500}</style>
+<form class="in" id="nameForm" novalidate style="padding-bottom:24px"><div style="display:flex;align-items:center;gap:14px"><span style="width:56px;height:56px;border-radius:50%;background:var(--soft);color:var(--b);display:grid;place-items:center;flex:none"><svg class="m" style="width:28px;height:28px" aria-hidden="true"><use href="#m-badge"/></svg></span><div><h1 style="font-size:24px" data-t="nameq"></h1><p style="font-size:14px;margin-top:2px" id="nameHint"></p></div></div>
+<label for="userName" style="font-size:13px;font-weight:700;color:var(--tm);margin:28px 0 8px 4px" data-t="nameL"></label><div class="fld"><svg class="m" style="width:24px;height:24px" aria-hidden="true"><use href="#m-person"/></svg><input id="userName" autocomplete="given-name" autocapitalize="words" maxlength="16" aria-describedby="nameWhy"></div>
+<p style="font-size:13px;text-align:center;margin-top:auto;padding:24px 0 8px" id="nameWhy" data-t="nameWhy"></p><button class="tb rp" id="nameGo" disabled><svg class="m" style="width:24px;height:24px" aria-hidden="true"><use href="#m-tick"/></svg><span data-t="next"></span></button></form>
 </section>
 
 <section class="scr ob tall" id="trade" hidden>
 <style>
-#trades{display:grid;grid-template-columns:1fr 1fr;gap:12px}#trades .ph:last-child:nth-child(odd){grid-column:span 2}#trades .ph:last-child:nth-child(odd) img{object-position:50% 64%}
-.ph{position:relative;height:172px;width:100%;flex:none;border-radius:24px;overflow:hidden;color:#fff;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--sh);background:#22355E}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,20,48,0) 42%,rgba(8,20,48,.66) 68%,rgba(8,20,48,.92))}
-.ph::after{content:"";position:absolute;inset:0;z-index:2;border-radius:24px;border:4px solid transparent;transition:border-color .2s}
-.ph b,.ph small{position:relative;z-index:3}.ph b{font-size:17px;line-height:1.15;letter-spacing:-.2px}.ph small{color:#E4ECFA;font-size:12.500px;line-height:1.25;margin-top:3px;font-weight:600}
-.ph .on{position:absolute;z-index:3;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:2.500px solid #fff;background:rgba(8,20,48,.35);display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.700,.5,1),background .2s}.ph .on svg{width:19px;height:19px;stroke-width:3.600;opacity:0}
-.ph[aria-pressed=true] img{transform:scale(1.07)}.ph[aria-pressed=true]::after{border-color:#3F86F2}.ph[aria-pressed=true] .on{background:var(--b);border-color:#fff;transform:scale(1.12)}.ph[aria-pressed=true] .on svg{opacity:1}
-.ph.wide{height:132px;justify-content:center}.ph.wide::before{background:linear-gradient(90deg,rgba(8,20,48,.9),rgba(8,20,48,.55) 50%,rgba(8,20,48,0) 82%)}.ph.wide b{font-size:21px;max-width:58%}
+#trades{display:grid;grid-template-columns:1fr 1fr;gap:10px}#trades .wc:last-child:nth-child(odd){grid-column:span 2}#trades .wc:last-child:nth-child(odd) img{object-position:50% 58%}
+.wc{position:relative;overflow:hidden;display:flex;flex-direction:column}.wc img{display:block;width:100%;height:104px;object-fit:cover;object-position:50% 40%}.wc b{font-size:16px;line-height:1.25;padding:10px 12px 0}.wc small{font-size:13px;line-height:1.3;padding:2px 12px 12px}
+.wc .okc{position:absolute;right:8px;top:8px;border-radius:50%;background:#fff}
+.wa{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;margin:16px 0 10px}.wa img{width:84px;height:60px;border-radius:12px;object-fit:cover;object-position:46% 50%;flex:none}.wa b{flex:1;font-size:17px;line-height:1.25}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl{position:relative;background:#fff;border-radius:22px;padding:14px;min-height:128px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh);border:2.500px solid transparent}.tl b{margin-top:auto;font-size:16px;line-height:1.2}.tl small{font-size:13px;line-height:1.3}.tl .ck{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #A9B6CD;display:grid;place-items:center;color:transparent}.tl .ck svg{width:17px;height:17px;stroke-width:3.500}.tl[aria-pressed=true]{border-color:var(--k)}.tl[aria-pressed=true] .ck{background:var(--k);border-color:var(--k);color:#fff}</style>
-<div class="in" style="margin-top:26px;padding-top:4px"><div><h1 id="tradeH"></h1><p style="margin-top:4px" id="tradeP"></p></div><button class="ph wide" id="allWorks"><img src="img/work-full.jpg" alt=""><i class="on"><svg class="i"><use href="#x-check"/></svg></i><b id="allText"></b></button><div id="trades"></div></div>
-<div style="flex:none;padding:12px 20px 14px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 24px -12px rgba(16,40,100,.3)"><button class="btn pri" id="tradeOk"></button><button id="tradeSkip" style="width:100%;height:42px;text-align:center;color:var(--mut);font-weight:700;margin-bottom:-6px" data-t="skip"></button></div>
+<div class="in"><h1 id="tradeH"></h1><p style="font-size:14px;margin-top:4px" id="tradeP"></p><button class="pickc wa" id="allWorks"><img src="img/work-full.jpg" alt=""><b id="allText"></b><span class="okc"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button><div id="trades"></div></div>
+<div style="flex:none;padding:12px 20px 14px;background:#fff;border-top:1px solid var(--tl);display:grid"><button class="tb rp" id="tradeOk"></button><button class="tx rp" id="tradeSkip" style="justify-self:center;margin:4px 0 -6px;font-size:15px" data-t="skip"></button></div>
+</section>
+
+<section class="scr" id="modeScr" hidden style="background:#fff;align-items:center;justify-content:center">
+<style>.lp{width:140px;height:4px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:22px}.lp i{display:block;height:100%;width:45%;border-radius:4px;background:var(--b);animation:lp 1.100s ease-in-out infinite}@keyframes lp{from{transform:translateX(-110%)}to{transform:translateX(330%)}}</style>
+<svg width="64" height="64" aria-hidden="true"><use href="#logo"/></svg><div role="status" style="margin-top:28px;padding:8px 14px;border-radius:14px;background:var(--soft);color:var(--b);font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px"><svg class="m" style="width:20px;height:20px" aria-hidden="true"><use id="modeI" href="#m-eng"/></svg><span id="modeT"></span></div><div class="lp"><i></i></div>
 </section>
 
 <section class="scr" id="cheer" hidden>
@@ -133,10 +149,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #passW img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#passW span::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 15%,rgba(6,16,42,.92))}#passW em{font-style:normal;position:relative;z-index:2}
 @keyframes pup{from{opacity:0;transform:translateY(20px)}}
 .go{flex:none;padding:0 20px clamp(16px,3.400cqh,30px);display:grid;gap:10px;position:relative;z-index:3;animation:pup .7s 2.100s both}.go p{color:#fff;text-align:center;font-weight:700;font-size:18px;margin-bottom:4px}
-.go .btn{background:#fff;color:var(--d);box-shadow:0 14px 26px -12px rgba(0,0,0,.5)}.go .gh2{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.7);box-shadow:none}
+.go .tb{background:#fff;color:var(--b)}
 </style>
 <div class="hang"><div class="cord"></div><div class="clip"></div><div class="pass"><img class="pic" src="img/work-front.jpg" alt=""><div class="pin"><svg class="lg" aria-hidden="true"><use href="#logo"/></svg><small data-t="welcome"></small><b id="passName"></b><div id="passW"></div></div></div></div>
-<div class="go"><p data-t="canStart"></p><button class="btn" data-go="home"><svg class="i"><use href="#x-hammer"/></svg><span data-t="startWork"></span></button><button class="btn gh2" data-soon="myPage"><svg class="i"><use href="#x-user"/></svg><span data-t="fillPage"></span></button></div>
+<div class="go"><p data-t="canStart"></p><button class="tb h60 rp" data-go="home"><span data-t="startWork"></span></button></div>
 </section>
 
 <section class="scr" id="home" hidden>
@@ -214,7 +230,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div style="position:absolute;bottom:48px;font-size:14px;color:var(--mut);letter-spacing:1px" data-t="from"></div>
 </section>
 
-<div id="toast" role="status" style="position:absolute;left:20px;right:20px;bottom:100px;z-index:9;background:#10192B;color:#fff;border-radius:18px;padding:14px 18px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s"></div>
+<div id="toast" role="status" style="position:absolute;left:0;right:0;bottom:0;z-index:9;background:#0F2E33;color:#fff;padding:18px 16px calc(18px + env(safe-area-inset-bottom));font-weight:400;font-size:15px;transform:translateY(105%);visibility:hidden;transition:transform .25s cubic-bezier(.2,0,0,1),visibility .25s"></div>
 </main>
 <button id="again" data-t="restart"></button>
 </div>
@@ -272,22 +288,25 @@ const pick = (s) => { const p = s.split('/'); return p[LANGS.indexOf(lang)] ?? p
 const TEXT = {
   slogan: 'Вся стройка в одном телефоне/Бүт курулуш бир телефондо/Бутун қурилиш битта телефонда',
   from: 'от MifCode/MifCode/MifCode',
+  loginT: 'Вход и регистрация/Кирүү жана каттоо/Кириш ва рўйхатдан ўтиш', loginS: 'Один аккаунт: дома, ученики и расходы на любом телефоне/Бир аккаунт: үйлөр, шакирттер жана чыгымдар каалаган телефондо/Битта аккаунт: уйлар, шогирдлар ва харажатлар исталган телефонда',
+  docsT: 'Продолжая, вы принимаете документы main usta:/Улантуу менен main usta документтерин кабыл аласыз:/Давом этиб, main usta ҳужжатларини қабул қиласиз:', terms: 'Пользовательское соглашение/Колдонуучу келишими/Фойдаланувчи келишуви', privacy: 'Политика конфиденциальности/Купуялык саясаты/Махфийлик сиёсати',
+  langQ: 'Выберите язык/Тилди тандаңыз/Тилни танланг', langH: 'Его можно поменять в любой момент в меню/Аны каалаган убакта менюдан өзгөртсөңүз болот/Уни исталган вақтда менюдан ўзгартириш мумкин',
+  modeB: 'Режим строителя/Курулушчу режими/Қурувчи режими', modeC: 'Режим заказчика/Буйрутмачы режими/Буюртмачи режими', nameL: 'Имя/Аты/Исм', nameWhy: 'Чтобы продолжить, укажите имя/Улантуу үчүн атыңызды жазыңыз/Давом этиш учун исмингизни ёзинг',
   back: 'Назад/Артка/Орқага', menu: 'Меню', bell: 'Уведомления/Билдирүүлөр/Билдиришномалар', close: 'Закрыть/Жабуу/Ёпиш',
-  canStart: 'Можно начинать работу/Ишти баштасаңыз болот/Ишни бошлашингиз мумкин', startWork: 'Начать работу/Ишти баштоо/Ишни бошлаш', fillPage: 'Заполнить мою страницу/Менин барагымды толтуруу/Саҳифамни тўлдириш', myPage: 'Моя страница/Менин барагым/Менинг саҳифам',
+  canStart: 'Можно начинать работу/Ишти баштасаңыз болот/Ишни бошлашингиз мумкин', startWork: 'Начать работу/Ишти баштоо/Ишни бошлаш',
   welcome: 'Добро пожаловать/Кош келиңиз/Хуш келибсиз',
-  loginP: 'Войдите, чтобы ваши данные не потерялись/Маалыматыңыз жоголбошу үчүн кириңиз/Маълумотларингиз йўқолмаслиги учун киринг',
   google: 'Войти через Google/Google аркылуу кирүү/Google орқали кириш', apple: 'Войти через Apple/Apple аркылуу кирүү/Apple орқали кириш',
-  reg: 'Регистрация/Каттоо/Рўйхатдан ўтиш', whoq: 'Кто вы?/Сиз кимсиз?/Сиз кимсиз?',
+  reg: 'Регистрация/Каттоо/Рўйхатдан ўтиш', whoq: 'Как будете пользоваться main usta?/main usta колдонмосун кантип пайдаланасыз?/main usta дан қандай фойдаланасиз?',
   builder: 'Я строитель/Мен курулушчумун/Мен қурувчиман', builderP: 'Веду дома, учеников и расходы/Үйлөр, шакирттер, чыгымдар/Уйлар, шогирдлар, харажатлар',
   client: 'Ищу строителя/Курулушчу издейм/Қурувчи излайман', clientP: 'Хочу построить дом или сделать ремонт/Үй курам же ремонт кылам/Уй қураман ёки таъмирлайман',
-  later: 'Потом можно изменить в меню/Кийин менюдан өзгөртсө болот/Кейин менюдан ўзгартириш мумкин',
+  later: 'Поменять режим можно в любой момент в меню/Режимди каалаган убакта менюдан өзгөртсө болот/Режимни исталган вақтда менюдан ўзгартириш мумкин',
   nameq: 'Как вас зовут?/Атыңыз ким?/Исмингиз нима?', nameB: 'Это имя увидят хозяева домов в отчёте/Бул атты үй ээлери отчёттон көрөт/Бу исмни уй эгалари ҳисоботда кўради',
   nameC: 'Так к вам обратится мастер/Уста сизге ушул ат менен кайрылат/Уста сизга шу исм билан мурожаат қилади',
-  namePh: 'Имя/Атыңыз/Исмингиз', nameErr: 'Напишите своё имя/Атыңызды жазыңыз/Исмингизни ёзинг', next: 'Дальше/Улантуу/Давом этиш',
+  namePh: 'Имя/Атыңыз/Исмингиз', next: 'Продолжить/Улантуу/Давом этиш',
   worksq: 'Что вы делаете?/Кандай иш кыласыз?/Қандай иш қиласиз?', worksP: 'Отметьте всё, что подходит/Туура келгендин баарын белгилеңиз/Мос келганларининг барчасини белгиланг',
   houseq: 'Что делаете в этом доме?/Бул үйдө эмне кыласыз?/Бу уйда нима иш қиласиз?', houseP: 'Этапы и материалы покажем только по этим работам/Этаптар жана материалдар ушул иштер боюнча гана көрүнөт/Босқичлар ва материаллар фақат шу ишлар бўйича кўринади',
   allB: 'Делаю всё, строю под ключ/Баарын кылам, даяр үй курам/Ҳаммасини қиламан, тайёр уй қураман', markAll: 'Отметить все/Баарын белгилөө/Барчасини белгилаш',
-  need1: 'Отметьте хотя бы одну работу/Жок дегенде бир ишти белгилеңиз/Камида битта ишни белгиланг', skip: 'Выбрать потом/Кийин тандоо/Кейин танлаш',
+  skip: 'Выбрать потом/Кийин тандоо/Кейин танлаш',
   today: 'Сегодня/Бүгүн/Бугун', owner: 'хозяин Бакыт/ээси Бакыт/эгаси Бақит', addr1: 'ул. Навои, 12/Навои көчөсү, 12/Навоий кўчаси, 12', addr2: 'ул. Токтогула, 45/Токтогул көчөсү, 45/Тўхтағул кўчаси, 45',
   call: 'Позвонить/Чалуу/Қўнғироқ', route: 'Маршрут/Маршрут/Маршрут', jobAny: 'Работа на доме/Үйдөгү иш/Уйдаги иш', nextAny: 'Осмотр дома/Үйдү көрүү/Уйни кўриш',
   att: 'Кто пришёл/Ким келди/Ким келди', none: '{m} учеников, не отмечены/{m} шакирт, белгиленген эмес/{m} шогирд, белгиланмаган', marked: 'Отмечено {n} из {m}/{m} ичинен {n} белгиленди/{m} тадан {n} таси белгиланди',
@@ -342,7 +361,7 @@ const MENU = [
   ['gApp', [['hammer', 'myWorks', 'mine'], ['search', 'client', 'client'], ['globe', 'langT', 'lang'], ['card', 'tariff'], ['gear', 'settings'], ['help', 'help'], ['out', 'out', 'login']]]
 ];
 
-let role = 'builder', userName = '', registered = false, current = 'lang', langFrom = null;
+let role = 'builder', userName = '', registered = false, current = null, langFrom = null;
 let mine = [];                                   // works the builder does; empty = not chosen yet
 const houses = [{ works: [] }, { works: [] }];   // today's house, tomorrow's house
 const done = {};                                 // stages of today's house, by work
@@ -363,7 +382,7 @@ function drawWorks() {
   $('tradeH').textContent = t(house ? 'houseq' : 'worksq');
   $('tradeP').textContent = t(house ? 'houseP' : 'worksP');
   $('tradeSkip').hidden = !reg;
-  $('trades').innerHTML = choices().map((k) => `<button class="ph" data-trade="${k}"><img src="img/work-${k}.jpg" alt=""><i class="on">${icon('check')}</i><b>${nm(k)}</b><small>${pick(TRADES[k].about)}</small></button>`).join('');
+  $('trades').innerHTML = choices().map((k) => `<button class="pickc wc" data-trade="${k}"><img src="img/work-${k}.jpg" alt=""><span class="okc"><svg class="m" style="width:28px;height:28px" aria-hidden="true"><use href="#m-okc"/></svg></span><b>${nm(k)}</b><small>${pick(TRADES[k].about)}</small></button>`).join('');
   drawPick();
 }
 function drawPick() {
@@ -371,7 +390,7 @@ function drawPick() {
   $('allText').textContent = t(mode === 'house' ? 'markAll' : 'allB');
   $('allWorks').setAttribute('aria-pressed', choices().every((k) => picked.has(k)));
   $('tradeOk').textContent = t('ok') + (picked.size ? ` (${picked.size})` : '');
-  $('tradeOk').dataset.off = !picked.size;
+  $('tradeOk').disabled = !picked.size;
 }
 function saveWorks() {
   const list = ALL.filter((k) => picked.has(k));
@@ -464,26 +483,62 @@ function drawAll() {
 
 // Registration screens: step of the house, back target.
 const STEPS = { lang: 1, login: 2, role: 3, name: 4, trade: 5 };
+let slideTimer;
 function show(id) {
+  const from = current, a = $(from), b = $(id), step = STEPS[id];
   current = id;
-  const step = STEPS[id];
-  $('scene').hidden = $('obBack').hidden = !step;
+  $('scene').hidden = !step;
+  $('obBack').hidden = !step || (id === 'lang' && !langFrom);
+  $('obLogo').hidden = !step || id === 'name' || id === 'trade';
   $('sign').hidden = id !== 'name';
-  $('dots').hidden = !step || step < 3 || registered;
+  if (id === 'lang') { sel = lang; drawLang(); }
   if (step) {
     build('scene', step);
     signName();
     $('scene').classList.toggle('low', id === 'trade');
-    $('obBack').hidden = id === 'lang' && !langFrom;
-    [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === step - 3));
   }
-  for (const x of document.querySelectorAll('.scr')) if (x.id !== 'splash') x.hidden = x.id !== id;
+  clearTimeout(slideTimer);
+  for (const x of document.querySelectorAll('.scr')) if (x.id !== 'splash') { x.classList.remove('inR', 'outL', 'inL', 'outR', 'first', 'fadeIn'); x.hidden = x !== b; }
+  if (!b || from === id) return;
+  if (!step) b.classList.add('fadeIn');
+  else if (!STEPS[from]) b.classList.add('first');
+  else {
+    const fwd = step > STEPS[from];
+    b.classList.add(fwd ? 'inR' : 'inL');
+    a.classList.add(fwd ? 'outL' : 'outR');
+    a.hidden = false;
+    slideTimer = setTimeout(() => { a.hidden = true; }, reduced.matches ? 0 : 490);
+  }
+}
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+let sel = lang;
+function drawLang() {
+  const l = LANGS.indexOf(sel);
+  $('langT').textContent = TEXT.langQ.split('/')[l];
+  $('langP').textContent = TEXT.langH.split('/')[l];
+  $('langGo').textContent = TEXT.next.split('/')[l];
+  document.querySelectorAll('[data-sel]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sel === sel));
+}
+// Changing the mode: a short waiting screen, then the mode's main screen.
+let modeTimer;
+function switchMode(to) {
+  const c = to === 'clientScr';
+  $('modeI').setAttribute('href', c ? '#m-psearch' : '#m-eng');
+  $('modeT').textContent = t(c ? 'modeC' : 'modeB');
+  show('modeScr');
+  modeTimer = setTimeout(() => show(to), 1250);
+}
+const nameOk = () => $('userName').value.trim().length > 1;
+function drawName() {
+  $('nameGo').disabled = !nameOk();
+  $('nameWhy').style.visibility = nameOk() ? 'hidden' : '';
 }
 function signName() {
   const v = $('userName').value.trim();
   $('signText').textContent = v ? v + (role === 'builder' && v.length < 11 ? ' уста' : '') : 'main usta';
 }
 function reset() {
+  clearTimeout(modeTimer);
   registered = false;
   langFrom = null;
   mine = [];
@@ -492,6 +547,7 @@ function reset() {
   for (const k in done) delete done[k];
   marks.fill(null);
   $('userName').value = userName = '';
+  drawName();
   drawAll();
 }
 function go(id) {
@@ -499,18 +555,19 @@ function go(id) {
   if (id === 'mine') return openWorks('mine');
   // From the menu, the language screen returns to where the person was.
   if (id === 'lang') langFrom = current === 'login' ? null : current;
-  if (id === 'client') drawClient();
+  if (id === 'client') { drawClient(); return switchMode('clientScr'); }
   show({ crew: 'crewScr', client: 'clientScr' }[id] ?? id);
 }
 let toastTimer, splashTimer;
 function say(text) {
   $('toast').textContent = text;
-  $('toast').style.opacity = 1;
+  $('toast').style.cssText += ';transform:none;visibility:visible';
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { $('toast').style.opacity = 0; }, 2200);
+  toastTimer = setTimeout(() => { $('toast').style.cssText += ';transform:translateY(105%);visibility:hidden'; }, 3000);
 }
 function hideSplash() {
   clearTimeout(splashTimer);
+  show('lang');
   $('splash').style.opacity = 0;
   splashTimer = setTimeout(() => { $('splash').hidden = true; }, 350);
 }
@@ -521,7 +578,7 @@ function showSplash() {
   $('splash').style.opacity = 1;
   $('splash').hidden = false;
   reset();
-  show('lang');
+  show(null);
   splashTimer = setTimeout(hideSplash, 3900);
 }
 const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
@@ -529,7 +586,8 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
-  if (d.lang) { lang = d.lang; drawAll(); show(langFrom ?? 'login'); langFrom = null; }
+  if (d.sel) { sel = d.sel; drawLang(); }
+  else if (b.id === 'langGo') { lang = sel; drawAll(); show(langFrom ?? 'login'); langFrom = null; }
   else if (d.go) go(d.go);
   else if (d.soon) say(t('soon', { n: t(d.soon) }));
   else if (d.mark) { const [i, j] = d.mark.split(',').map(Number); marks[i] = marks[i] === j ? null : j; drawCrew(); $('people').querySelector(`[data-mark="${d.mark}"]`).focus({ preventScroll: true }); }
@@ -539,7 +597,7 @@ document.addEventListener('click', (e) => {
   else if (d.need) { toggle(need, d.need); b.setAttribute('aria-pressed', need.has(d.need)); }
   else if (b.id === 'all') { marks.fill(0); drawCrew(); }
   else if (b.id === 'allWorks') { const c = choices(); picked = new Set(c.every((k) => picked.has(k)) ? [] : c); drawPick(); }
-  else if (b.id === 'tradeOk') { if (picked.size) saveWorks(); else say(t('need1')); }
+  else if (b.id === 'tradeOk') saveWorks();
   else if (b.id === 'tradeSkip') enterBuilder();
   else if (b.id === 'obBack') {
     if (current === 'trade') show({ reg: 'name', mine: 'menu', house: 'home' }[mode]);
@@ -547,18 +605,31 @@ document.addEventListener('click', (e) => {
     else go({ login: 'lang', role: 'login', name: 'role' }[current]);
   }
   else if (b.id === 'editHouse') openWorks('house');
-  else if (b.id === 'toBuilder') registered ? show('home') : openWorks('reg');
+  else if (b.id === 'toBuilder') registered ? switchMode('home') : openWorks('reg');
   else if (b.id === 'findBtn') say(t('notOpen'));
   else if (b.id === 'again') showSplash();
 });
 $('nameForm').addEventListener('submit', (e) => {
   e.preventDefault();
+  if (!nameOk()) return;
   userName = $('userName').value.trim();
-  $('nameErr').textContent = userName ? '' : t('nameErr');
-  if (!userName) return $('userName').focus();
+  $('userName').blur();
   if (role === 'builder') openWorks('reg'); else go('client');
 });
-$('userName').addEventListener('input', () => { $('nameErr').textContent = ''; signName(); });
+$('userName').addEventListener('input', () => { drawName(); signName(); });
+// Ink ripple from the touch point, as in main taxi.
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.rp');
+  if (!b || b.disabled || reduced.matches) return;
+  const q = b.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top;
+  const rad = Math.hypot(Math.max(x, q.width - x), Math.max(y, q.height - y)), i = document.createElement('span');
+  i.className = 'ink';
+  i.style.cssText = `width:${rad * 2}px;height:${rad * 2}px;left:${x - rad}px;top:${y - rad}px`;
+  b.append(i);
+  const off = () => { i.classList.add('off'); setTimeout(() => i.remove(), 300); };
+  addEventListener('pointerup', off, { once: true });
+  addEventListener('pointercancel', off, { once: true });
+});
 showSplash();
 }
 </script>
