@@ -70,7 +70,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 .fadeIn{animation:fd .45s ease}@keyframes fd{from{opacity:0}}
 #obBack{position:absolute;left:16px;top:16px;z-index:4;width:48px;height:48px;border-radius:50%;color:var(--tx);box-shadow:0 2px 10px rgba(15,46,51,.15);overflow:hidden}
 #obLogo{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:2;height:48px;padding:0 16px 0 10px;border-radius:24px;background:#fff;box-shadow:0 2px 10px rgba(15,46,51,.15);white-space:nowrap;letter-spacing:-.2px;font-weight:400;color:var(--b)}#obLogo b{color:var(--tx)}
-@media(max-height:700px){h1{font-size:24px}#trade .in{padding-top:18px}#trades{margin-top:9px!important}#trade .wr,#oth{min-height:0!important;padding:4px 12px!important;margin-bottom:6px}#trade .wr .bx,#oth .bx{width:38px;height:38px}#trade .wr>b{font-size:16px}}
+@media(max-height:700px){h1{font-size:24px}#trade .in{padding-top:18px}#trades{margin-top:9px!important}#trade .wr,#oth{min-height:0!important;padding:4px 12px!important;margin-bottom:6px}#trade .wr .bx,#oth .bx{width:38px;height:38px}#trade .wr b{font-size:16px}.ob.tall{top:13%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -121,7 +121,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 <section class="scr ob tall" id="trade" hidden>
 <style>
 #trades{margin-top:14px}.bx{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--b);flex:none}.bx svg,.pk svg{stroke-width:1.700}.bx svg{width:26px;height:26px}
-.wr{display:flex;align-items:center;gap:12px;padding:7px 12px;margin-bottom:8px;min-height:62px}.wr>b{flex:1;font-size:17px;line-height:1.25}.wr[aria-pressed=true] .bx{background:#fff}
+.wr{display:flex;align-items:center;gap:12px;padding:7px 12px;margin-bottom:8px;min-height:62px}.wr .nm{flex:1}.wr b{font-size:17px;line-height:1.25;display:block}.wr small{font-size:13px;line-height:1.3}.wr[aria-pressed=true] .bx{background:#fff}
 #oth{display:flex;align-items:center;gap:12px;width:100%;padding:7px 12px;min-height:62px;border-radius:18px;border:2px dashed #9DB4DA;color:var(--tx);position:relative;overflow:hidden}#oth b{font-size:17px;line-height:1.25;display:block}#oth small{font-size:13px}
 #othF{animation:fd .25s}#othF label{display:block;font-size:13px;font-weight:700;color:var(--tm);margin:14px 0 8px 4px}.of{display:flex;align-items:center;gap:10px;border:2px solid var(--b);border-radius:16px;padding:7px 12px 7px 8px}
 #say{flex:1;border:0;outline:0;resize:none;background:none;height:46px;padding:0;margin:0;font:700 17px/23px Manrope,system-ui,sans-serif;color:var(--tx);display:block}#say.one{padding-top:11px}#say::placeholder{color:#5B7579;font-weight:500}
@@ -315,7 +315,7 @@ const TEXT = {
   namePh: 'Имя/Атыңыз/Исмингиз', next: 'Продолжить/Улантуу/Давом этиш',
   worksq: 'Что вы делаете?/Кандай иш кыласыз?/Қандай иш қиласиз?', worksP: 'Отметьте всё, что подходит/Туура келгендин баарын белгилеңиз/Мос келганларининг барчасини белгиланг',
   houseq: 'Что делаете в этом доме?/Бул үйдө эмне кыласыз?/Бу уйда нима иш қиласиз?', houseP: 'Этапы и материалы покажем только по этим работам/Этаптар жана материалдар ушул иштер боюнча гана көрүнөт/Босқичлар ва материаллар фақат шу ишлар бўйича кўринади',
-  allB: 'Делаю всё, строю под ключ/Баарын кылам, даяр үй курам/Ҳаммасини қиламан, тайёр уй қураман', markAll: 'Отметить все/Баарын белгилөө/Барчасини белгилаш',
+  allB: 'Строю дом под ключ/Даяр үй курам/Тайёр уй қураман', allP: 'От фундамента до отделки/Пайдубалдан жасалгага чейин/Пойдевордан пардозгача', markAll: 'Отметить все/Баарын белгилөө/Барчасини белгилаш',
   skip: 'Выбрать потом/Кийин тандоо/Кейин танлаш',
   today: 'Сегодня/Бүгүн/Бугун', owner: 'хозяин Бакыт/ээси Бакыт/эгаси Бақит', addr1: 'ул. Навои, 12/Навои көчөсү, 12/Навоий кўчаси, 12', addr2: 'ул. Токтогула, 45/Токтогул көчөсү, 45/Тўхтағул кўчаси, 45',
   call: 'Позвонить/Чалуу/Қўнғироқ', route: 'Маршрут/Маршрут/Маршрут', jobAny: 'Работа на доме/Үйдөгү иш/Уйдаги иш', nextAny: 'Осмотр дома/Үйдү көрүү/Уйни кўриш',
@@ -343,6 +343,7 @@ const PCS = 'шт/даана/дона', BAG = 'мешков/кап/қоп';
 
 // In the order of work on site: icon, name, about, today's job, tomorrow's job, stages, materials [name, amount, unit]
 const LOGO = {
+  handy: '<path d="M3 8.500h18v11.500H3zM8.500 8.500V5h7v3.500M3 13.500h7.500M13.500 13.500H21M10.500 12h3v3h-3z"/>',
   full: '<path d="M3 11.5L12 4l9 7.5M5.500 9.500V20.500h13V9.500"/><circle cx="10.200" cy="14.500" r="1.800"/><path d="M12 14.500h4.200M15 14.500v1.800"/>',
   roof: '<path d="M2.500 13.500L12 5l9.500 8.500M6 10.500V8M5.500 16.500L12 10.700l6.500 5.800M8.500 19.500L12 16.300l3.500 3.200"/>',
   inside: '<path d="M4 4h13v5H4zM17 6.500h3v5h-8V15M10.500 15h3v6h-3z"/>',
@@ -364,6 +365,9 @@ const LOGO = {
 };
 const logo = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${LOGO[k]}</svg>`;
 const TRADES = {
+  // «Husband for an hour»: does not build turnkey, but comes and does any job about the house.
+  handy: { k: '#0B8086', name: 'Мастер на все руки/Ар кандай ишти жасайм/Ҳар қандай ишни қиламан', about: 'Муж на час, чиню всё дома/Үйдөгү баарын оңдойм/Уйдаги ҳамма нарсани тузатаман', job: 'Мелкий ремонт/Майда оңдоо/Майда таъмир', next: 'Замена крана/Кранды алмаштыруу/Кранни алмаштириш',
+    stages: ['Осмотр/Кароо/Кўрик', 'Закупка/Сатып алуу/Харид', 'Ремонт/Оңдоо/Таъмир', 'Проверка/Текшерүү/Текшириш', 'Уборка/Жыйноо/Йиғиштириш'], mats: [['Дюбели/Дюбель/Дюбель', 50, PCS], ['Саморезы/Саморез/Саморез', 100, PCS], ['Герметик', 2, PCS]] },
   mono: { k: '#1F5BD0', name: 'Монолит', about: 'Перекрытия, колонны, второй этаж/Плита, мамылар, экинчи кабат/Плита, устунлар, иккинчи қават', job: 'Заливка перекрытия/Плита куюу/Плита қуйиш', next: 'Вязка арматуры/Арматура байлоо/Арматура боғлаш',
     stages: ['Опалубка', 'Арматура', 'Заливка бетона/Бетон куюу/Бетон қуйиш', 'Набор прочности/Бетондун катышы/Бетон қотиши', 'Снятие опалубки/Опалубканы чечүү/Опалубкани ечиш'], mats: [['Бетон', 18, 'м³'], ['Арматура', 1200, 'кг'], ['Проволока/Зым/Сим', 25, 'кг']] },
   brick: { k: '#D9481F', name: 'Фундамент и кладка/Пайдубал жана кыш/Пойдевор ва ғишт', about: 'Фундамент, кирпич, блок/Пайдубал, кыш, блок/Пойдевор, ғишт, блок', job: 'Кладка стен/Дубал тизүү/Девор териш', next: 'Кладка перегородок/Тосмо дубал тизүү/Оралиқ девор териш',
@@ -400,7 +404,7 @@ const TRADES = {
 };
 const HOUSE = ['mono', 'brick', 'roof', 'front', 'electro', 'water', 'inside'];   // what a turnkey builder does
 const ALL = ['full', ...Object.keys(TRADES)];
-const BASE = ['full', 'roof', 'inside', 'electro'];
+const BASE = ['full', 'handy', 'roof', 'inside', 'electro'];
 const PHOTO = new Set(HOUSE);
 const nm = (k) => (k === 'full' ? t('allB') : pick(TRADES[k].name));
 
@@ -434,12 +438,13 @@ const STEMS = {
   demo: 'демонтаж сношу ломаю сносим',
 };
 const PHRASES = {
-  full: 'под ключ|до ключ', water: 'теплый пол|теплые пол|теплых пол', fence: 'короо тос',
+  full: 'под ключ|до ключ', handy: 'муж на час|муж на два|на все руки|разнорабоч|мелкий ремонт|мелкие работ|мелкую работ', water: 'теплый пол|теплые пол|теплых пол', fence: 'короо тос',
   brick: 'поднимаю стен|стены подним|строю стен|стены строю|дубал тур|девор кур',
 };
 // Taken only when nothing more exact is found.
 const VAGUE = {
-  full: 'строю дом|дома строю|дом строю|строим дом|строю все|делаю все строю|уй кур|уй салам|uy qur', mono: 'заливаю', inside: 'ремонт|выравниваю стен|стены выравн|ровняю стен',
+  full: 'строю дом|дома строю|дом строю|строим дом|строю все|уй кур|уй салам|uy qur',
+  handy: 'делаю все|все делаю|делаем все|все делаем|умею все|все умею|все могу|могу все|любую работ|любая работ|любые работ|все что угодно|что угодно|чиню|починю|починить|баарын жаса|баарын кыл|баарын ондо|ар кандай иш|хамма иш|хаммасини кил|хар кандай иш', mono: 'заливаю', inside: 'ремонт|выравниваю стен|стены выравн|ровняю стен',
 };
 // Kyrgyz and Uzbek letters are folded, so a word is understood with or without them.
 const norm = (x) => x.toLowerCase().replace(/[ёқғҳўүөңʻ’`]/g, (c) => ({ ё: 'е', қ: 'к', ғ: 'г', ҳ: 'х', ў: 'у', ү: 'у', ө: 'о', ң: 'н' }[c] ?? "'"));
@@ -528,7 +533,7 @@ function drawWorks() {
   $('tradeH').textContent = t(house ? 'houseq' : 'worksq');
   $('tradeP').textContent = t(house ? 'houseP' : 'worksP');
   $('tradeSkip').hidden = !reg;
-  $('trades').innerHTML = (house ? ['all', ...choices()] : choices()).map((k) => `<button class="pickc wr" data-trade="${k}"><span class="bx">${logo(k === 'all' ? 'full' : k)}</span><b>${k === 'all' ? t('markAll') : nm(k)}</b><span class="okc"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button>`).join('');
+  $('trades').innerHTML = (house ? ['all', ...choices()] : choices()).map((k) => `<button class="pickc wr" data-trade="${k}"><span class="bx">${logo(k === 'all' ? 'full' : k)}</span><span class="nm"><b>${k === 'all' ? t('markAll') : nm(k)}</b>${k === 'full' || k === 'handy' ? `<small>${k === 'full' ? t('allP') : pick(TRADES[k].about)}</small>` : ''}</span><span class="okc"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button>`).join('');
   $('oth').hidden = house || othOpen;
   $('oth').querySelector('.bx').innerHTML = logo('other');
   $('othF').hidden = house || !othOpen;
