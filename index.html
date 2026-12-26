@@ -177,22 +177,30 @@ svg.m{fill:currentColor;flex:none;display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v u,#menu u{text-decoration:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#E3EDFD;color:#1E5BB8;flex:none}
 .ti{position:relative;overflow:hidden;height:122px;border-radius:25px;background:#fff;box-shadow:var(--sd);padding:14px 15px;display:flex;flex-direction:column;justify-content:flex-end}.ti u{position:absolute;right:12px;top:12px}.ti small{position:absolute;left:15px;top:23px;font-weight:600}.ti>b{font-size:20px;line-height:1.25;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ti em{font-style:normal;font-size:13.500px;font-weight:700;color:#1E5BB8;line-height:1.3}.v .neg{color:#C0301F}
 .cw{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;border-radius:25px;background:#fff;box-shadow:var(--sd);padding:13px 14px}.cw>span:nth-child(2){flex:1}.cw b{font-size:18px;line-height:1.25;display:block}.av{display:flex}.av i{width:38px;height:38px;border-radius:50%;border:3px solid #fff;margin-left:-11px;font:800 14px/32px Manrope,sans-serif;text-align:center;color:#fff}.av i:first-child{margin-left:0}
+.my .tb,.my .tot,.tg .t2[aria-pressed=true]{background:linear-gradient(140deg,#7C5FD6,#4F35A3)}.my u{background:#E9E6F7!important;color:#5A3FB0!important}.my .tot{box-shadow:0 18px 30px -16px rgba(79,53,163,.9)}.my .cats [aria-pressed=true]{border-color:#5A3FB0;background:#F6F3FF}.my .cats [aria-pressed=true] u{background:#5A3FB0!important;color:#fff!important}.my .fc:focus-within{border-color:#5A3FB0}.v.my{background:linear-gradient(180deg,#E6E0FA,#F6F4FE 45%)}.v.my .tb:disabled{background:#D5CFE8;color:#4A4263}
+.tg{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 16px 10px;background:#fff;border-radius:21px;padding:5px;box-shadow:var(--sd)}.tg button{position:relative;overflow:hidden;min-height:46px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:15px;line-height:1.1;letter-spacing:-.2px;color:#44526C;padding:0 4px;transition:color .18s}.tg .i{width:20px;height:20px;flex:none}.tg [aria-pressed=true]{color:#fff;background:#1E5BB8}.sw{animation:swi .25s}@keyframes swi{from{opacity:0;transform:translateY(8px)}}
+.tot .lk{display:flex;justify-content:flex-start;align-items:center;gap:7px;font-weight:700;font-size:14px;margin-top:6px}.tot .lk .i{width:18px;height:18px}.ls{display:grid;gap:9px}.hd{display:flex;align-items:center;justify-content:space-between;margin:4px 4px 0}.v .hd h2,.v .ls h2{font-size:16px;margin:0}.v .ls h2{margin:9px 4px 0}.hd button{position:relative;overflow:hidden;color:#5A3FB0;font-weight:800;font-size:15px;min-height:40px;padding:0 10px;border-radius:14px}
+.bl.do{border:2px dashed #7FA0D6;box-shadow:none}.bl.do em{color:#1E5BB8}.v .no{font-size:15px;color:#4E5D78;margin:4px}.nte{display:flex;gap:10px;align-items:center;border-radius:20px;background:#EFEBFB;color:#4F35A3;font-weight:700;font-size:14.500px;line-height:1.3;padding:11px 15px;margin-bottom:10px}.nte .i{flex:none}
 .ftb{flex:none;padding:8px 16px 20px}.ftb .tb{min-height:58px}
 .pgIn{animation:inR .5s cubic-bezier(.32,.72,0,1);z-index:3;box-shadow:-8px 0 30px rgba(15,46,51,.18)}.pgOut{animation:outR .5s cubic-bezier(.32,.72,0,1) forwards;z-index:3;pointer-events:none}
 @media(max-height:700px){.bar{padding:10px 16px 8px}.job{padding:14px 16px 15px}.job h1{font-size:24px}.job div{margin-top:11px}.v .job .tb{min-height:47px}.ti{height:100px;padding:11px 13px}.ti small{top:19px;left:13px}.ti u{width:36px;height:36px;right:10px;top:10px}.ti>b{font-size:18px}.hs{gap:8px}.two{gap:8px}.ftb{padding:6px 16px 14px}.ftb .tb{min-height:54px}.cw{padding:9px 13px}}
 </style>
 <div class="bar"><button class="sq rp" data-go="menu" data-a="menu"><svg class="i" aria-hidden="true"><use href="#x-menu"/></svg></button><span class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></span><button class="sq rp" data-soon="bell" data-a="bell"><svg class="i" aria-hidden="true"><use href="#x-bell"/></svg></button></div>
-<div class="body"><div class="hs">
+<div class="tg" role="group"><button class="rp" data-side="site"><svg class="i" aria-hidden="true"><use href="#x-house"/></svg><span data-t="site"></span></button><button class="t2 rp" data-side="my"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="mySide"></span></button></div>
+<div class="body"><div class="hs" id="siteP">
 <div class="job"><small id="date"></small><h1 data-t="addr1"></h1><p id="jobText"></p><div><button class="tb rp" data-soon="call"><svg class="i" aria-hidden="true"><use href="#x-phone"/></svg><span data-t="call"></span></button><button class="tb gl rp" data-soon="route"><svg class="i" aria-hidden="true"><use href="#x-pin"/></svg><span data-t="route"></span></button></div></div>
 <div class="two">
-<button class="ti rp" data-go="bills"><u><svg class="i" aria-hidden="true"><use href="#x-wallet"/></svg></u><small data-t="spent"></small><b id="cashV"></b><em id="cashS"></em></button>
+<button class="ti rp" data-go="buys"><u><svg class="i" aria-hidden="true"><use href="#x-brick"/></svg></u><small data-t="bought"></small><b id="cashV"></b><em id="cashS"></em></button>
+<button class="ti rp" data-go="report"><u><svg class="i" aria-hidden="true"><use href="#x-report"/></svg></u><small data-t="reportL"></small><b id="repV"></b><em id="repS"></em></button>
 <button class="ti rp" data-soon="bookings"><u><svg class="i" aria-hidden="true"><use href="#x-cal"/></svg></u><small data-t="tomorrow"></small><b id="nextV"></b><em id="nextS"></em></button>
 <button class="ti rp" data-soon="photos"><u><svg class="i" aria-hidden="true"><use href="#x-photo"/></svg></u><small data-t="photoL"></small><b id="photoV"></b><em id="photoS"></em></button>
-<button class="ti rp" data-soon="report"><u><svg class="i" aria-hidden="true"><use href="#x-report"/></svg></u><small data-t="reportL"></small><b id="repV"></b><em id="repS"></em></button>
 </div>
+</div><div class="hs" id="myP" hidden>
+<div class="tot"><small data-t="myTot"></small><b id="myV"></b><div class="lk"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="only"></span></div></div>
+<div class="hd"><h2 data-t="last"></h2><button class="rp" data-go="costs" data-t="allOf"></button></div><div class="ls" id="myL"></div>
 <button class="cw rp" data-go="crew"><span class="av" id="av"></span><span><b id="crewV"></b><small id="crewS"></small></span><svg class="i" aria-hidden="true"><use href="#x-next"/></svg></button>
 </div></div>
-<div class="ftb"><button class="tb rp" data-go="expense"><svg class="i" aria-hidden="true"><use href="#x-plus"/></svg><span data-t="expense"></span></button></div>
+<div class="ftb"><button class="tb rp" data-go="expense"><svg class="i" aria-hidden="true"><use href="#x-plus"/></svg><span class="addT"></span></button></div>
 </section>
 
 <section class="scr v" id="crewScr" hidden>
@@ -207,21 +215,27 @@ svg.m{fill:currentColor;flex:none;display:block}
 <section class="scr v" id="billsScr" hidden>
 <style>.tot{border-radius:29px;padding:18px 20px;color:#fff;background:linear-gradient(140deg,#3B82F0,#1747A6);box-shadow:0 18px 30px -16px rgba(23,71,166,.9)}.v .tot small{color:#EEF4FF}.tot>b{font-size:31px;line-height:1.2;letter-spacing:-.7px;display:block}.tot i{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.28);margin:13px 0 11px;overflow:hidden}.tot i::before{content:"";display:block;height:100%;width:var(--w);border-radius:5px;background:#fff;transition:width .5s}.tot div{display:flex;justify-content:space-between;gap:12px}.tot div b{display:block;font-size:17px}
 .bl{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;border-radius:22px;background:#fff;box-shadow:var(--sd);padding:12px 14px}.bl>span{flex:1}.bl b{font-size:16px;line-height:1.3;display:block;overflow-wrap:anywhere}.bl em{font-style:normal;font-weight:800;font-size:16px;white-space:nowrap}</style>
-<div class="bar"><button class="sq rp" data-go="home" data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="bills"></h1><span class="sq0"></span></div>
-<div class="body" style="padding:0 16px 10px"><div class="tot"><small data-t="spent"></small><b id="totV"></b><i id="totB"></i><div><span><small data-t="given"></small><b id="totG"></b></span><span style="text-align:right"><small data-t="left"></small><b id="totL"></b></span></div></div><div id="bills" style="display:grid;gap:9px;margin-top:12px"></div></div>
-<div class="ftb"><button class="tb rp" data-go="expense"><svg class="i" aria-hidden="true"><use href="#x-plus"/></svg><span data-t="expense"></span></button></div>
+<div class="bar"><button class="sq rp" data-go="home" data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 id="billsT"></h1><button class="sq rp" id="toRep" data-go="report" data-a="report"><svg class="i" aria-hidden="true"><use href="#x-send"/></svg></button><span class="sq0" id="repGap"></span></div>
+<div class="body" style="padding:0 16px 10px"><div class="tot"><small id="totT"></small><b id="totV"></b><div class="lk"><span id="totI"></span><span id="totS"></span></div></div><div id="bills" class="ls" style="margin-top:12px"></div></div>
+<div class="ftb"><button class="tb rp" data-go="expense"><svg class="i" aria-hidden="true"><use href="#x-plus"/></svg><span class="addT"></span></button></div>
+</section>
+
+<section class="scr v" id="repScr" hidden>
+<div class="bar"><button class="sq rp" id="repBack" data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="report"></h1><span class="sq0"></span></div>
+<div class="body" style="padding:0 16px 10px"><div class="nte"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="repNote"></span></div><div class="tot"><small data-t="repFor"></small><b data-t="addr1"></b><div class="lk"><span id="repWho"></span></div></div><div id="repL" class="ls" style="margin-top:12px"></div></div>
+<div class="ftb"><button class="tb rp" id="repSend"><svg class="i" aria-hidden="true"><use href="#x-send"/></svg><span data-t="sendHost"></span></button></div>
 </section>
 
 <section class="scr v" id="expScr" hidden>
 <style>.fc{display:block;border-radius:24px;background:#fff;box-shadow:var(--sd);padding:13px 18px;border:2px solid transparent;transition:border-color .18s}.fc:focus-within{border-color:#1E5BB8}.fc input[type=text]{width:100%;border:0;outline:0;background:none;padding:0;color:inherit;font:800 17px/1.4 Manrope,system-ui,sans-serif}.fc input::placeholder{color:#66748E;font-weight:500}.amt{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:20px}.fc #expSum{font-size:36px;line-height:1.25;letter-spacing:-.8px}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cats button{border-radius:21px;background:#fff;box-shadow:var(--sd);height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:14px;line-height:1.1;text-align:center;border:2.500px solid transparent;transition:border-color .18s,background-color .18s;padding:0 2px}.cats [aria-pressed=true]{border-color:#1E5BB8;background:#F1F6FF}.cats [aria-pressed=true] u{background:#1E5BB8;color:#fff}.v h2{font-size:16px;margin:15px 4px 9px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cats button{border-radius:21px;background:#fff;box-shadow:var(--sd);height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:14px;line-height:1.1;text-align:center;border:2.500px solid transparent;transition:border-color .18s,background-color .18s;padding:0 2px}.cats [aria-pressed=true]{border-color:#1E5BB8;background:#F1F6FF}.cats [aria-pressed=true] u{background:#1E5BB8;color:#fff}.v:not(.my) .cats{grid-template-columns:repeat(4,1fr);gap:8px}.v:not(.my) .cats button{font-size:13px;letter-spacing:-.3px}.v h2{font-size:16px;margin:15px 4px 9px}
 .rec{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;margin-top:10px;min-height:68px}.rec b{font-size:16px;display:block}.rec input{position:absolute;opacity:0;width:1px;height:1px}.rec img{width:46px;height:46px;border-radius:14px;object-fit:cover}
 @media(max-height:700px){.cats button{height:82px;gap:6px}.cats u{width:36px!important;height:36px!important}.fc{padding:9px 16px}.fc #expSum{font-size:30px}.v h2{margin:10px 4px 7px}.rec{min-height:58px}}</style>
 <div class="bar"><button class="sq rp" id="expBack" data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 id="expT"></h1><button class="sq rp" id="expDel" data-a="del" style="color:#C0301F"><svg class="i" aria-hidden="true"><use href="#x-bin"/></svg></button><span class="sq0" id="expGap"></span></div>
-<div class="body" style="padding:0 16px 10px"><label class="fc"><small data-t="howMuch"></small><span class="amt"><input id="expSum" type="text" inputmode="numeric" autocomplete="off" placeholder="0">сом</span></label>
+<div class="body" style="padding:0 16px 10px"><div class="tg" id="expDo" role="group" style="margin:0 0 10px"><button class="rp" data-done="1"><svg class="i" aria-hidden="true"><use href="#x-check"/></svg><span data-t="bought"></span></button><button class="rp" data-done="0"><svg class="i" aria-hidden="true"><use href="#x-plan"/></svg><span data-t="toBuy"></span></button></div><div class="nte" id="expLk"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="hidden"></span></div><label class="fc" id="expSumW"><small data-t="howMuch"></small><span class="amt"><input id="expSum" type="text" inputmode="numeric" autocomplete="off" placeholder="0">сом</span></label>
 <h2 data-t="onWhat"></h2><div class="cats" id="cats"></div>
 <label class="fc" style="margin-top:10px"><small id="expNoteL"></small><input id="expNote" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
-<label class="fc rec"><span><small data-t="receipt"></small><b id="recT"></b></span><span id="recI"></span><input id="recF" type="file" accept="image/*"></label></div>
+<label class="fc rec" id="recW"><span><small data-t="receipt"></small><b id="recT"></b></span><span id="recI"></span><input id="recF" type="file" accept="image/*"></label></div>
 <div class="ftb"><button class="tb rp" id="expSave" data-t="save"></button></div>
 </section>
 
@@ -311,6 +325,10 @@ const ICONS = {
   plan: 'M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10',
   card: 'M3 6h18v12.5H3zM3 10.5h18M7 15h4',
   gear: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  lock: 'M5 10.5h14V21H5zM8 10.5v-3a4 4 0 0 1 8 0v3M12 14.5v2.5',
+  fuel: 'M4 21V4h9v17M3 21h11M4 10h9M13 8l5 3v7a1.5 1.5 0 0 0 3 0V9l-3-3',
+  food: 'M4 11h16a8 8 0 0 1-16 0zM9 7.5V4M14 7.5V4M8 21h8',
+  send: 'M21 3L10 14M21 3l-7 18-4-7-7-4z',
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01'
 };
 document.querySelector('svg').insertAdjacentHTML('beforeend', Object.entries(ICONS).map(([k, d]) => `<symbol id="x-${k}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join(''));
@@ -356,6 +374,11 @@ const TEXT = {
   everyone: 'Все пришли/Баары келди/Ҳамма келди', payToday: 'Зарплата за сегодня/Бүгүнкү эмгек акы/Бугунги иш ҳақи', ok: 'Готово/Даяр/Тайёр', unm: 'не отмечен/белгилене элек/белгиланмаган',
   ofM: '{n} из {m}/{m} ичинен {n}/{m} тадан {n}', photoL: 'Фото/Сүрөт/Расм', reportL: 'Отчёт/Отчёт/Ҳисобот', toHost: 'Хозяину/Үй ээсине/Уй эгасига', send: 'Отправить/Жөнөтүү/Юбориш', came: 'ученики пришли/шакирт келди/шогирд келди', pupils: '{m} учеников/{m} шакирт/{m} шогирд',
   newExp: 'Новый расход/Жаңы чыгым/Янги харажат', oneExp: 'Расход/Чыгым/Харажат', howMuch: 'Сколько потратили/Канча жумшадыңыз/Қанча сарфладингиз', onWhat: 'На что/Эмнеге/Нимага', receipt: 'Чек', addRec: 'Добавить фото чека/Чектин сүрөтүн кошуу/Чек расмини қўшиш', recOk: 'Фото добавлено/Сүрөт кошулду/Расм қўшилди', withRec: 'есть чек/чеги бар/чеки бор',
+  site: 'Стройка/Курулуш/Қурилиш', mySide: 'Мои расходы/Өз чыгымым/Ўз харажатим', bought: 'Купили/Алынды/Олинди', toBuy: 'Нужно купить/Алуу керек/Олиш керак', boughtN: '{n} из {m}/{m} ичинен {n}/{m} тадан {n}', boughtAt: 'Купили на/Алынганы/Олингани', buysT: 'Покупки на стройку/Курулушка алынгандар/Қурилишга олинганлар',
+  addBuy: 'Записать покупку/Сатып алганды жазуу/Харидни ёзиш', addMy: 'Записать мой расход/Өз чыгымымды жазуу/Ўз харажатимни ёзиш', newBuy: 'Новая покупка/Жаңы сатып алуу/Янги харид', oneBuy: 'Покупка/Сатып алуу/Харид', newMy: 'Мой расход/Өз чыгымым/Ўз харажатим',
+  myTot: 'Из моего кармана на этот дом/Бул үйгө өз чөнтөгүмдөн/Бу уйга ўз чўнтагимдан', only: 'Видите только вы/Муну сиз гана көрөсүз/Буни фақат сиз кўрасиз', last: 'Последние/Акыркылар/Охиргилар', allOf: 'Все/Баары/Ҳаммаси', hidden: 'Хозяин этого не увидит/Муну үй ээси көрбөйт/Буни уй эгаси кўрмайди',
+  sees: 'Хозяин увидит это в отчёте/Үй ээси муну отчёттон көрөт/Уй эгаси буни ҳисоботда кўради', isBuy: 'Купили?/Алындыбы?/Олиндими?', noBuys: 'Пока ничего не купили/Азырынча эч нерсе алынган жок/Ҳозирча ҳеч нарса олинмади', noMy: 'Расходов пока нет/Азырынча чыгым жок/Ҳозирча харажат йўқ',
+  repNote: 'Так отчёт увидит хозяин. Ваших расходов здесь нет/Үй ээси отчётту ушундай көрөт. Өз чыгымыңыз бул жерде жок/Уй эгаси ҳисоботни шундай кўради. Ўз харажатингиз бу ерда йўқ', repFor: 'Отчёт для хозяина/Үй ээси үчүн отчёт/Уй эгаси учун ҳисобот', master: 'Мастер/Уста/Уста', sendHost: 'Отправить хозяину/Үй ээсине жөнөтүү/Уй эгасига юбориш', copied: 'Отчёт скопирован, вставьте его в сообщение/Отчёт көчүрүлдү, аны кабарга коюңуз/Ҳисобот нусхаланди, уни хабарга қўйинг', noCopy: 'Не получилось скопировать отчёт/Отчётту көчүрүү мүмкүн болбоду/Ҳисоботни нусхалаб бўлмади', boughtOk: 'Покупка записана/Сатып алуу жазылды/Харид ёзилди', listOk: 'Добавлено в список/Тизмеге кошулду/Рўйхатга қўшилди', gone: 'Запись удалена/Жазуу өчүрүлдү/Ёзув ўчирилди',
   save: 'Сохранить/Сактоо/Сақлаш', saved: 'Расход записан/Чыгым жазылды/Харажат ёзилди', erased: 'Расход удалён/Чыгым өчүрүлдү/Харажат ўчирилди', del: 'Удалить/Өчүрүү/Ўчириш', given: 'Дал хозяин/Ээси берди/Эгаси берди', yesterday: 'Вчера/Кечээ/Кеча', adv: 'Аванс', photoN: '8 фото/8 сүрөт/8 расм', myPage: 'Моя страница/Менин барагым/Менинг саҳифам',
   main: 'Главный экран/Башкы бет/Бош саҳифа', myHomes: 'Мои дома/Менин үйлөрүм/Уйларим', plan: 'План работ/Иш планы/Иш режаси', bookings: 'Брони и предоплаты/Брондор жана алдын ала төлөм/Бронь ва олдиндан тўлов',
   wages: 'Зарплата и авансы/Эмгек акы жана аванс/Иш ҳақи ва аванс', bills: 'Расходы и чеки/Чыгымдар жана чектер/Харажатлар ва чеклар', calc: 'Расчёт материалов/Материалдарды эсептөө/Материаллар ҳисоби', photos: 'Фото работ/Иштердин сүрөттөрү/Ишлар расмлари',
@@ -530,26 +553,36 @@ const SHADES = ['#1F5BD0', '#D9481F', '#0B8086', '#7446D0', '#C43380'];
 const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
 const OPTS = [['Пришёл/Келди/Келди', '#1B7A4B', 1], ['Полдня/Жарым күн/Ярим кун', '#7446D0', .5], ['Не пришёл/Келген жок/Келмади', '#C0301F', 0], ['Отпросился/Суранды/Жавоб олди', '#4A556B', 0]];
 const MENU = [
-  ['house', 'main', 'home'], ['wall', 'myHomes'], ['people', 'att', 'crew'], ['wallet', 'wages'], ['bill', 'bills', 'bills'], ['book', 'bookings'], ['plan', 'plan'], ['photo', 'photos'], ['report', 'report'], ['calc', 'calc'], ['hammer', 'myWorks', 'mine'], 0,
+  ['house', 'main', 'home'], ['wall', 'myHomes'], ['people', 'att', 'crew'], ['wallet', 'wages'], ['brick', 'buysT', 'buys'], ['lock', 'mySide', 'costs'], ['book', 'bookings'], ['plan', 'plan'], ['photo', 'photos'], ['report', 'report', 'report'], ['calc', 'calc'], ['hammer', 'myWorks', 'mine'], 0,
   ['search', 'client', 'client'], ['card', 'tariff'], ['globe', 'langT', 'lang'], ['help', 'help'], ['gear', 'settings'], ['out', 'out', 'login']
 ];
 // Expenses of today's house: what for → [icon, name, question, example]
 const CATS = {
-  mat: ['brick', 'Материал', 'Что купили/Эмне алдыңыз/Нима олдингиз', 'Например: кирпич, 1000 штук/Мисалы: кыш, 1000 даана/Масалан: ғишт, 1000 дона'],
-  tool: ['hammer', 'Инструмент/Аспап/Асбоб', 'Что купили/Эмне алдыңыз/Нима олдингиз', 'Например: перфоратор/Мисалы: перфоратор/Масалан: перфоратор'],
-  pay: ['people', 'Зарплата/Эмгек акы/Иш ҳақи', 'Кому/Кимге/Кимга', 'Например: Азиз, аванс/Мисалы: Азиз, аванс/Масалан: Азиз, аванс'],
-  move: ['truck', 'Доставка/Жеткирүү/Етказиш', 'Что привезли/Эмне алып келишти/Нима олиб келишди', 'Например: песок, 6 м³/Мисалы: кум, 6 м³/Масалан: қум, 6 м³'],
-  rent: ['cal', 'Аренда/Ижара/Ижара', 'Что взяли/Эмне алдыңыз/Нима олдингиз', 'Например: бетономешалка/Мисалы: бетон аралаштыргыч/Масалан: бетон қоргич'],
-  other: ['dots', 'Другое/Башка/Бошқа', 'На что именно/Так эмнеге/Айнан нимага', 'Например: обед рабочим/Мисалы: жумушчуларга түшкү тамак/Масалан: ишчиларга тушлик'],
+  site: {
+    mat: ['brick', 'Материал', 'Что купили/Эмне алдыңыз/Нима олдингиз', 'Например: кирпич, 1000 штук/Мисалы: кыш, 1000 даана/Масалан: ғишт, 1000 дона'],
+    move: ['truck', 'Доставка/Жеткирүү/Етказиш', 'Что привезли/Эмне алып келишти/Нима олиб келишди', 'Например: песок, 6 м³/Мисалы: кум, 6 м³/Масалан: қум, 6 м³'],
+    rent: ['cal', 'Аренда/Ижара/Ижара', 'Что взяли/Эмне алдыңыз/Нима олдингиз', 'Например: бетономешалка/Мисалы: бетон аралаштыргыч/Масалан: бетон қоргич'],
+    other: ['dots', 'Другое/Башка/Бошқа', 'На что именно/Так эмнеге/Айнан нимага', 'Например: вывоз мусора/Мисалы: таштанды чыгаруу/Масалан: чиқинди чиқариш'],
+  },
+  my: {
+    pay: ['people', 'Ученики/Шакирттер/Шогирдлар', 'Кому/Кимге/Кимга', 'Например: Азиз, аванс/Мисалы: Азиз, аванс/Масалан: Азиз, аванс'],
+    fuel: ['fuel', 'Бензин', 'Куда ездили/Кайда бардыңыз/Қаерга бордингиз', 'Например: на базар/Мисалы: базарга/Масалан: бозорга'],
+    food: ['food', 'Обед/Түшкү тамак/Тушлик', 'Кому/Кимге/Кимга', 'Например: ученикам/Мисалы: шакирттерге/Масалан: шогирдларга'],
+    tool: ['hammer', 'Инструмент/Аспап/Асбоб', 'Что купили/Эмне алдыңыз/Нима олдингиз', 'Например: перфоратор/Мисалы: перфоратор/Масалан: перфоратор'],
+    other: ['dots', 'Другое/Башка/Бошқа', 'На что именно/Так эмнеге/Айнан нимага', 'Например: рабочая одежда/Мисалы: жумушчу кийим/Масалан: иш кийими'],
+  },
 };
-const GIVEN = 350000;
-const SAMPLE = [['mat', 78000, 'Арматура, 1200 кг/Арматура, 1200 кг/Арматура, 1200 кг'], ['mat', 75000, 'Кирпич, 5000 штук/Кыш, 5000 даана/Ғишт, 5000 дона'], ['pay', 44000, 'Ученики, неделя/Шакирттер, бир апта/Шогирдлар, бир ҳафта'], ['mat', 9000, 'Песок, 6 м³/Кум, 6 м³/Қум, 6 м³'], ['move', 6400, 'Кирпич и песок/Кыш жана кум/Ғишт ва қум'], ['mat', 1600, 'Цемент, 200 кг/Цемент, 200 кг/Цемент, 200 кг']];
-const sample = () => SAMPLE.map(([cat, sum, note]) => ({ cat, sum, note, day: 'yesterday' }));
+// Two separate accounts of the house: `site` is what the owner pays for and sees, `my` is the builder's own money.
+const SAMPLE = {
+  site: [['mat', 0, 'Песок, 6 м³/Кум, 6 м³/Қум, 6 м³', 1], ['mat', 0, 'Гвозди, 5 кг/Мык, 5 кг/Мих, 5 кг', 1], ['mat', 78000, 'Арматура, 1200 кг'], ['mat', 75000, 'Кирпич, 5000 штук/Кыш, 5000 даана/Ғишт, 5000 дона'], ['mat', 8000, 'Цемент, 20 мешков/Цемент, 20 кап/Цемент, 20 қоп']],
+  my: [['food', 1200, 'Ученикам/Шакирттерге/Шогирдларга'], ['fuel', 1500, 'На базар/Базарга/Бозорга'], ['pay', 44000, 'Неделя, 5 человек/Бир апта, 5 киши/Бир ҳафта, 5 киши']],
+};
+const sample = () => Object.fromEntries(Object.entries(SAMPLE).map(([k, l]) => [k, l.map(([cat, sum, note, todo]) => ({ cat, sum, note, todo: !!todo, day: 'yesterday' }))]));
 
 let role = 'builder', userName = '', registered = false, current = null, langFrom = null;
 let mine = [];                                   // works the builder does; empty = not chosen yet
 const marks = CREW.map(() => null);
-let bills = sample(), exp = null, expFrom = 'home';   // expenses; the one in the form { cat, sum, note, photo, at }
+let books = sample(), side = 'site', exp = null, backTo = 'home';   // the account on screen; the entry in the form { cat, sum, note, todo, photo, at }
 let said = '', heard = new Map(), typed = new Map(), othOpen = false;   // «Другое»: the text, what it suggests, works already chosen there, field opened
 let rested = false, restTimer, signFor = null;    // the master stopped typing; own work whose logos are open
 let mode = 'reg', picked = new Set();            // works screen: 'reg' | 'mine'
@@ -714,30 +747,59 @@ function drawCrew() {
   $('av').innerHTML = CREW.map(([name], i) => `<i style="background:${marks[i] !== null && !OPTS[marks[i]][2] ? '#7A869C' : SHADES[i]}">${name[0]}</i>`).join('');
 }
 const line = (k) => (k === 'brick' ? logo(k) : icon(k));
-function drawBills() {
-  const spent = bills.reduce((a, x) => a + x.sum, 0), left = GIVEN - spent, som = (n) => `${n < 0 ? '−' : ''}${num(Math.abs(n))} сом`;
-  $('cashV').textContent = som(spent);
-  $('cashS').textContent = `${t('left')} ${som(left).slice(0, -4)}`;
-  $('cashS').classList.toggle('neg', left < 0);
-  $('totV').textContent = som(spent);
-  $('totG').textContent = som(GIVEN);
-  $('totL').textContent = som(left);
-  $('totB').style.setProperty('--w', `${Math.min(100, spent / GIVEN * 100)}%`);
-  $('bills').replaceChildren(...bills.map((x, i) => {
-    const b = document.createElement('button');
-    b.className = 'bl rp';
-    b.dataset.bill = i;
-    b.innerHTML = `<u>${line(CATS[x.cat][0])}</u><span><b></b><small></small></span><em>${som(x.sum)}</em>`;
-    // The note is typed by a person, so it goes in as text.
-    b.querySelector('b').textContent = x.note ? (x.own ? x.note : pick(x.note)) : pick(CATS[x.cat][1]);
-    b.querySelector('small').textContent = [t(x.day), x.note && pick(CATS[x.cat][1]), x.photo && t('withRec')].filter(Boolean).join(', ');
-    return b;
-  }));
+const som = (n) => `${num(n)} сом`, total = (l) => l.reduce((a, x) => a + x.sum, 0);
+const done = () => books.site.filter((x) => !x.todo), todo = () => books.site.filter((x) => x.todo);
+const noteOf = (x) => (x.own ? x.note : pick(x.note));
+function rowOf(x, tag = 'button') {
+  const c = CATS[books.my.includes(x) ? 'my' : 'site'][x.cat], b = document.createElement(tag);
+  b.className = `bl${tag === 'button' ? ' rp' : ''}${x.todo ? ' do' : ''}`;
+  b.innerHTML = `<u>${line(c[0])}</u><span><b></b><small></small></span><em>${x.todo ? (tag === 'button' ? t('isBuy') : '') : som(x.sum)}</em>`;
+  // The note is typed by a person, so it goes in as text.
+  b.querySelector('b').textContent = noteOf(x) || pick(c[1]);
+  b.querySelector('small').textContent = [!x.todo && t(x.day), x.note && pick(c[1]), x.photo && t('withRec')].filter(Boolean).join(', ');
+  return b;
 }
-function openExpense(at) {
-  expFrom = current === 'billsScr' ? 'billsScr' : 'home';
-  const x = bills[at];
-  exp = x ? { ...x, note: x.own ? x.note : pick(x.note), at } : { cat: 'mat', sum: 0, note: '' };
+const tap = (x) => { const b = rowOf(x), k = books.my.includes(x) ? 'my' : 'site'; b.dataset.bill = `${k},${books[k].indexOf(x)}`; return b; };
+const head = (text, tag = 'h2') => { const e = document.createElement(tag); e.textContent = text; if (tag === 'p') e.className = 'no'; return e; };
+function siteRows(make, title = t('bought')) {
+  const a = todo(), b = done();
+  return [...(a.length ? [head(t('toBuy')), ...a.map(make)] : []), head(title), ...(b.length ? b.map(make) : [head(t('noBuys'), 'p')])];
+}
+function drawBills() {
+  const my = side === 'my', n = t('boughtN', { n: done().length, m: books.site.length });
+  $('cashV').textContent = som(total(books.site));
+  $('cashS').textContent = n;
+  $('myV').textContent = som(total(books.my));
+  $('myL').replaceChildren(...(books.my.length ? books.my.slice(0, 3).map(tap) : [head(t('noMy'), 'p')]));
+  for (const id of ['home', 'billsScr', 'expScr']) $(id).classList.toggle('my', my);
+  document.querySelectorAll('[data-side]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.side === side));
+  document.querySelectorAll('.addT').forEach((e) => { e.textContent = t(my ? 'addMy' : 'addBuy'); });
+  $('siteP').hidden = my;
+  $('myP').hidden = !my;
+  $('billsT').textContent = t(my ? 'mySide' : 'buysT');
+  $('toRep').hidden = my;
+  $('repGap').hidden = !my;
+  $('totT').textContent = t(my ? 'myTot' : 'boughtAt');
+  $('totV').textContent = som(total(books[side]));
+  $('totI').innerHTML = icon(my ? 'lock' : 'check');
+  $('totS').textContent = my ? t('only') : n;
+  $('bills').replaceChildren(...(my ? (books.my.length ? books.my.map(tap) : [head(t('noMy'), 'p')]) : siteRows(tap)));
+}
+function setSide(k) {
+  if (side === k) return;
+  side = k;
+  drawBills();
+  const p = $(k === 'my' ? 'myP' : 'siteP');
+  p.classList.remove('sw');
+  void p.offsetWidth;
+  p.classList.add('sw');
+  $('home').querySelector('.body').scrollTop = 0;
+}
+function openExpense(ref) {
+  backTo = current === 'billsScr' ? 'billsScr' : 'home';
+  const at = ref?.split(',')[1], x = ref && books[side][at];
+  // A thing from the shopping list opens as bought: only the price is left to write.
+  exp = x ? { ...x, note: noteOf(x), todo: false, was: x.todo, at: +at } : { cat: side === 'my' ? 'pay' : 'mat', sum: 0, note: '', todo: false };
   $('expSum').value = exp.sum ? num(exp.sum) : '';
   $('expNote').value = exp.note;
   $('recF').value = '';
@@ -745,27 +807,51 @@ function openExpense(at) {
   show('expScr');
   $('expScr').querySelector('.body').scrollTop = 0;
 }
+const canSave = () => { $('expSave').disabled = exp.todo ? !$('expNote').value.trim() : !exp.sum; };
 function drawExpense() {
   if (!exp) return;
-  const c = CATS[exp.cat], old = exp.at !== undefined;
-  $('expT').textContent = t(old ? 'oneExp' : 'newExp');
+  const my = side === 'my', c = CATS[side][exp.cat], old = exp.at !== undefined;
+  $('expT').textContent = t(my ? 'newMy' : old ? 'oneBuy' : 'newBuy');
   $('expDel').hidden = !old;
   $('expGap').hidden = old;
-  $('cats').innerHTML = Object.entries(CATS).map(([k, [ic, name]]) => `<button data-cat="${k}" aria-pressed="${k === exp.cat}"><u>${line(ic)}</u>${pick(name)}</button>`).join('');
-  $('expNoteL').textContent = pick(c[2]);
+  $('expDo').hidden = my;
+  $('expLk').hidden = !my;
+  document.querySelectorAll('[data-done]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.done === '0') === exp.todo));
+  $('expSumW').hidden = $('recW').hidden = exp.todo;
+  $('cats').innerHTML = Object.entries(CATS[side]).map(([k, [ic, name]]) => `<button data-cat="${k}" aria-pressed="${k === exp.cat}"><u>${line(ic)}</u>${pick(name)}</button>`).join('');
+  $('expNoteL').textContent = exp.todo ? t('toBuy') : pick(c[2]);
   $('expNote').placeholder = pick(c[3]);
   $('recT').textContent = t(exp.photo ? 'recOk' : 'addRec');
   $('recI').innerHTML = exp.photo ? `<img src="${exp.photo}" alt="">` : `<u>${icon('photo')}</u>`;
-  $('expSave').disabled = !exp.sum;
+  canSave();
 }
 function saveExpense() {
-  const { at, ...x } = exp;
+  const { at, was, ...x } = exp, l = books[side];
   x.note = $('expNote').value.trim();
   x.own = true;
-  if (at === undefined) bills.unshift({ ...x, day: 'today' }); else bills[at] = x;
+  if (x.todo) { x.sum = 0; delete x.photo; }
+  if (at === undefined || was !== x.todo) x.day = 'today';
+  if (at === undefined) l.unshift(x); else l[at] = x;
   drawBills();
-  show(expFrom);
-  say(t('saved'));
+  show(backTo);
+  say(t(side === 'my' ? 'saved' : x.todo ? 'listOk' : 'boughtOk'));
+}
+function openReport() {
+  backTo = current === 'billsScr' ? 'billsScr' : 'home';
+  drawReport();
+  show('repScr');
+  $('repScr').querySelector('.body').scrollTop = 0;
+}
+// Only the site account: the builder's own expenses never get here.
+function drawReport() {
+  $('repWho').textContent = `${t('master')}: ${userName}`;
+  $('repL').replaceChildren(...siteRows((x) => rowOf(x, 'div'), `${t('boughtAt')} ${som(total(books.site))}`));
+}
+const reportText = () => [`main usta. ${t('repFor')}`, t('addr1'), `${t('master')}: ${userName}`, '', `${t('boughtAt')} ${som(total(books.site))}:`, ...done().map((x) => `✓ ${noteOf(x) || pick(CATS.site[x.cat][1])}: ${som(x.sum)}`), ...(todo().length ? ['', `${t('toBuy')}:`, ...todo().map((x) => `• ${noteOf(x)}`)] : [])].join('\n');
+async function sendReport() {
+  const text = reportText();
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); say(t('copied')); } catch { say(t('noCopy')); }
 }
 function drawClient() {
   $('hello').textContent = t('hello', { n: userName });
@@ -783,11 +869,12 @@ function drawAll() {
   drawCrew();
   drawClient();
   drawExpense();
+  drawReport();
 }
 
 // Registration screens: step of the house, back target.
 const STEPS = { lang: 1, login: 2, role: 3, name: 4, trade: 5 };
-const PAGES = ['crewScr', 'billsScr', 'expScr'];   // slide in over the home screen
+const PAGES = ['crewScr', 'billsScr', 'expScr', 'repScr'];   // slide in over the home screen
 let slideTimer;
 function show(id) {
   document.querySelector('.pk')?.remove();
@@ -809,7 +896,7 @@ function show(id) {
   const leave = (cls, ms) => { a.classList.add(cls); a.hidden = false; slideTimer = setTimeout(() => { a.hidden = true; }, reduced.matches ? 0 : ms); };
   if (id === 'menu') $('menu').querySelector('.dw').scrollTop = 0;
   else if (from === 'menu' && id === 'home') leave('shut', 220);
-  else if (PAGES.includes(from) && (id === 'home' || id === expFrom)) leave('pgOut', 490);
+  else if (PAGES.includes(from) && (id === 'home' || id === 'billsScr')) leave('pgOut', 490);
   else if (PAGES.includes(id)) {
     const under = $(from === 'billsScr' ? from : 'home');
     b.classList.add('pgIn');
@@ -865,7 +952,8 @@ function reset() {
   othOpen = false;
   need.clear();
   marks.fill(null);
-  bills = sample();
+  books = sample();
+  side = 'site';
   exp = null;
   $('userName').value = userName = '';
   drawName();
@@ -875,10 +963,12 @@ function go(id) {
   if (id === 'login') reset();
   if (id === 'mine') return openWorks('mine');
   if (id === 'expense') return openExpense();
+  if (id === 'report') { side = 'site'; drawBills(); return openReport(); }
+  if (id === 'buys' || id === 'costs') { side = id === 'buys' ? 'site' : 'my'; drawBills(); $('billsScr').querySelector('.body').scrollTop = 0; id = 'billsScr'; }
   // From the menu, the language screen returns to where the person was.
   if (id === 'lang') langFrom = current === 'login' ? null : current === 'menu' ? 'home' : current;
   if (id === 'client') { drawClient(); return switchMode('clientScr'); }
-  show({ crew: 'crewScr', client: 'clientScr', bills: 'billsScr' }[id] ?? id);
+  show({ crew: 'crewScr', client: 'clientScr' }[id] ?? id);
 }
 let toastTimer, splashTimer;
 function say(text) {
@@ -916,11 +1006,15 @@ document.addEventListener('click', (e) => {
   else if (d.role) { role = d.role; $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC'); show('name'); }
   else if (d.trade) { toggle(picked, d.trade); if (!picked.has(d.trade)) typed.delete(d.trade); drawSaid(); drawPick(); }
   else if (b.id === 'oth') { othOpen = true; $('oth').hidden = true; $('othF').hidden = false; $('say').focus(); $('othF').scrollIntoView({ block: 'nearest' }); }
-  else if (d.bill) openExpense(+d.bill);
+  else if (d.bill) openExpense(d.bill);
+  else if (d.side) setSide(d.side);
+  else if (d.done) { exp.todo = d.done === '0'; drawExpense(); }
+  else if (b.id === 'repBack') show(backTo);
+  else if (b.id === 'repSend') sendReport();
   else if (d.cat) { exp.cat = d.cat; drawExpense(); $('cats').querySelector(`[data-cat=${d.cat}]`).focus({ preventScroll: true }); }
-  else if (b.id === 'expBack') show(expFrom);
+  else if (b.id === 'expBack') show(backTo);
   else if (b.id === 'expSave') saveExpense();
-  else if (b.id === 'expDel') { bills.splice(exp.at, 1); drawBills(); show(expFrom); say(t('erased')); }
+  else if (b.id === 'expDel') { books[side].splice(exp.at, 1); drawBills(); show(backTo); say(t('gone')); }
   else if (d.take) choose(d.take);
   else if ('add' in d) { signFor = addOwn(); $('say').blur(); drawSaid(); drawPick(); $('got').querySelector(`[data-card=${signFor}]`).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   else if (d.sign) { signFor = signFor === d.sign ? null : d.sign; drawSaid(); $('got').querySelector(`[data-sign=${d.sign}]`).focus({ preventScroll: true }); }
@@ -955,8 +1049,9 @@ $('say').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.prevent
 $('expSum').addEventListener('input', (e) => {
   exp.sum = Number(e.target.value.replace(/\D/g, '').slice(0, 9));
   e.target.value = exp.sum ? num(exp.sum) : '';
-  $('expSave').disabled = !exp.sum;
+  canSave();
 });
+$('expNote').addEventListener('input', canSave);
 $('expNote').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
 $('recF').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) { exp.photo = URL.createObjectURL(f); drawExpense(); } });
 $('userName').addEventListener('input', () => { drawName(); signName(); });
