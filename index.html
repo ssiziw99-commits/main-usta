@@ -127,6 +127,9 @@ svg.m{fill:currentColor;flex:none;display:block}
 #say{flex:1;border:0;outline:0;resize:none;background:none;height:46px;padding:0;margin:0;font:700 17px/23px Manrope,system-ui,sans-serif;color:var(--tx);display:block}#say.one{padding-top:11px}#say::placeholder{color:#5B7579;font-weight:500}
 .pop svg{animation:pp .32s cubic-bezier(.3,1.600,.5,1)}@keyframes pp{from{transform:scale(.4);opacity:0}}
 #got{padding:10px 4px 0;font-size:14px;color:var(--tm);font-weight:400}#got .wr{margin-bottom:8px}#got .wr>span:nth-child(2){flex:1}#got b{font-size:17px;line-height:1.25;display:block}#got small{font-size:13px}#got .hint{margin-bottom:8px}#got .tx{min-height:40px;padding:0 8px;font-size:14px;font-weight:700;border-radius:12px}
+#got .new,.own .nmb{position:relative;overflow:hidden}#got .new{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 14px 8px 8px;margin:8px 0;border:2px dashed var(--b);border-radius:18px;text-align:left;color:var(--b);background:#fff}#got .new b,.own b{overflow-wrap:anywhere}#got .new .bx{font-size:30px;font-weight:500}
+.own{border:2px dashed var(--b);border-radius:18px;margin-bottom:8px;background:#fff}#trade .own>.wr{margin:0!important;padding:0!important;display:flex;align-items:center}.own .nmb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 4px 8px 8px;border-radius:16px}.own .nmb>span:last-child{flex:1;min-width:0}.own i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--tm)}.own b{color:var(--tx)}.own small{color:var(--b);font-weight:700}.own .rm{flex:none;width:52px;height:56px;display:grid;place-items:center;color:var(--b);border-radius:16px}
+.lg{padding:2px 10px 12px}.lg p{font-size:13px;margin:0 2px 8px}.lg div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.lg button{height:50px;border-radius:14px;background:var(--ts);color:var(--b);display:grid;place-items:center;border:2px solid transparent}.lg button[aria-pressed=true]{border-color:var(--b)}.lg svg{width:26px;height:26px}
 #got .ask{display:flex;align-items:center;color:var(--tx);margin-bottom:8px;background:var(--ts);border-radius:14px;padding:4px 6px 4px 14px;justify-content:space-between;font-size:15px;font-weight:600}
 .pk{position:absolute;inset:0;z-index:3;background:#fff;display:flex;flex-direction:column;animation:first .3s cubic-bezier(.215,.61,.355,1)}.pk>div{flex:1;overflow-y:auto;padding:20px 14px 10px}.pk h2{font-size:22px;margin:0 6px 12px}.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pg button{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;border-radius:16px;border:2px solid transparent;padding:11px 3px 9px;font-weight:700;font-size:13px;line-height:1.2;overflow-wrap:anywhere;color:var(--tx);transition:background-color .18s,border-color .18s}.pg button[aria-pressed=true]{background:var(--soft);border-color:var(--b)}.pg svg{width:32px;height:32px;color:var(--b)}.pk>.tb{flex:none;margin:12px 20px 18px;width:auto}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl{position:relative;background:#fff;border-radius:22px;padding:14px;min-height:128px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh);border:2.500px solid transparent}.tl b{margin-top:auto;font-size:16px;line-height:1.2}.tl small{font-size:13px;line-height:1.3}.tl .ck{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #A9B6CD;display:grid;place-items:center;color:transparent}.tl .ck svg{width:17px;height:17px;stroke-width:3.500}.tl[aria-pressed=true]{border-color:var(--k)}.tl[aria-pressed=true] .ck{background:var(--k);border-color:var(--k);color:#fff}</style>
@@ -153,7 +156,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 .pass .pin{padding:0 18px 20px;text-align:center}.pass .lg{width:80px;height:80px;background:#fff;border-radius:26px;padding:8px;margin-top:-42px;position:relative}
 .pass b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.8px;margin-top:2px;overflow-wrap:anywhere}.pass small{font-size:15px;font-weight:600}
 #passW{display:flex;gap:8px;margin-top:14px}#passW:empty{display:none}#passW span{position:relative;flex:1;height:clamp(66px,10.500cqh,88px);border-radius:16px;overflow:hidden;color:#fff;font-weight:800;font-size:13.500px;line-height:1.15;display:flex;align-items:flex-end;text-align:left;padding:8px 10px;background:var(--d);animation:pup .6s 1.700s both}#passW span:nth-child(3),#passW span:has(~span~span),#passW span:nth-child(2):has(+span){font-size:12px;letter-spacing:-.5px;padding:7px 6px}#passW span:nth-child(2){animation-delay:1.850s}#passW span:nth-child(3){animation-delay:2s}
-#passW span.no{background:linear-gradient(150deg,#3F7FE0,#143F98)}#passW span .i{position:absolute;z-index:1;left:10px;top:9px;width:26px;height:26px;stroke-width:1.700}#passW img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#passW span::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 15%,rgba(6,16,42,.92))}#passW em{font-style:normal;position:relative;z-index:2}
+#passW span.no{background:linear-gradient(150deg,#3F7FE0,#143F98)}#passW span .i{position:absolute;z-index:1;left:10px;top:9px;width:26px;height:26px;stroke-width:1.700}#passW img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#passW span::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 15%,rgba(6,16,42,.92))}#passW em{overflow-wrap:anywhere;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-style:normal;position:relative;z-index:2}
 @keyframes pup{from{opacity:0;transform:translateY(20px)}}
 .go{flex:none;padding:0 20px clamp(16px,3.400cqh,30px);display:grid;gap:10px;position:relative;z-index:3;animation:pup .7s 2.100s both}.go p{color:#fff;text-align:center;font-weight:700;font-size:18px;margin-bottom:4px}
 .go .tb{background:#fff;color:var(--b)}
@@ -324,8 +327,10 @@ const TEXT = {
   docsT: 'Продолжая, вы принимаете документы main usta:/Улантуу менен main usta документтерин кабыл аласыз:/Давом этиб, main usta ҳужжатларини қабул қиласиз:', terms: 'Пользовательское соглашение/Колдонуучу келишими/Фойдаланувчи келишуви', privacy: 'Политика конфиденциальности/Купуялык саясаты/Махфийлик сиёсати',
   langQ: 'Выберите язык/Тилди тандаңыз/Тилни танланг', langH: 'Его можно поменять в любой момент в меню/Аны каалаган убакта менюдан өзгөртсөңүз болот/Уни исталган вақтда менюдан ўзгартириш мумкин',
   modeB: 'Режим строителя/Курулушчу режими/Қурувчи режими', modeC: 'Режим заказчика/Буйрутмачы режими/Буюртмачи режими', nameL: 'Имя/Аты/Исм', nameWhy: 'Чтобы продолжить, укажите имя/Улантуу үчүн атыңызды жазыңыз/Давом этиш учун исмингизни ёзинг',
-  other: 'Другое/Башка/Бошқа', otherP: 'Напишите своими словами/Өз сөзүңүз менен жазыңыз/Ўз сўзингиз билан ёзинг', otherPh: 'Например: ставлю кирпичи/Мисалы: кыш тизем/Масалан: ғишт тераман',
+  other: 'Другое/Башка/Бошқа', otherP: 'Нет в списке? Напишите сами/Тизмеде жокпу? Өзүңүз жазыңыз/Рўйхатда йўқми? Ўзингиз ёзинг', otherPh: 'Например: ставлю кирпичи/Мисалы: кыш тизем/Масалан: ғишт тераман',
   tapIt: 'Нажмите, чтобы выбрать/Тандоо үчүн басыңыз/Танлаш учун босинг', fromList: 'Выбрать из списка/Тизмеден тандоо/Рўйхатдан танлаш', notGot: 'Пока не понял. Напишите подробнее или/Азырынча түшүнгөн жокмун. Кененирээк жазыңыз же/Ҳозирча тушунмадим. Батафсилроқ ёзинг ёки', pickOwn: 'выберите сами/өзүңүз тандаңыз/ўзингиз танланг', pickT: 'Выберите работы/Иштерди тандаңыз/Ишларни танланг',
+  ownNot: 'Такой работы у нас в списке нет. Добавьте её сами/Мындай иш тизмебизде жок. Өзүңүз кошуңуз/Бундай иш рўйхатимизда йўқ. Ўзингиз қўшинг', ownAdd: 'Добавить как мою работу/Менин ишим катары кошуу/Менинг ишим сифатида қўшиш', ownMy: 'Моя работа/Менин ишим/Менинг ишим', ownElse: 'Не то? Добавить моими словами/Туура эмеспи? Өз сөзүм менен кошуу/Нотўғрими? Ўз сўзим билан қўшиш',
+  logoPick: 'Выбрать логотип/Логотип тандоо/Логотип танлаш', logoCh: 'Сменить логотип/Логотипти алмаштыруу/Логотипни алмаштириш', logoOpt: 'Выберите логотип. Можно и не выбирать/Логотип тандаңыз. Тандабасаңыз да болот/Логотип танланг. Танламасангиз ҳам бўлади',
   askMono: 'Монолит тоже делаете?/Монолит да жасайсызбы?/Монолит ҳам қиласизми?', askBrick: 'Кладку тоже делаете?/Кыш да тизесизби?/Ғишт ҳам терасизми?', add: 'Добавить/Кошуу/Қўшиш',
   back: 'Назад/Артка/Орқага', menu: 'Меню', bell: 'Уведомления/Билдирүүлөр/Билдиришномалар', close: 'Закрыть/Жабуу/Ёпиш',
   canStart: 'Можно начинать работу/Ишти баштасаңыз болот/Ишни бошлашингиз мумкин', startWork: 'Начать работу/Ишти баштоо/Ишни бошлаш',
@@ -388,7 +393,22 @@ const LOGO = {
   demo: '<path d="M4 9.500L9.500 4l6.500 3-4.500 4.500L9.500 9.500 6.500 12zM11 10.500l8.500 9M3 20.500h6M5 17h2"/>',
   other: '<path d="M12 2.500l8.500 4.500v10L12 21.500 3.500 17V7z"/><path d="M3.500 7L12 11.500 20.500 7M12 11.500v10"/>',
 };
-const logo = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${LOGO[k]}</svg>`;
+// Simple logos for a work that the master added in his own words: name, drawing. The first one is used until he picks.
+const SIGNS = {
+  hammer: ['Молоток/Балка/Болға', '<path d="M4 8V4.500h9.500c2.500 0 4.500 1.500 5.500 4h-5.500V8zM7.500 8v13h3.500V8"/>'],
+  drop: ['Капля/Тамчы/Томчи', '<path d="M12 3c3.800 4.600 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2.200-6.400 6-11zM9 14.500a3 3 0 0 0 3 3"/>'],
+  spade: ['Лопата/Күрөк/Белкурак', '<path d="M9 3h6M12 3v9M7.500 12h9v3.500c0 3-2 5-4.500 6-2.500-1-4.500-3-4.500-6z"/>'],
+  pipe: ['Труба/Түтүк/Қувур', '<path d="M3 5v8M3 6.500h9a5.500 5.500 0 0 1 5.500 5.500v8M3 11.500h8a1.500 1.500 0 0 1 1.500 1.500v7M11 20.500h8"/>'],
+  tree: ['Дерево/Дарак/Дарахт', '<path d="M12 21.500V12M12 17l3.500-3M8 16.500a5 5 0 0 1-2-9 6 6 0 0 1 12 0 5 5 0 0 1-2 9z"/>'],
+  fire: ['Огонь/От/Олов', '<path d="M12 21a6.500 6.500 0 0 0 6.500-6.500c0-4.500-4-6-4.500-11.500-3 1.500-4.500 4-4.500 7-1-.5-1.500-1.500-1.700-2.500C6.300 9.500 5.500 12 5.500 14.500A6.500 6.500 0 0 0 12 21z"/>'],
+  snow: ['Снежинка/Кар бүртүгү/Қор парчаси', '<path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800M9.500 4l2.500 2.500L14.500 4M9.500 20l2.500-2.500 2.500 2.500"/>'],
+  brush: ['Кисть/Щётка/Чўтка', '<path d="M6 3h12v9H6zM6 8.500h12M10 12v2.500l-.5 5a2.500 2.500 0 0 0 5 0l-.5-5V12"/>'],
+  lock: ['Замок/Кулпу/Қулф', '<path d="M5 10.500h14v10.500H5zM8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2.500"/>'],
+  truck: ['Машина/Унаа/Машина', '<path d="M2.500 6h11v11h-11zM13.500 10h4.500l3.500 3.500V17h-8M6.500 17v.01"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'],
+};
+const own = new Map();   // works outside our list: key → { text, sign }
+const esc = (x) => x.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const logo = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${LOGO[k] ?? SIGNS[own.get(k)?.sign ?? k][1]}</svg>`;
 const TRADES = {
   // «Husband for an hour»: does not build turnkey, but comes and does any job about the house.
   handy: { k: '#0B8086', name: 'Мастер на все руки/Ар кандай ишти жасайм/Ҳар қандай ишни қиламан', about: 'Муж на час, чиню всё дома/Үйдөгү баарын оңдойм/Уйдаги ҳамма нарсани тузатаман', job: 'Мелкий ремонт/Майда оңдоо/Майда таъмир', next: 'Замена крана/Кранды алмаштыруу/Кранни алмаштириш' },
@@ -414,7 +434,7 @@ const HOUSE = ['mono', 'brick', 'roof', 'front', 'electro', 'water', 'inside']; 
 const ALL = ['full', ...Object.keys(TRADES)];
 const BASE = ['full', 'handy', 'roof', 'inside', 'electro'];
 const PHOTO = new Set(HOUSE);
-const nm = (k) => (k === 'full' ? t('allB') : pick(TRADES[k].name));
+const nm = (k) => (own.has(k) ? esc(own.get(k).text) : k === 'full' ? t('allB') : pick(TRADES[k].name));
 
 /* Understanding a master's own words («ставлю кирпичи» → masonry), the way main ordo picks a category logo.
    Stem = the beginning of a word, «=» = the whole word. All finishing work is one trade; what exactly was
@@ -531,12 +551,14 @@ let mine = [];                                   // works the builder does; empt
 const marks = CREW.map(() => null);
 let bills = sample(), exp = null, expFrom = 'home';   // expenses; the one in the form { cat, sum, note, photo, at }
 let said = '', heard = new Map(), typed = new Map(), othOpen = false;   // «Другое»: the text, what it suggests, works already chosen there, field opened
+let rested = false, restTimer, signFor = null;    // the master stopped typing; own work whose logos are open
 let mode = 'reg', picked = new Set();            // works screen: 'reg' | 'mine'
 const need = new Set();
 
 const skills = () => (mine.includes('full') ? [...new Set([...HOUSE, ...mine])].filter((k) => k !== 'full') : mine);
 function openWorks(m) {
   mode = m;
+  signFor = null;
   picked = new Set(mine);
   if (m === 'mine') {
     // Works chosen earlier stay visible in the field.
@@ -564,12 +586,24 @@ function drawWorks() {
 }
 function drawPick() {
   document.querySelectorAll('[data-trade]').forEach((b) => b.setAttribute('aria-pressed', picked.has(b.dataset.trade)));
-  const n = new Set([...picked, ...sure()]).size;
+  const n = new Set([...picked, ...sure()]).size + (unknown() ? 1 : 0);
   $('tradeOk').textContent = t('ok') + (n ? ` (${n})` : '');
   $('tradeOk').disabled = !n;
 }
 // Works that «Готово» takes from the text even if nobody tapped them; several guesses are not certain.
 const sure = () => (heard.guess ? [] : [...heard.keys()]);
+// Words we do not know («чищу камины»): offered as the master's own work once he stops typing.
+const unknown = () => rested && !heard.size && said.trim().length > 3 && !REFUSE.test(norm(said));
+function addOwn() {
+  const words = said.trim().replace(/\s+/g, ' '), text = words[0].toUpperCase() + words.slice(1);
+  const k = [...own.keys()].find((x) => norm(own.get(x).text) === norm(text)) ?? `own${own.size + 1}`;
+  if (!own.has(k)) own.set(k, { text, sign: 'hammer' });
+  picked.add(k);
+  typed.set(k, new Set());
+  said = $('say').value = '';
+  heard = new Map();
+  return k;
+}
 function take(k) {
   typed.set(k, new Set([...(typed.get(k) ?? []), ...(heard.get(k) ?? [])]));
   picked.add(k);
@@ -582,18 +616,30 @@ function drawSaid() {
   if (first !== sayIcon) { sayIcon = first; $('sayI').className = 'bx'; void $('sayI').offsetWidth; $('sayI').className = 'bx pop'; $('sayI').innerHTML = logo(first); }
   $('say').classList.add('one');
   if ($('say').scrollHeight > 50) $('say').classList.remove('one');
+  const ownRow = (k) => {
+    const { sign } = own.get(k), open = signFor === k;
+    return `<div class="own" data-card="${k}"><div class="wr"><button class="nmb rp" data-sign="${k}" aria-expanded="${open}"><span class="bx">${logo(k)}</span><span><i>${t('ownMy')}</i><b>${nm(k)}</b><small>${t(sign === 'hammer' ? 'logoPick' : 'logoCh')}</small></span></button><button class="rm" data-drop="${k}" aria-pressed="true" aria-label="${nm(k)}"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></button></div>${open ? `<div class="lg"><p>${t('logoOpt')}</p><div>${Object.keys(SIGNS).map((x) => `<button data-set="${x}" aria-label="${pick(SIGNS[x][0])}" aria-pressed="${x === sign}">${logo(x)}</button>`).join('')}</div></div>` : ''}</div>`;
+  };
   const row = (k, on) => {
+    if (own.has(k)) return ownRow(k);
     const d = [...((on ? typed : heard).get(k) ?? [])].map(pick).join(', ') || (TRADES[k]?.about && !BASE.includes(k) ? pick(TRADES[k].about) : '');
     return `<button class="pickc wr" ${on ? 'data-drop' : 'data-take'}="${k}" aria-pressed="${on}"><span class="bx">${logo(k)}</span><span><b>${nm(k)}</b>${d ? `<small>${d}</small>` : ''}</span><span class="okc"><svg class="m" style="width:26px;height:26px" aria-hidden="true"><use href="#m-okc"/></svg></span></button>`;
   };
   const ask = picked.has('full') ? '' : mineNow.includes('brick') && !picked.has('mono') ? 'mono' : mineNow.includes('mono') && !picked.has('brick') ? 'brick' : '';
-  $('got').innerHTML = (fresh.length ? `<div class="hint">${t('tapIt')}</div>` : '') + fresh.map((k) => row(k, false)).join('') + mineNow.filter((k) => !fresh.includes(k)).map((k) => row(k, true)).join('')
+  $('got').innerHTML = (fresh.length ? `<div class="hint">${t('tapIt')}</div>` : '') + fresh.map((k) => row(k, false)).join('')
+    + (unknown() ? `<div>${t('ownNot')}</div><button class="new rp" data-add><span class="bx">+</span><span><b>«${esc(said.trim())}»</b><small>${t('ownAdd')}</small></span></button>` : '')
+    + (fresh.length && rested && !heard.guess ? `<button class="tx rp" data-add>${t('ownElse')}</button>` : '')
+    + mineNow.filter((k) => !fresh.includes(k)).map((k) => row(k, true)).join('')
     + (ask ? `<div class="ask"><span>${t(ask === 'mono' ? 'askMono' : 'askBrick')}</span><button class="tx rp" data-more="${ask}">${t('add')}</button></div>` : '')
-    + (!heard.size && said.trim().length > 7 ? `${t('notGot')}<button class="tx rp" data-pick>${t('pickOwn')}</button>` : `<button class="tx rp" data-pick>${t('fromList')}</button>`);
+    + (rested && !heard.size && said.trim().length > 7 && !unknown() ? `${t('notGot')}<button class="tx rp" data-pick>${t('pickOwn')}</button>` : `<button class="tx rp" data-pick>${t('fromList')}</button>`);
 }
 function listen() {
   said = $('say').value;
   heard = understand(said);
+  rested = false;
+  signFor = null;
+  clearTimeout(restTimer);
+  restTimer = setTimeout(() => { rested = true; drawSaid(); drawPick(); }, 600);
   drawSaid();
   drawPick();
 }
@@ -610,14 +656,16 @@ function openPicker() {
   $('say').blur();
   const p = document.createElement('div');
   p.className = 'pk';
-  p.innerHTML = `<div><h2>${t('pickT')}</h2><div class="pg">${ALL.map((k) => `<button data-own="${k}" aria-pressed="${picked.has(k)}">${logo(k)}${nm(k)}</button>`).join('')}</div></div><button class="tb rp" data-close>${t('ok')}</button>`;
+  p.innerHTML = `<div><h2>${t('pickT')}</h2><div class="pg">${[...ALL, ...[...own.keys()].filter((k) => picked.has(k))].map((k) => `<button data-own="${k}" aria-pressed="${picked.has(k)}">${logo(k)}${nm(k)}</button>`).join('')}</div></div><button class="tb rp" data-close>${t('ok')}</button>`;
   $('trade').append(p);
 }
 function saveWorks() {
+  rested = true;
+  if (unknown()) addOwn();
   sure().forEach(take);
   said = '';
   heard = new Map();
-  const list = ALL.filter((k) => picked.has(k));
+  const list = [...ALL, ...own.keys()].filter((k) => picked.has(k));
   mine = list;
   enterBuilder();
 }
@@ -631,7 +679,7 @@ function enterBuilder() {
 // The pass: the works the builder has just chosen, at most three tiles.
 function drawPass() {
   $('passName').textContent = `${userName} уста`;
-  const tile = (k, text) => (k === 'full' || PHOTO.has(k) ? `<span><img src="img/work-${k}.jpg" alt=""><em>${text}</em></span>` : `<span class="no">${logo(k)}<em>${text}</em></span>`);
+  const tile = (k, text) => (k === 'full' || PHOTO.has(k) ? `<span><img src="img/work-${k}.jpg" alt=""><em>${text}</em></span>` : `<span class="no">${logo(k)}<em${/[^\s-]{10}/.test(text) ? ' style="font-size:10.500px"' : ''}>${text}</em></span>`);
   const rest = mine.length - 2;
   $('passW').innerHTML = mine.includes('full') ? tile('full', t('turnkey'))
     : mine.length > 3 ? mine.slice(0, 2).map((k) => tile(k, nm(k))).join('') + tile(mine[2], t('more', { n: rest }))
@@ -640,7 +688,7 @@ function drawPass() {
 function drawHome() {
   const works = skills();
   $('date').textContent = dateText();
-  $('jobText').textContent = `${works.length ? pick(TRADES[works[0]].job) : t('jobAny')}, ${t('owner')}`;
+  $('jobText').textContent = `${works.length ? (own.get(works[0])?.text ?? pick(TRADES[works[0]].job)) : t('jobAny')}, ${t('owner')}`;
   $('nextV').textContent = t('addr2');
   $('nextS').textContent = `${t('adv')} 5\u00a0000 сом`;
   $('photoV').textContent = t('photoN');
@@ -813,6 +861,7 @@ function reset() {
   said = '';
   heard = new Map();
   typed = new Map();
+  own.clear();
   othOpen = false;
   need.clear();
   marks.fill(null);
@@ -873,6 +922,9 @@ document.addEventListener('click', (e) => {
   else if (b.id === 'expSave') saveExpense();
   else if (b.id === 'expDel') { bills.splice(exp.at, 1); drawBills(); show(expFrom); say(t('erased')); }
   else if (d.take) choose(d.take);
+  else if ('add' in d) { signFor = addOwn(); $('say').blur(); drawSaid(); drawPick(); $('got').querySelector(`[data-card=${signFor}]`).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  else if (d.sign) { signFor = signFor === d.sign ? null : d.sign; drawSaid(); $('got').querySelector(`[data-sign=${d.sign}]`).focus({ preventScroll: true }); }
+  else if (d.set) { const k = signFor; own.get(k).sign = d.set; signFor = null; drawSaid(); $('got').querySelector(`[data-sign=${k}]`).focus({ preventScroll: true }); }
   else if (d.drop) { picked.delete(d.drop); typed.delete(d.drop); drawSaid(); drawPick(); }
   else if (d.more) { picked.add(d.more); typed.set(d.more, new Set()); drawSaid(); drawPick(); }
   else if ('pick' in d) openPicker();
