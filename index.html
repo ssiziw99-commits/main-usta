@@ -183,6 +183,8 @@ svg.m{fill:currentColor;flex:none;display:block}
 
 .ch{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;width:100%;min-height:104px;border-radius:27px;background:#fff;box-shadow:var(--sd);padding:14px 14px 14px 16px;text-align:left}.ch u{width:60px;height:60px;border-radius:20px}.ch u .i{width:32px;height:32px}.ch>span{flex:1}.ch b{display:block;font-size:19px;line-height:1.22;letter-spacing:-.3px}.ch small{display:block;font-size:14.500px;line-height:1.3;margin-top:3px}.ch>.i{color:#1E5BB8;flex:none}.ch .n{font-style:normal;flex:none;min-width:32px;height:32px;padding:0 9px;border-radius:16px;background:#1E5BB8;color:#fff;font-weight:800;font-size:16px;line-height:32px;text-align:center}.ch.see{min-height:80px;background:none;box-shadow:none;border:2px solid #A9C3EC}.ch.see u{width:48px;height:48px;border-radius:16px;background:#fff}
 .v .big{font-size:23px;line-height:1.2;letter-spacing:-.4px;margin:6px 4px 12px}
+.owe{background:#FFF4D6;border-radius:24px;padding:15px 16px;margin-top:10px}.owe small{color:#6B4E00!important}.owe b{display:block;font-size:22px;line-height:1.25;letter-spacing:-.4px;color:#3D2C00}.owe div{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.owe .wide{grid-column:1/-1}.owe button,.whose button{text-align:center;justify-content:center}.v .qs #whoW h2{margin-top:17px}.owe button{position:relative;overflow:hidden;min-height:50px;border-radius:17px;background:#7A5700;color:#fff;font-weight:800;font-size:16px;padding:0 8px}.owe .no2{background:#fff;color:#5A4100}
+.whose{display:grid;grid-template-columns:1fr 1fr;gap:10px}.whose button{position:relative;overflow:hidden;min-height:62px;border-radius:21px;background:#fff;box-shadow:var(--sd);border:2px solid transparent;font-weight:800;font-size:15.500px;line-height:1.2;padding:8px 10px}.whose [aria-pressed=true]{border-color:#1E5BB8;background:#EDF4FF;color:#1747A6}
 .bl .ok{position:relative;overflow:hidden;flex:none;min-height:46px;padding:0 16px;border-radius:16px;background:#1E5BB8;color:#fff;font-weight:800;font-size:15.500px}.bl .rm{flex:none;width:38px;height:46px;display:grid;place-items:center;color:#66748E;margin-left:-4px}
 .qs{counter-reset:q}.v .qs h2{font-size:18px;margin:17px 4px 9px;display:flex;align-items:center;gap:9px}.qs h2::before{counter-increment:q;content:counter(q);flex:none;width:28px;height:28px;border-radius:50%;background:#1E5BB8;color:#fff;font-size:15px;line-height:28px;text-align:center}.my .qs h2::before{background:#5A3FB0}.v .qs h2:first-child{margin-top:4px}
 @media(max-height:700px){.ch{min-height:84px;padding:10px 12px}.ch u{width:52px;height:52px}.ch b{font-size:17px}.ch small{font-size:13.500px}.ch.see{min-height:66px}.v .big{font-size:20px;margin:2px 4px 9px}.v .qs h2{font-size:16.500px;margin:12px 4px 7px}}
@@ -222,7 +224,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 <style>.tot{border-radius:29px;padding:18px 20px;color:#fff;background:linear-gradient(140deg,#3B82F0,#1747A6);box-shadow:0 18px 30px -16px rgba(23,71,166,.9)}.v .tot small{color:#EEF4FF}.tot>b{font-size:31px;line-height:1.2;letter-spacing:-.7px;display:block}.tot i{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.28);margin:13px 0 11px;overflow:hidden}.tot i::before{content:"";display:block;height:100%;width:var(--w);border-radius:5px;background:#fff;transition:width .5s}.tot div{display:flex;justify-content:space-between;gap:12px}.tot div b{display:block;font-size:17px}
 .bl{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;border-radius:22px;background:#fff;box-shadow:var(--sd);padding:12px 14px}.bl>span{flex:1}.bl b{font-size:16px;line-height:1.3;display:block;overflow-wrap:anywhere}.bl em{font-style:normal;font-weight:800;font-size:16px;white-space:nowrap}</style>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 id="billsT"></h1><span class="sq0"></span></div>
-<div class="body" style="padding:0 16px 10px"><div class="tot"><small id="totT"></small><b id="totV"></b><div class="lk" id="totO"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="only"></span></div></div><div id="bills" class="ls" style="margin-top:12px"></div></div>
+<div class="body" style="padding:0 16px 10px"><div class="tot"><small id="totT"></small><b id="totV"></b><div class="lk" id="totO"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="only"></span></div></div><div id="oweC"></div><div id="bills" class="ls" style="margin-top:12px"></div></div>
 <div class="ftb"><button class="tb rp" id="billsAdd"><svg class="i" aria-hidden="true"><use href="#x-plus"/></svg><span></span></button></div>
 </section>
 
@@ -242,7 +244,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 
 <section class="scr v" id="repScr" hidden>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="report"></h1><span class="sq0"></span></div>
-<div class="body" style="padding:0 16px 10px"><div class="nte"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="repNote"></span></div><div class="tot"><small data-t="repFor"></small><b data-t="addr1"></b><p id="repWho" style="margin:0 0 4px;color:#EEF4FF"></p><b id="repSum" style="font-size:17px"></b></div><div id="repL" class="ls" style="margin-top:12px"></div></div>
+<div class="body" style="padding:0 16px 10px"><div class="nte"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="repNote"></span></div><div class="tot"><small data-t="repFor"></small><b data-t="addr1"></b><p id="repWho" style="margin:0 0 4px;color:#EEF4FF"></p><b id="repSum" style="font-size:17px"></b></div><div class="owe" id="repOwe"><small data-t="oweRep"></small><b></b></div><div id="repL" class="ls" style="margin-top:12px"></div></div>
 <div class="ftb"><button class="tb rp" id="repSend"><svg class="i" aria-hidden="true"><use href="#x-send"/></svg><span data-t="sendHost"></span></button></div>
 </section>
 
@@ -256,6 +258,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 <h2 id="catsH"></h2><div class="cats" id="cats"></div>
 <h2 id="noteH" data-t="qWhat"></h2><label class="fc" id="noteW"><small id="expNoteL"></small><input id="expNote" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
 <h2 data-t="qSum"></h2><label class="fc"><span class="amt"><input id="expSum" type="text" inputmode="numeric" autocomplete="off" placeholder="0">сом</span></label>
+<div id="whoW"><h2 data-t="qWho"></h2><div class="whose" role="group"><button class="rp" data-who="0" data-t="whoHost"></button><button class="rp" data-who="1" data-t="whoMe"></button></div></div>
 <h2 data-t="qRec"></h2><label class="fc rec" style="margin-top:0"><b id="recT"></b><span id="recI"></span><input id="recF" type="file" accept="image/*"></label></div></div>
 <div class="ftb"><button class="tb rp" id="expSave" data-t="save"></button></div>
 </section>
@@ -401,6 +404,8 @@ const TEXT = {
   hPay: 'Заплатил за доставку или другое/Жеткирүүгө же башкага төлөдүм/Етказиш ёки бошқасига тўладим', hPayP: 'Машина, аренда, вывоз мусора/Унаа, ижара, таштанды чыгаруу/Машина, ижара, чиқинди чиқариш',
   hSee: 'Посмотреть, что записал/Жазгандарымды көрүү/Ёзганларимни кўриш', totalIs: 'Всего потрачено {v}/Баары болуп {v} жумшалды/Жами {v} сарфланди',
   needT: 'Что нужно купить/Эмне алуу керек/Нима олиш керак', needQ: 'Напишите сюда/Бул жерге жазыңыз/Шу ерга ёзинг', needPh: 'Цемент, 20 мешков/Цемент, 20 кап/Цемент, 20 қоп', needAdd: 'Добавить в список/Тизмеге кошуу/Рўйхатга қўшиш', noNeed: 'Список пока пустой/Тизме азырынча бош/Рўйхат ҳозирча бўш', myList: 'Мой список/Менин тизмем/Менинг рўйхатим', gotIt: 'Купил/Алдым/Олдим', paidT: 'Заплатил/Төлөдүм/Тўладим',
+  qWho: 'Чьи это деньги?/Бул кимдин акчасы?/Бу кимнинг пули?', whoHost: 'Хозяина/Үй ээсиники/Уй эгасиники', whoMe: 'Мои, хозяин вернёт/Меники, ээси кайтарат/Меники, эгаси қайтаради', hisMoney: 'деньги мастера/устанын акчасы/устанинг пули', myMoney: 'мои деньги/өз акчам/ўз пулим',
+  owe: 'Хозяин должен вам вернуть/Үй ээси сизге кайтарышы керек/Уй эгаси сизга қайтариши керак', oweRep: 'Вернуть мастеру/Устага кайтаруу керек/Устага қайтариш керак', gave: 'Хозяин вернул/Ээси кайтарды/Эгаси қайтарди', sure: 'Он вернул всё?/Баарын кайтардыбы?/Ҳаммасини қайтардими?', yesGave: 'Да, вернул/Ооба, кайтарды/Ҳа, қайтарди', notYet: 'Ещё нет/Азырынча жок/Ҳали йўқ', gaveOk: 'Записано: хозяин вернул {v}/Жазылды: үй ээси {v} кайтарды/Ёзилди: уй эгаси {v} қайтарди',
   qFor: 'За что заплатили?/Эмне үчүн төлөдүңүз?/Нима учун тўладингиз?', qWhat: 'Что купили?/Эмне сатып алдыңыз?/Нима сотиб олдингиз?', qOn: 'На что потратили?/Эмнеге жумшадыңыз?/Нимага сарфладингиз?', qSum: 'Сколько заплатили?/Канча төлөдүңүз?/Қанча тўладингиз?', qRec: 'Чек, если есть/Чек, бар болсо/Чек, бўлса',
   noWhat: 'Напишите, что купили/Эмне сатып алганыңызды жазыңыз/Нима сотиб олганингизни ёзинг', noSum: 'Напишите, сколько заплатили/Канча төлөгөнүңүздү жазыңыз/Қанча тўлаганингизни ёзинг', noItem: 'Сначала напишите, что нужно купить/Адегенде эмне алуу керегин жазыңыз/Аввал нима олиш кераклигини ёзинг', more1: 'Записать ещё/Дагы жазуу/Яна ёзиш',
   needMore: 'Купить ещё: {n}/Дагы алуу керек: {n}/Яна олиш керак: {n}', allDone: 'Всё купили/Баары алынды/Ҳаммаси олинди', others: 'Доставка и другое/Жеткирүү жана башка/Етказиш ва бошқа', moved: 'Записано/Жазылды/Ёзилди',
@@ -612,7 +617,7 @@ const sample = () => Object.fromEntries(Object.entries(SAMPLE).map(([k, l]) => [
 let role = 'builder', userName = '', registered = false, current = null, langFrom = null;
 let mine = [];                                   // works the builder does; empty = not chosen yet
 const marks = CREW.map(() => null);
-let books = sample(), side = 'site', exp = null, trail = [];   // the account on screen; the entry in the form { cat, sum, note, was (it stood in the shopping list), photo, at }
+let books = sample(), side = 'site', exp = null, trail = [], asking = false;   // `mine` on an entry: the builder paid, the owner has to give it back   // the account on screen; the entry in the form { cat, sum, note, was (it stood in the shopping list), photo, at }
 let said = '', heard = new Map(), typed = new Map(), othOpen = false;   // «Другое»: the text, what it suggests, works already chosen there, field opened
 let rested = false, restTimer, signFor = null;    // the master stopped typing; own work whose logos are open
 let mode = 'reg', picked = new Set();            // works screen: 'reg' | 'mine'
@@ -778,6 +783,7 @@ function drawCrew() {
 }
 const line = (k) => (k === 'brick' ? logo(k) : icon(k));
 const som = (n) => `${num(n)} сом`, total = (l) => l.reduce((a, x) => a + x.sum, 0);
+const owed = () => total(books.site.filter((x) => x.mine));
 const done = () => books.site.filter((x) => !x.todo), todo = () => books.site.filter((x) => x.todo);
 const noteOf = (x) => (x.own ? x.note : pick(x.note));
 function rowOf(x, tag = 'button') {
@@ -786,7 +792,7 @@ function rowOf(x, tag = 'button') {
   b.innerHTML = `${x.todo ? '' : `<u>${line(c[0])}</u>`}<span><b></b><small></small></span>${x.todo ? '' : `<em>${som(x.sum)}</em>`}`;
   // The note is typed by a person, so it goes in as text.
   b.querySelector('b').textContent = noteOf(x) || pick(c[1]);
-  b.querySelector('small').textContent = x.todo ? '' : [t(x.day), x.note && x.cat !== 'mat' && x.cat !== 'other' && pick(c[1]), x.photo && t('withRec')].filter(Boolean).join(', ');
+  b.querySelector('small').textContent = x.todo ? '' : [t(x.day), x.note && x.cat !== 'mat' && x.cat !== 'other' && pick(c[1]), x.mine && t(tag === 'button' ? 'myMoney' : 'hisMoney'), x.photo && t('withRec')].filter(Boolean).join(', ');
   return b;
 }
 function needRow(x) {
@@ -822,6 +828,7 @@ function drawBills() {
   $('totT').textContent = t(my ? 'myTot' : 'boughtAt');
   $('totV').textContent = som(total(books[side]));
   $('totO').hidden = !my;
+  $('oweC').innerHTML = my || !owed() ? '' : `<div class="owe"><small>${t('owe')}</small><b>${som(owed())}</b>${asking ? `<small>${t('sure')}</small>` : ''}<div>${asking ? `<button class="rp" data-gave="yes">${t('yesGave')}</button><button class="no2 rp" data-gave="no">${t('notYet')}</button>` : `<button class="wide rp" data-gave="ask">${t('gave')}</button>`}</div></div>`;
   $('bills').replaceChildren(...(my ? (books.my.length ? books.my.map(tap) : [head(t('noMy'), 'p')]) : doneRows(tap)));
 }
 function addNeed() {
@@ -866,6 +873,8 @@ function drawExpense() {
   $('cats').innerHTML = Object.entries(CATS[side]).filter(([k]) => my || k !== 'mat').map(([k, [ic, name]]) => `<button data-cat="${k}" aria-pressed="${k === exp.cat}"><u>${line(ic)}</u>${pick(name)}</button>`).join('');
   $('expNoteL').textContent = mat ? '' : pick(c[2]);
   $('expNote').placeholder = pick(c[3]);
+  $('whoW').hidden = my;
+  document.querySelectorAll('[data-who]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.who === '1') === !!exp.mine));
   $('recT').textContent = t(exp.photo ? 'recOk' : 'addRec');
   $('recI').innerHTML = exp.photo ? `<img src="${exp.photo}" alt="">` : `<u>${icon('photo')}</u>`;
 }
@@ -876,6 +885,7 @@ function saveExpense() {
   const miss = side === 'site' && x.cat === 'mat' && !x.note ? ['noWhat', 'expNote'] : !x.sum ? ['noSum', 'expSum'] : null;
   if (miss) { say(t(miss[0])); $(miss[1]).focus(); return; }
   x.own = true;
+  asking = false;
   if (at === undefined || was) x.day = 'today';
   if (was) l.splice(at, 1);
   if (at === undefined || was) l.unshift(x); else l[at] = x;
@@ -891,12 +901,14 @@ function openReport() {
 function drawReport() {
   $('repWho').textContent = `${t('master')}: ${userName}`;
   $('repSum').textContent = `${t('boughtAt')}: ${som(total(books.site))}`;
+  $('repOwe').hidden = !owed();
+  $('repOwe').querySelector('b').textContent = som(owed());
   const make = (x) => rowOf(x, 'div'), a = todo();
   $('repL').replaceChildren(...doneRows(make), ...(a.length ? [head(t('toBuy')), ...a.map(make)] : []));
 }
 const reportText = () => {
   const part = (name, l, f) => (l.length ? ['', `${name}:`, ...l.map(f)] : []), paid = (x) => `✓ ${[(x.cat !== 'mat' && x.cat !== 'other' || !x.note) && pick(CATS.site[x.cat][1]), noteOf(x)].filter(Boolean).join(', ')}: ${som(x.sum)}`;
-  return [`main usta. ${t('repFor')}`, t('addr1'), `${t('master')}: ${userName}`, `${t('boughtAt')}: ${som(total(books.site))}`,
+  return [`main usta. ${t('repFor')}`, t('addr1'), `${t('master')}: ${userName}`, `${t('boughtAt')}: ${som(total(books.site))}`, ...(owed() ? [`${t('oweRep')}: ${som(owed())}`] : []),
     ...part(t('bought'), done().filter((x) => x.cat === 'mat'), paid), ...part(t('others'), done().filter((x) => x.cat !== 'mat'), paid), ...part(t('toBuy'), todo(), (x) => `• ${noteOf(x)}`)].join('\n');
 };
 async function sendReport() {
@@ -1015,6 +1027,7 @@ function reset() {
   need.clear();
   marks.fill(null);
   books = sample();
+  asking = false;
   side = 'site';
   $('needI').value = '';
   exp = null;
@@ -1028,7 +1041,7 @@ function go(id) {
   if (id === 'mine') return openWorks('mine');
   if (id === 'report') { side = 'site'; drawBills(); return openReport(); }
   if (id === 'crew') return open('crewScr');
-  if (PLACES[id]) { side = id === 'costs' ? 'my' : 'site'; drawBills(); return open(PLACES[id]); }
+  if (PLACES[id]) { asking = false; side = id === 'costs' ? 'my' : 'site'; drawBills(); return open(PLACES[id]); }
   // From the menu, the language screen returns to where the person was.
   if (id === 'lang') langFrom = current === 'login' ? null : current === 'menu' ? 'home' : current;
   if (id === 'client') { drawClient(); return switchMode('clientScr'); }
@@ -1073,6 +1086,13 @@ document.addEventListener('click', (e) => {
   else if (d.bill) openExpense(d.bill);
   else if (d.side) setSide(d.side);
   else if ('back' in d) back();
+  else if (d.who) { exp.mine = d.who === '1'; drawExpense(); }
+  else if (d.gave) {
+    asking = d.gave === 'ask';
+    const v = som(owed());
+    if (d.gave === 'yes') { books.site.forEach((x) => { x.mine = false; }); say(t('gaveOk', { v })); }
+    drawBills();
+  }
   else if (d.new) openExpense(null, d.new);
   else if (d.rm) { books.site.splice(d.rm, 1); drawBills(); say(t('gone')); }
   else if (b.id === 'homeAdd' || b.id === 'billsAdd') { if (side === 'my') openExpense(); else go('hub'); }
