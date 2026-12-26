@@ -190,7 +190,11 @@ svg.m{fill:currentColor;flex:none;display:block}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}.duo button,.dk{position:relative;overflow:hidden;min-height:54px;border-radius:20px;background:#fff;box-shadow:var(--sd);border:2px solid transparent;font-weight:800;font-size:16.500px;padding:6px 8px;text-align:center}.duo [aria-pressed=true],.dk[aria-pressed=true]{border-color:#1E5BB8;background:#EDF4FF;color:#1747A6}.dk{width:100%;margin-top:9px;min-height:50px;font-size:16px;color:#1747A6;background:none;box-shadow:none;border:2px dashed #8FACD8}.dk[aria-pressed=true]{border-style:solid}
 .gr{background:#E2F5E9;color:#135C38;border-radius:20px;padding:13px 16px;margin-top:9px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}.bl.rt u{background:#DDF3E6;color:#1B7A4B}.bl.rt em{color:#1B7A4B}.owe.hold{background:#DDEBFF}.owe.hold small{color:#23477F!important}.owe.hold b{color:#0F2C5C}.owe.hold button{background:#1E5BB8}.owe.hold .no2{background:#fff;color:#1747A6}
 .all{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:17px 4px 0;padding-top:14px;border-top:2px dashed #A9B8D2;font-weight:700}.all b{font-size:20px;white-space:nowrap}
-#repI{display:block;width:100%;max-width:380px;margin:4px auto 0;filter:drop-shadow(0 12px 14px rgba(23,50,110,.22))}#repPh:empty{display:none}
+#repP{display:grid;gap:14px}#repP img{display:block;width:100%;max-width:380px;margin:4px auto 0;filter:drop-shadow(0 12px 14px rgba(23,50,110,.22))}#repPh:empty{display:none}
+.shot{position:relative;overflow:hidden;display:block;width:100%;height:168px;border-radius:22px;background:#DCE7FA;box-shadow:var(--sd)}.shot img{display:block;width:100%;height:100%;object-fit:cover}.shot span{position:absolute;left:10px;bottom:10px;background:rgba(10,24,60,.82);color:#fff;font-weight:700;font-size:14px;border-radius:12px;padding:6px 11px}.dk{display:grid;place-items:center;cursor:pointer}#recHas input{position:absolute;opacity:0;width:1px;height:1px}
+#phL{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#phL .shot{height:128px}.bl u img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+#look{position:absolute;inset:0;z-index:20;background:#0A1226;display:flex;flex-direction:column}#look div{flex:1;min-height:0;overflow:auto;display:grid;place-items:center}#look img{display:block;max-width:100%;max-height:100%;object-fit:contain}#look div.zoom{display:block}#look div.zoom img{max-width:none;max-height:none;width:230%}#look button{flex:none;text-align:center;display:block;margin:12px 16px calc(16px + env(safe-area-inset-bottom));min-height:58px;border-radius:22px;background:#fff;color:#0F1F3D;font-weight:800;font-size:17px}
+#shr{position:absolute;inset:0;z-index:15;background:rgba(10,20,50,.5);display:flex;align-items:flex-end}#shr>div{width:100%;max-height:100%;overflow:auto;background:#F1F6FF;border-radius:30px 30px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:9px;animation:swu .22s ease-out}@keyframes swu{from{transform:translateY(60px);opacity:0}}#shr h2{font-size:21px;margin:0 4px}#shr p{margin:0 4px 5px;font-size:15px;line-height:1.4;color:#44526C}#shr .ch{min-height:72px}#shr .ch u{width:46px;height:46px;border-radius:15px}#shr .ch u .i{width:24px;height:24px}
 .bl .ok{position:relative;overflow:hidden;flex:none;min-height:46px;padding:0 16px;border-radius:16px;background:#1E5BB8;color:#fff;font-weight:800;font-size:15.500px}.bl .rm{flex:none;width:38px;height:46px;display:grid;place-items:center;color:#66748E;margin-left:-4px}
 .qs{counter-reset:q}.v .qs h2{font-size:18px;margin:17px 4px 9px;display:flex;align-items:center;gap:9px}.qs h2::before{counter-increment:q;content:counter(q);flex:none;width:28px;height:28px;border-radius:50%;background:#1E5BB8;color:#fff;font-size:15px;line-height:28px;text-align:center}.my .qs h2::before{background:#5A3FB0}.v .qs h2:first-child{margin-top:4px}
 @media(max-height:700px){.ch{min-height:84px;padding:10px 12px}.ch u{width:52px;height:52px}.ch b{font-size:17px}.ch small{font-size:13.500px}.ch.see{min-height:66px}.v .big{font-size:20px;margin:2px 4px 9px}.v .qs h2{font-size:16.500px;margin:12px 4px 7px}}
@@ -255,13 +259,13 @@ svg.m{fill:currentColor;flex:none;display:block}
 
 <section class="scr v" id="chekScr" hidden>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 id="chekT"></h1><span class="sq0"></span></div>
-<div class="body" style="padding:0 16px 10px"><div class="nte"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="repNote"></span></div><img id="repI" alt=""><p class="no" id="repPh" style="text-align:center"></p></div>
+<div class="body" style="padding:0 16px 10px"><div class="nte"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="repNote"></span></div><div id="repP"></div><p class="no" id="repPh"></p><div id="phL"></div></div>
 <div class="ftb"><button class="tb rp" id="repSend"><svg class="i" aria-hidden="true"><use href="#x-send"/></svg><span></span></button></div>
 </section>
 
 <section class="scr v" id="actScr" hidden>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="actT"></h1><span class="sq0"></span></div>
-<div class="body" style="padding:0 16px 16px"><div class="tot"><small id="actN"></small><b id="actV"></b><p id="actP" style="margin:3px 0 0;color:#EEF4FF;font-size:15px;line-height:1.35"></p></div><h2 class="big" data-t="qAct" style="margin-top:18px"></h2><div id="actL" style="display:grid;gap:10px"></div></div>
+<div class="body" style="padding:0 16px 16px"><div class="tot"><small id="actN"></small><b id="actV"></b><p id="actP" style="margin:3px 0 0;color:#EEF4FF;font-size:15px;line-height:1.35"></p></div><div id="actF" style="margin-top:10px"></div><h2 class="big" data-t="qAct" style="margin-top:18px"></h2><div id="actL" style="display:grid;gap:10px"></div></div>
 </section>
 
 <section class="scr v" id="retScr" hidden>
@@ -284,9 +288,8 @@ svg.m{fill:currentColor;flex:none;display:block}
 <h2 id="noteH" data-t="qWhat"></h2><label class="fc" id="noteW"><small id="expNoteL"></small><input id="expNote" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
 <div id="byW"><h2 data-t="qBy"></h2><div class="duo" role="group"><button class="rp" data-by="me" data-t="byMe"></button><button class="rp" data-by="host" data-t="byHost"></button></div></div>
 <h2 data-t="qSum"></h2><label class="fc" id="sumW"><span class="amt"><input id="expSum" type="text" inputmode="numeric" autocomplete="off" placeholder="0">сом</span></label>
-<button class="dk rp" id="noP" data-t="noP"></button>
 <div id="whoW"><h2 data-t="qWho"></h2><div class="whose" role="group"><button class="rp" data-who="host"><b data-t="whoHost"></b><small data-t="whoHostP"></small></button><button class="rp" data-who="me"><b data-t="whoMe"></b><small data-t="whoMeP"></small></button><button class="rp" data-who="both"><b data-t="whoBoth"></b><small data-t="whoBothP"></small></button></div><label class="part" id="partW"><small data-t="qPart"></small><span class="amt"><input id="expPart" type="text" inputmode="numeric" autocomplete="off" placeholder="0">сом</span><p id="partP"></p></label></div>
-<h2 data-t="qRec"></h2><label class="fc rec" style="margin-top:0"><b id="recT"></b><span id="recI"></span><input id="recF" type="file" accept="image/*"></label></div></div>
+<h2 data-t="qRec"></h2><label class="fc rec" id="recNo" style="margin-top:0"><b data-t="addRec"></b><u><svg class="i" aria-hidden="true"><use href="#x-photo"/></svg></u><input id="recF" type="file" accept="image/*"></label><div id="recHas"><button class="shot rp" id="recSee"></button><div class="duo"><label class="dk" for="recF" data-t="recNew"></label><button class="dk rp" id="recDel" style="margin-top:9px;background:none;box-shadow:none;border:2px dashed #8FACD8;min-height:50px;font-size:16px" data-t="recOff"></button></div></div></div></div>
 <div class="ftb"><button class="tb rp" id="expSave" data-t="save"></button></div>
 </section>
 
@@ -329,6 +332,10 @@ svg.m{fill:currentColor;flex:none;display:block}
 <div style="position:absolute;bottom:48px;font-size:14px;color:var(--mut);letter-spacing:1px" data-t="from"></div>
 </section>
 
+<div id="look" role="dialog" hidden><div><img alt=""></div><button data-t="close"></button></div>
+<div id="shr" role="dialog" hidden><div><h2 data-t="shrT"></h2><p data-t="shrP"></p>
+<button class="ch rp" data-shr="wa"><u><svg class="i" aria-hidden="true"><use href="#x-send"/></svg></u><span><b>WhatsApp</b></span><svg class="i" aria-hidden="true"><use href="#x-next"/></svg></button><button class="ch rp" data-shr="tg"><u><svg class="i" aria-hidden="true"><use href="#x-send"/></svg></u><span><b>Telegram</b></span><svg class="i" aria-hidden="true"><use href="#x-next"/></svg></button>
+<button class="ch rp" data-shr="save"><u><svg class="i" aria-hidden="true"><use href="#x-photo"/></svg></u><span><b data-t="shrSave"></b></span><svg class="i" aria-hidden="true"><use href="#x-next"/></svg></button><button class="dk rp" data-shr="no" data-t="close"></button></div></div>
 <div id="toast" role="status" style="position:absolute;left:16px;right:16px;bottom:92px;z-index:9;background:#10203F;color:#fff;border-radius:18px;box-shadow:0 14px 28px -12px rgba(10,24,60,.8);padding:15px 18px;font-weight:700;font-size:15px;transform:translateY(200px);visibility:hidden;transition:transform .25s cubic-bezier(.2,0,0,1),visibility .25s"></div>
 </main>
 <button id="again" data-t="restart"></button>
@@ -426,7 +433,7 @@ const TEXT = {
   tomorrow: 'Завтра/Эртең/Эртага', prepay: 'Предоплата/Алдын ала төлөм/Олдиндан тўлов', homes: 'Дома/Үйлөр/Уйлар', crew: 'Ученики/Шакирттер/Шогирдлар', cash: 'Деньги/Акча/Пул',
   everyone: 'Все пришли/Баары келди/Ҳамма келди', payToday: 'Зарплата за сегодня/Бүгүнкү эмгек акы/Бугунги иш ҳақи', ok: 'Готово/Даяр/Тайёр', unm: 'не отмечен/белгилене элек/белгиланмаган',
   ofM: '{n} из {m}/{m} ичинен {n}/{m} тадан {n}', photoL: 'Фото/Сүрөт/Расм', reportL: 'Отчёт/Отчёт/Ҳисобот', toHost: 'Хозяину/Үй ээсине/Уй эгасига', send: 'Отправить/Жөнөтүү/Юбориш', came: 'ученики пришли/шакирт келди/шогирд келди', pupils: '{m} учеников/{m} шакирт/{m} шогирд',
-  newExp: 'Новый расход/Жаңы чыгым/Янги харажат', oneExp: 'Расход/Чыгым/Харажат', howMuch: 'Сколько потратили/Канча жумшадыңыз/Қанча сарфладингиз', onWhat: 'На что/Эмнеге/Нимага', receipt: 'Чек', addRec: 'Добавить фото чека/Чектин сүрөтүн кошуу/Чек расмини қўшиш', recOk: 'Фото добавлено/Сүрөт кошулду/Расм қўшилди', withRec: 'есть чек/чеги бар/чеки бор',
+  newExp: 'Новый расход/Жаңы чыгым/Янги харажат', oneExp: 'Расход/Чыгым/Харажат', howMuch: 'Сколько потратили/Канча жумшадыңыз/Қанча сарфладингиз', onWhat: 'На что/Эмнеге/Нимага', receipt: 'Чек', addRec: 'Добавить фото чека/Чектин сүрөтүн кошуу/Чек расмини қўшиш', withRec: 'есть чек/чеги бар/чеки бор',
   hubT: 'Покупки и расходы/Сатып алуу жана чыгым/Харид ва харажат', hubQ: 'Что вы хотите сделать?/Эмне кылгыңыз келет?/Нима қилмоқчисиз?',
   hNeed: 'Написать, что нужно купить/Эмне алуу керегин жазуу/Нима олиш кераклигини ёзиш', hNeedP: 'Список, чтобы не забыть на базаре/Базарда унутпаш үчүн тизме/Бозорда унутмаслик учун рўйхат',
   hMat: 'Купили материал/Материал сатып алдык/Материал сотиб олдик', hMatP: 'Цемент, кирпич, гвозди/Цемент, кыш, мык/Цемент, ғишт, мих',
@@ -435,14 +442,14 @@ const TEXT = {
   needT: 'Что нужно купить/Эмне алуу керек/Нима олиш керак', needQ: 'Напишите сюда/Бул жерге жазыңыз/Шу ерга ёзинг', needPh: 'Цемент, 20 мешков/Цемент, 20 кап/Цемент, 20 қоп', needAdd: 'Добавить в список/Тизмеге кошуу/Рўйхатга қўшиш', noNeed: 'Список пока пустой/Тизме азырынча бош/Рўйхат ҳозирча бўш', myList: 'Мой список/Менин тизмем/Менинг рўйхатим', gotIt: 'Купили/Алдык/Олдик', paidT: 'Заплатил/Төлөдүм/Тўладим',
   qWho: 'Чьи это деньги?/Бул кимдин акчасы?/Бу кимнинг пули?', whoHost: 'Хозяина/Үй ээсиники/Уй эгасиники', whoHostP: 'Хозяин дал все деньги/Бардык акчаны үй ээси берди/Ҳамма пулни уй эгаси берди', whoMe: 'Мои/Меники/Меники', whoMeP: 'Я купил на свои/Өз акчама алдым/Ўз пулимга олдим', whoBoth: 'Хозяина и мои/Үй ээсиники жана меники/Уй эгасиники ва меники', whoBothP: 'Не хватило, я добавил/Жетпей калды, мен коштум/Етмади, мен қўшдим',
   repTip: 'Нажмите на чек, чтобы посмотреть и отправить/Көрүү жана жөнөтүү үчүн чекти басыңыз/Кўриш ва юбориш учун чекни босинг', notSent: 'Ещё не отправлен/Азырынча жөнөтүлө элек/Ҳали юборилмаган', rowsN: 'записей: {n}/жазуу: {n}/ёзув: {n}',
-  qBy: 'Кто купил?/Ким сатып алды?/Ким сотиб олди?', byMe: 'Я/Мен/Мен', byHost: 'Хозяин сам/Үй ээси өзү/Уй эгаси ўзи', noP: 'Не знаю цену/Баасын билбейм/Нархини билмайман', noPrice: 'цены нет/баасы жок/нархи йўқ', hostBuy: 'хозяин купил сам/үй ээси өзү алды/уй эгаси ўзи олди',
+  qBy: 'Кто купил?/Ким сатып алды?/Ким сотиб олди?', byMe: 'Я/Мен/Мен', byHost: 'Хозяин сам/Үй ээси өзү/Уй эгаси ўзи', hostBuy: 'хозяин купил сам/үй ээси өзү алды/уй эгаси ўзи олди',
   actT: 'Моя запись/Менин жазуум/Менинг ёзувим', qAct: 'Что случилось?/Эмне болду?/Нима бўлди?', aBack: 'Вернули в магазин/Дүкөнгө кайтардык/Дўконга қайтардик', aBackP: 'Не подошло или осталось лишнее/Туура келбеди же ашып калды/Тўғри келмади ёки ортиб қолди', aMore: 'Купили ещё такое же/Дагы ошондой алдык/Яна шундай олдик', aMoreP: 'Не хватило/Жетпей калды/Етмай қолди', aFix: 'Я ошибся, когда писал/Жазганда жаңылдым/Ёзганда адашдим', aFixP: 'Исправить название или сумму/Атын же суммасын оңдоо/Номи ёки суммасини тузатиш', aDel: 'Удалить эту запись/Бул жазууну өчүрүү/Бу ёзувни ўчириш', aDelP: 'Записал по ошибке/Жаңылып жазып алдым/Адашиб ёзибман',
   seenIn: 'Хозяин видел: {c}/Үй ээси көрдү: {c}/Уй эгаси кўрди: {c}', notSeen: 'Хозяин ещё не видел/Үй ээси көрө элек/Уй эгаси ҳали кўрмади',
   qBack: 'Сколько вернули?/Канчасын кайтардыңыз?/Қанчасини қайтардингиз?', bAll: 'Всё/Баарын/Ҳаммасини', bPart: 'Только часть/Бир бөлүгүн/Бир қисмини', retAll: '{w}. Магазин вернул {v}/{w}. Дүкөн {v} кайтарды/{w}. Дўкон {v} қайтарди', qBackW: 'Что вернули?/Эмнени кайтардыңыз?/Нимани қайтардингиз?', qBackS: 'Сколько денег вернул магазин?/Дүкөн канча акча кайтарды?/Дўкон қанча пул қайтарди?', retPh: 'Например: 5 мешков/Мисалы: 5 кап/Масалан: 5 қоп',
   qMon: 'Где сейчас эти деньги?/Бул акча азыр кайда?/Бу пул ҳозир қаерда?', monHost: 'У хозяина/Үй ээсинде/Уй эгасида', monHostP: 'Я ему отдал/Мен ага бердим/Мен унга бердим', monMe: 'У меня/Менде/Менда', monMeP: 'Потрачу на стройку или отдам потом/Курулушка жумшайм же кийин берем/Қурилишга сарфлайман ёки кейин бераман',
   noBackW: 'Напишите, что вернули/Эмнени кайтарганыңызды жазыңыз/Нимани қайтарганингизни ёзинг', noBackS: 'Напишите, сколько денег вернули/Канча акча кайтарылганын жазыңыз/Қанча пул қайтарилганини ёзинг', bigBack: 'Вернуть можно не больше, чем {v}/{v} суммадан ашык кайтарууга болбойт/{v} дан кўп қайтариб бўлмайди', noMon: 'Выберите, где сейчас деньги/Акча азыр кайда экенин тандаңыз/Пул ҳозир қаердалигини танланг', lessBack: 'Из этой покупки уже вернули {v}. Сумма не может быть меньше/Бул сатып алуудан {v} кайтарылган. Сумма андан аз болбойт/Бу хариддан {v} қайтарилган. Сумма ундан кам бўлмайди',
   returned: 'Вернули в магазин/Дүкөнгө кайтарылды/Дўконга қайтарилди', backSum: 'вернули {v}/{v} кайтарылды/{v} қайтарилди', backAll: 'Вернули всё: было {a}, осталось 0/Баары кайтарылды: {a} болчу, 0 калды/Ҳаммаси қайтарилди: {a} эди, 0 қолди', backPart: 'Вернули {w}: было {a}, осталось {b}/{w} кайтарылды: {a} болчу, {b} калды/{w} қайтарилди: {a} эди, {b} қолди', fromChek: 'Покупка из чека № {n}, {d}/Сатып алуу: № {n} чек, {d}/Харид: {n}-чек, {d}', fromSame: 'Покупка из этого же чека/Сатып алуу ушул эле чектен/Харид шу чекнинг ўзидан', monAtHost: 'Деньги у хозяина/Акча үй ээсинде/Пул уй эгасида', monAtMe: 'Деньги у мастера/Акча устада/Пул устада',
-  retOff: 'Возврат отменили/Кайтаруу жокко чыгарылды/Қайтариш бекор қилинди', spentIn: 'Потратили/Жумшалды/Сарфланди', plusBack: 'Вернули/Кайтарылды/Қайтарилди', noPriceWas: 'цены не было, стало {b}/баасы жок болчу, {b} болду/нархи йўқ эди, {b} бўлди',
+  retOff: 'Возврат отменили/Кайтаруу жокко чыгарылды/Қайтариш бекор қилинди', spentIn: 'Потратили/Жумшалды/Сарфланди', plusBack: 'Вернули/Кайтарылды/Қайтарилди', 
   hold: 'У вас деньги хозяина/Сизде үй ээсинин акчасы бар/Сизда уй эгасининг пули бор', holdGive: 'Отдал хозяину/Үй ээсине бердим/Уй эгасига бердим', holdSpend: 'Потратил на стройку/Курулушка жумшадым/Қурилишга сарфладим', holdSure: 'Точно?/Чын элеби?/Аниқми?', yes: 'Да/Ооба/Ҳа', holdOk: 'Записано/Жазылды/Ёзилди',
   qPart: 'Сколько вы добавили своих?/Өзүңүздөн канча коштуңуз?/Ўзингиздан қанча қўшдингиз?', partP: 'Хозяин дал {a}, вы добавили {b}. Он вернёт вам {b}/Үй ээси {a} берди, сиз {b} коштуңуз. Ал сизге {b} кайтарат/Уй эгаси {a} берди, сиз {b} қўшдингиз. У сизга {b} қайтаради', noPart: 'Напишите, сколько добавили своих/Өзүңүздөн канча кошконуңузду жазыңыз/Ўзингиздан қанча қўшганингизни ёзинг', bigPart: 'Своих должно быть меньше, чем заплатили всего/Өзүңүздүкү жалпы суммадан аз болушу керек/Ўзингизники жами суммадан кам бўлиши керак',
   myPart: 'моих {v}/меники {v}/меники {v}', hisPart: 'мастер добавил {v} своих/уста өзүнөн {v} кошту/уста ўзидан {v} қўшди',
@@ -456,7 +463,8 @@ const TEXT = {
   addMy: 'Записать мой расход/Өз чыгымымды жазуу/Ўз харажатимни ёзиш', newMy: 'Мой расход/Өз чыгымым/Ўз харажатим',
   myTot: 'Из моего кармана на этот дом/Бул үйгө өз чөнтөгүмдөн/Бу уйга ўз чўнтагимдан', only: 'Видите только вы/Муну сиз гана көрөсүз/Буни фақат сиз кўрасиз', last: 'Последние/Акыркылар/Охиргилар', allOf: 'Все/Баары/Ҳаммаси', hidden: 'Хозяин этого не увидит/Муну үй ээси көрбөйт/Буни уй эгаси кўрмайди',
   noBuys: 'Пока ничего не купили/Азырынча эч нерсе алынган жок/Ҳозирча ҳеч нарса олинмади', noMy: 'Расходов пока нет/Азырынча чыгым жок/Ҳозирча харажат йўқ',
-  repNote: 'Хозяин видит эту картинку. Ваших расходов здесь нет/Үй ээси ушул сүрөттү алат. Өз чыгымыңыз бул жерде жок/Уй эгаси шу расмни олади. Ўз харажатингиз бу ерда йўқ', repPh: 'Вместе с ней уйдут фото чеков: {n}/Аны менен кошо чектердин сүрөтү кетет: {n}/У билан бирга чек расмлари юборилади: {n}', gotPic: 'Отчёт сохранён картинкой/Отчёт сүрөт болуп сакталды/Ҳисобот расм бўлиб сақланди', repFor: 'Отчёт для хозяина/Үй ээси үчүн отчёт/Уй эгаси учун ҳисобот', master: 'Мастер/Уста/Уста', sendHost: 'Отправить хозяину/Үй ээсине жөнөтүү/Уй эгасига юбориш', boughtOk: 'Записано/Жазылды/Ёзилди', gone: 'Запись удалена/Жазуу өчүрүлдү/Ёзув ўчирилди',
+  seePh: 'Фото чека/Чектин сүрөтү/Чек расми', recNew: 'Заменить/Алмаштыруу/Алмаштириш', recOff: 'Убрать/Алып салуу/Олиб ташлаш', close: 'Закрыть/Жабуу/Ёпиш', sheetN: 'Лист {a} из {b}/{b} барактын {a}-барагы/{b} варақдан {a}-варақ', goesOn: 'Продолжение на листе {n}/Уландысы {n}-баракта/Давоми {n}-варақда', shrT: 'Куда отправить?/Кайда жөнөтөбүз?/Қаерга юборамиз?', shrP: 'На телефоне откроется список всех приложений. Здесь выберите сами/Телефондо бардык колдонмолордун тизмеси ачылат. Бул жерде өзүңүз тандаңыз/Телефонда барча иловалар рўйхати очилади. Бу ерда ўзингиз танланг', shrSave: 'Сохранить картинку/Сүрөттү сактоо/Расмни сақлаш',
+  repNote: 'Хозяин видит эту картинку. Ваших расходов здесь нет/Үй ээси ушул сүрөттү алат. Өз чыгымыңыз бул жерде жок/Уй эгаси шу расмни олади. Ўз харажатингиз бу ерда йўқ', repPh: 'Вместе с ней уйдут фото чеков: {n}/Аны менен кошо чектердин сүрөтү кетет: {n}/У билан бирга чек расмлари юборилади: {n}', gotPic: 'Картинка сохранена. Прикрепите её в чате/Сүрөт сакталды. Аны чатка тиркеңиз/Расм сақланди. Уни чатга бириктиринг', repFor: 'Отчёт для хозяина/Үй ээси үчүн отчёт/Уй эгаси учун ҳисобот', master: 'Мастер/Уста/Уста', sendHost: 'Отправить хозяину/Үй ээсине жөнөтүү/Уй эгасига юбориш', boughtOk: 'Записано/Жазылды/Ёзилди', gone: 'Запись удалена/Жазуу өчүрүлдү/Ёзув ўчирилди',
   save: 'Сохранить/Сактоо/Сақлаш', saved: 'Расход записан/Чыгым жазылды/Харажат ёзилди', erased: 'Расход удалён/Чыгым өчүрүлдү/Харажат ўчирилди', del: 'Удалить/Өчүрүү/Ўчириш', given: 'Дал хозяин/Ээси берди/Эгаси берди', yesterday: 'Вчера/Кечээ/Кеча', adv: 'Аванс', photoN: '8 фото/8 сүрөт/8 расм', myPage: 'Моя страница/Менин барагым/Менинг саҳифам',
   main: 'Главный экран/Башкы бет/Бош саҳифа', myHomes: 'Мои дома/Менин үйлөрүм/Уйларим', plan: 'План работ/Иш планы/Иш режаси', bookings: 'Брони и предоплаты/Брондор жана алдын ала төлөм/Бронь ва олдиндан тўлов',
   wages: 'Зарплата и авансы/Эмгек акы жана аванс/Иш ҳақи ва аванс', bills: 'Расходы и чеки/Чыгымдар жана чектер/Харажатлар ва чеклар', calc: 'Расчёт материалов/Материалдарды эсептөө/Материаллар ҳисоби', photos: 'Фото работ/Иштердин сүрөттөрү/Ишлар расмлари',
@@ -660,7 +668,7 @@ let lastId = 0;
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(14, 30); return d; };
 function firstChek() {
   const rows = books.site.filter((x) => x.sent).map((x) => ({ ...x }));
-  return { no: 1, date: daysAgo(1), rows, fixes: [], before: 0, owe: 0, held: 0, need: books.site.filter((x) => x.todo).map((x) => ({ ...x })) };
+  return { no: 1, date: daysAgo(1), rows, fixes: [], before: 0, owe: 0, held: 0 };
 }
 const sample = () => Object.fromEntries(Object.entries(SAMPLE).map(([k, l]) => [k, l.map(([cat, sum, note, todo, fresh]) => ({ id: ++lastId, cat, sum, note, todo: !!todo, day: fresh ? 'today' : 'yesterday', ...(k === 'site' && !todo && !fresh && { sent: sum, no: 1, seen: daysAgo(1) }) }))]));
 
@@ -842,7 +850,7 @@ const som = (n) => `${num(n)} сом`, total = (l) => l.reduce((a, x) => a + x.s
 const due = (x) => Math.max(0, (x.mine || 0) - (x.cov || 0) - (x.paid || 0));
 const owed = () => books.site.reduce((a, x) => a + due(x), 0), held = () => books.site.reduce((a, x) => a + (x.hold || 0), 0);
 const backOf = (x) => -books.site.filter((k) => k.ret?.id === x.id).reduce((a, k) => a + k.sum, 0);
-const money = (x) => (x.by === 'host' && !x.sum ? t('noPrice') : som(x.sum).replace(/^-/, '−'));
+const money = (x) => som(x.sum).replace(/^-/, '−');
 const done = () => books.site.filter((x) => !x.todo), todo = () => books.site.filter((x) => x.todo);
 const noteOf = (x) => (x.own ? x.note : pick(x.note));
 function rowOf(x, tag = 'button') {
@@ -850,6 +858,7 @@ function rowOf(x, tag = 'button') {
   b.className = `bl${tag === 'button' ? ' rp' : ''}${x.todo ? ' do' : ''}`;
   b.innerHTML = `${x.todo ? '' : `<u>${line(c[0])}</u>`}<span><b></b><small></small></span>${x.todo ? '' : `<em>${money(x)}</em>`}`;
   // The note is typed by a person, so it goes in as text.
+  if (x.photo) b.querySelector('u').innerHTML = `<img src="${x.photo}" alt="">`;
   if (x.ret) { b.classList.add('rt'); b.querySelector('u').innerHTML = icon('undo'); }
   b.querySelector('b').textContent = x.ret ? billName(x) : noteOf(x) || pick(c[1]);
   b.querySelector('small').textContent = x.todo ? '' : [t(x.day), x.note && x.cat !== 'mat' && x.cat !== 'other' && pick(c[1]), x.ret && !x.ret.all && x.ret.part, x.by === 'host' && t('hostBuy'), x.mine && (x.mine < x.sum ? t('myPart', { v: som(x.mine) }) : t('myMoney')), !x.ret && books.site.includes(x) && backOf(x) && t('backSum', { v: som(backOf(x)) }), x.photo && t('withRec')].filter(Boolean).join(', ');
@@ -921,12 +930,20 @@ function openExpense(ref, cat, note) {
   $('expSum').value = exp.sum ? num(exp.sum) : '';
   $('expNote').value = exp.note;
   exp.by ??= 'me';
-  exp.noP = exp.by === 'host' && !exp.sum && at !== undefined && !exp.was;
   exp.who = !exp.mine ? 'host' : exp.mine < exp.sum ? 'both' : 'me';
   $('expPart').value = exp.who === 'both' ? num(exp.mine) : '';
   $('recF').value = '';
   drawExpense();
   open('expScr');
+}
+const shotIn = (b, src) => { b.dataset.see = src; b.innerHTML = `<img src="${src}" alt=""><span>${t('seePh')}</span>`; };
+const shotOf = (src) => { const b = document.createElement('button'); b.className = 'shot rp'; shotIn(b, src); return b; };
+function look(src) {
+  const box = $('look').firstElementChild;
+  box.className = '';
+  box.firstElementChild.src = src;
+  $('look').hidden = false;
+  $('look').querySelector('button').focus();
 }
 function drawExpense() {
   if (!exp) return;
@@ -945,14 +962,12 @@ function drawExpense() {
   const host = mat && exp.by === 'host';
   $('byW').hidden = !mat;
   document.querySelectorAll('[data-by]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.by === exp.by));
-  $('noP').hidden = !host;
-  $('noP').setAttribute('aria-pressed', !!exp.noP);
-  $('sumW').hidden = host && exp.noP;
   $('whoW').hidden = my || host;
   document.querySelectorAll('[data-who]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === exp.who));
   drawPart();
-  $('recT').textContent = t(exp.photo ? 'recOk' : 'addRec');
-  $('recI').innerHTML = exp.photo ? `<img src="${exp.photo}" alt="">` : `<u>${icon('photo')}</u>`;
+  $('recNo').hidden = !!exp.photo;
+  $('recHas').hidden = !exp.photo;
+  if (exp.photo) shotIn($('recSee'), exp.photo);
 }
 const partOf = () => Number($('expPart').value.replace(/\D/g, ''));
 function drawPart() {
@@ -961,12 +976,11 @@ function drawPart() {
   $('partP').textContent = p && p < exp.sum ? t('partP', { a: som(exp.sum - p), b: som(p) }) : '';
 }
 function saveExpense() {
-  const { at, was, noP, who: whose, ...x } = exp, l = books[side], part = partOf(), host = side === 'site' && x.cat === 'mat' && x.by === 'host', who = host ? 'host' : whose, back1 = side === 'site' && x.id ? backOf(x) : 0;
-  if (host && noP) x.sum = 0;
+  const { at, was, who: whose, ...x } = exp, l = books[side], part = partOf(), host = side === 'site' && x.cat === 'mat' && x.by === 'host', who = host ? 'host' : whose, back1 = side === 'site' && x.id ? backOf(x) : 0;
   if (!host) delete x.by;
   x.note = $('expNote').value.trim();
   // The button always answers: it says what is still missing.
-  const miss = side === 'site' && x.cat === 'mat' && !x.note ? ['noWhat', 'expNote'] : !x.sum && !(host && noP) ? ['noSum', 'expSum'] : x.sum < back1 ? ['lessBack', 'expSum'] : side === 'site' && who === 'both' && !part ? ['noPart', 'expPart'] : side === 'site' && who === 'both' && part >= x.sum ? ['bigPart', 'expPart'] : null;
+  const miss = side === 'site' && x.cat === 'mat' && !x.note ? ['noWhat', 'expNote'] : !x.sum ? ['noSum', 'expSum'] : x.sum < back1 ? ['lessBack', 'expSum'] : side === 'site' && who === 'both' && !part ? ['noPart', 'expPart'] : side === 'site' && who === 'both' && part >= x.sum ? ['bigPart', 'expPart'] : null;
   if (miss) { say(t(miss[0], { v: som(back1) })); $(miss[1]).focus(); return; }
   x.mine = side === 'my' || who === 'host' ? 0 : who === 'me' ? x.sum : part;
   x.own = true;
@@ -1000,6 +1014,7 @@ function drawAct() {
   $('actN').textContent = [x.ret ? t('returned') : '', billName(x), t(x.day)].filter(Boolean).join(', ');
   $('actV').textContent = money(x);
   $('actP').textContent = [...(x.ret ? retLines(x) : backOf(x) ? [t('backSum', { v: som(backOf(x)) })] : []), x.sent === undefined ? t('notSeen') : t('seenIn', { c: `${t('chekN', { n: x.no })}, ${whenText(x.seen)}` })].join('. ');
+  $('actF').replaceChildren(...(x.photo ? [shotOf(x.photo)] : []));
   const way = (k, ic, a, b) => `<button class="ch rp" data-way="${k}"><u>${icon(ic)}</u><span><b>${t(a)}</b><small>${t(b)}</small></span>${icon('next')}</button>`;
   $('actL').innerHTML = x.ret ? way('del', 'bin', 'aDel', 'aDelP') : (x.sum > backOf(x) ? way('back', 'undo', 'aBack', 'aBackP') : '') + way('more', 'plus', 'aMore', 'aMoreP') + way('fix', 'pen', 'aFix', 'aFixP');
 }
@@ -1043,7 +1058,7 @@ const chekParts = (c) => {
 };
 const chekSum = (c) => total(c.rows) + c.fixes.reduce((a, f) => a + (f.now ?? 0) - f.was, 0);
 const nextChek = () => {
-  const c = { no: cheks.length + 1, date: new Date(), rows: newRows().map((x) => ({ ...x })), fixes: fixRows(), owe: owed(), held: held(), need: todo().map((x) => ({ ...x })) };
+  const c = { no: cheks.length + 1, date: new Date(), rows: newRows().map((x) => ({ ...x })).reverse(), fixes: fixRows(), owe: owed(), held: held() };
   c.before = total(books.site) - chekSum(c);
   return c;
 };
@@ -1052,7 +1067,7 @@ const whenText = (d) => `${dayText(d)}, ${String(d.getHours()).padStart(2, '0')}
 const retLines = ({ ret: k }) => [k.all ? t('backAll', { a: num(k.was) }) : t('backPart', { w: k.part, a: num(k.was), b: num(k.left) }), k.no ? t('fromChek', { n: k.no, d: whenText(k.date) }) : t('fromSame'), t(k.at === 'me' ? 'monAtMe' : 'monAtHost')];
 const paidBy = (x) => (x.by === 'host' ? t('hostBuy') : !x.mine ? '' : x.mine < x.sum ? t('hisPart', { v: som(x.mine) }) : t('hisMoney'));
 const signed = (n) => (n < 0 ? `−${num(-n)}` : num(n));
-const fixText = (f) => (f.now === null && f.x.ret ? t('retOff') : f.now === null ? t('takenOff', { a: signed(f.was) }) : !f.was ? t('noPriceWas', { b: num(f.now) }) : t('wasNow', { a: num(f.was), b: num(f.now) }));
+const fixText = (f) => (f.now === null && f.x.ret ? t('retOff') : f.now === null ? t('takenOff', { a: signed(f.was) }) : t('wasNow', { a: num(f.was), b: num(f.now) }));
 function openReport() {
   drawReport();
   open('repScr');
@@ -1077,62 +1092,95 @@ const chekText = (c) => {
   const buys = c.rows.filter((x) => !x.ret), rets = c.rows.filter((x) => x.ret);
   return [`main usta. ${t('chekN', { n: c.no })}`, t('addr1'), `${t('master')}: ${userName}`, whenText(c.date),
     ...part(t('newBuys'), buys, (x) => [`✓ ${billName(x)}: ${money(x)}`, paidBy(x)].filter(Boolean).join(', ')), ...part(t('returned'), rets, (x) => `${billName(x)}: ${money(x)}. ${retLines(x).join('. ')}`), ...part(t('fixed'), c.fixes, (f) => `${billName(f.x)}: ${fixText(f)}`),
-    '', ...chekParts(c).map((v) => v.join(': ')), `${t('allSite')}: ${som(c.before + chekSum(c))}`, ...(c.owe ? [`${t('oweRep')}: ${som(c.owe)}`] : []), ...(c.held ? [`${t('monAtMe')}: ${som(c.held)}`] : []), ...part(t('toBuy'), c.need, (x) => `• ${noteOf(x)}`)].join('\n');
+    '', ...chekParts(c).map((v) => v.join(': ')), `${t('allSite')}: ${som(c.before + chekSum(c))}`, ...(c.owe ? [`${t('oweRep')}: ${som(c.owe)}`] : []), ...(c.held ? [`${t('monAtMe')}: ${som(c.held)}`] : [])].join('\n');
 };
 // The owner gets a picture that looks like a shop receipt, with only what he has not seen yet. The builder sees exactly what is sent.
-let sheet = null, sheetNo = 0;
+let sheet = null, sheetNo = 0, pages = 1;   // pictures ready to send, the sheets of the receipt first
 async function drawChek() {
   const no = ++sheetNo, ch = chek, shots0 = ch.rows.filter((x) => x.photo);
   $('chekT').textContent = t('chekN', { n: ch.no });
   $('repSend').querySelector('span').textContent = t(ch.no > cheks.length ? 'sendHost' : 'sendAgain');
   sheet = null;
-  $('repI').alt = chekText(ch);
   $('repPh').textContent = shots0.length ? t('repPh', { n: shots0.length }) : '';
+  $('phL').replaceChildren(...shots0.map((x) => shotOf(x.photo)));
   const face = (w, px) => `${w} ${px}px Manrope, system-ui, sans-serif`;
   await Promise.all([500, 700, 800].map((w) => document.fonts.load(face(w, 16), 'Аңқ 1').catch(() => {})));
   const mark = new Image();
   mark.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 100 100"><defs>${['arc', 'ham'].map((k) => new XMLSerializer().serializeToString($(k))).join('')}</defs>${$('logo').innerHTML}</svg>`)}`;
   await mark.decode().catch(() => {});
   if (no !== sheetNo) return;
-  const W = 380, L = 26, R = W - 26, INK = '#0F1F3D', SOFT = '#4E5D78', c = document.createElement('canvas'), g = c.getContext('2d');
-  let retTop = 0, retEnd = 0;
-  // Every step is measured first and painted second, because the height depends on how long the names are.
-  function lay(paint) {
-    let y = 30;
-    const text = (v, x, w, px, color, align = 'left') => { if (!paint) return; g.font = face(w, px); g.fillStyle = color; g.textAlign = align; g.fillText(v, x, y); };
-    const wrap = (v, w, px, max) => {
-      g.font = face(w, px);
-      const out = [''];
-      for (let word of v.split(' ')) {
-        while (g.measureText(word).width > max) { let n = word.length; while (g.measureText(word.slice(0, n)).width > max) n--; if (out.at(-1)) out.push(''); out[out.length - 1] = word.slice(0, n); word = word.slice(n); }
-        const next = out.at(-1) ? `${out.at(-1)} ${word}` : word;
-        if (g.measureText(next).width > max) out.push(word); else out[out.length - 1] = next;
-      }
-      return out;
-    };
-    const rule = () => { y += 6; if (paint) { g.strokeStyle = '#9FB0CC'; g.lineWidth = 2; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); } y += 30; };
-    const pair = (a, b, px = 16, w = 500, color = INK) => {
-      g.font = face(800, px);
-      const room = R - L - g.measureText(b).width - 14, lines = wrap(a, w, px, room);
-      text(b, R, 800, px, color, 'right');
-      lines.forEach((v, i) => { if (i) y += px + 5; text(v, L, w, px, color); });
-      y += px + 11;
-    };
-    const title = (v) => { text(v, L, 800, 15.5, SOFT); y += 27; };
-    const group = (name, l) => { if (!l.length) return; title(name); l.forEach((x) => { pair(billName(x), x.by === 'host' && !x.sum ? t('noPrice') : num(x.sum)); if (paidBy(x)) { y -= 7; text(paidBy(x), L, 700, 13.5, x.by === 'host' ? SOFT : '#7A5700'); y += 24; } }); y += 4; };
-    const mark2 = (name, v, bg, color) => {
-      const top = y - 17;
-      g.font = face(800, 17);
-      const n = wrap(name, 800, 17, R - L - g.measureText(v).width - 14).length;
-      if (paint) { g.fillStyle = bg; g.beginPath(); g.roundRect(L - 11, top, R - L + 22, 22 * n + 18, 13); g.fill(); }
-      y += 8;
-      pair(name, v, 17, 800, color);
-      y += 8;
-    };
+  const W = 380, L = 26, R = W - 26, INK = '#0F1F3D', SOFT = '#4E5D78', GREEN = '#135C38', PAD = 14, K = 3;
+  // A sheet much taller than wide is squeezed by messengers until it can't be read, so a long receipt goes on several sheets.
+  const ROOM = 640;
+  let g = document.createElement('canvas').getContext('2d'), y = 0, paint = false;
+  const text = (v, x, w, px, color, align = 'left') => { if (!paint) return; g.font = face(w, px); g.fillStyle = color; g.textAlign = align; g.fillText(v, x, y); };
+  const wrap = (v, w, px, max) => {
+    g.font = face(w, px);
+    const out = [''];
+    for (let word of v.split(' ')) {
+      while (g.measureText(word).width > max) { let n = word.length; while (g.measureText(word.slice(0, n)).width > max) n--; if (out.at(-1)) out.push(''); out[out.length - 1] = word.slice(0, n); word = word.slice(n); }
+      const next = out.at(-1) ? `${out.at(-1)} ${word}` : word;
+      if (g.measureText(next).width > max) out.push(word); else out[out.length - 1] = next;
+    }
+    return out;
+  };
+  const lines = (v, w, px, step, color) => wrap(v, w, px, R - L).forEach((k) => { text(k, L, w, px, color); y += step; });
+  const mid = (v, w, px, step, color) => wrap(v, w, px, R - L).forEach((k) => { text(k, W / 2, w, px, color, 'center'); y += step; });
+  const rule = () => { y += 6; if (paint) { g.strokeStyle = '#9FB0CC'; g.lineWidth = 2; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); } y += 30; };
+  const pair = (a, b, px = 16, w = 500, color = INK) => {
+    g.font = face(800, px);
+    const room = R - L - g.measureText(b).width - 14, l = wrap(a, w, px, room);
+    text(b, R, 800, px, color, 'right');
+    l.forEach((v, n) => { if (n) y += px + 5; text(v, L, w, px, color); });
+    y += px + 11;
+  };
+  const badge = (name, v, bg, color) => {
+    g.font = face(800, 17);
+    const n = wrap(name, 800, 17, R - L - g.measureText(v).width - 14).length;
+    if (paint) { g.fillStyle = bg; g.beginPath(); g.roundRect(L - 11, y - 17, R - L + 22, 22 * n + 18, 13); g.fill(); }
+    y += 8;
+    pair(name, v, 17, 800, color);
+    y += 8;
+  };
+  const tall = (f) => { const was = [y, paint]; y = 0; paint = false; f(); const h = y; [y, paint] = was; return h; };
+  const green = (f, first, last) => () => {
+    if (paint) { g.fillStyle = '#E2F5E9'; g.beginPath(); g.roundRect(L - 11, y - 19, R - L + 22, tall(f) + (last ? 0 : 1), [first ? 14 : 0, first ? 14 : 0, last ? 14 : 0, last ? 14 : 0]); g.fill(); }
+    f();
+  };
+  const item = (x) => () => { pair(billName(x), num(x.sum)); if (paidBy(x)) { y -= 7; lines(paidBy(x), 700, 13.5, 20, x.by === 'host' ? SOFT : '#7A5700'); y += 4; } };
+  const back2 = (x) => () => { pair(billName(x), signed(x.sum), 16, 700); y -= 6; retLines(x).forEach((v) => lines(v, 500, 14, 20, '#24573D')); y += 9; };
+  const fixed = (f) => () => { pair(billName(f.x), signed((f.now ?? 0) - f.was)); y -= 7; lines(fixText(f), 700, 13.5, 20, SOFT); y += 4; };
+  const parts = [
+    { name: t('newBuys'), list: ch.rows.filter((x) => !x.ret).map(item) },
+    { name: t('returned'), list: ch.rows.filter((x) => x.ret).map(back2), green: true },
+    { name: t('fixed'), list: ch.fixes.map(fixed) },
+  ].flatMap((p) => p.list.map((f, n) => ({ p, f, last: n === p.list.length - 1 })));
+  const sums = () => {
+    y -= 10;
+    rule();
+    chekParts(ch).forEach(([a, b]) => pair(a, b, 16, 500, a === t('plusBack') ? GREEN : INK));
+    y += 3;
+    pair(t('allSite'), som(ch.before + chekSum(ch)), 19, 800);
+    if (ch.owe) badge(t('oweRep'), som(ch.owe), '#FFEFC2', '#4A3500');
+    if (ch.held) badge(t('monAtMe'), som(ch.held), '#DDEBFF', '#123A7A');
+  };
+  // Fill sheet after sheet; a section title is repeated where a section goes on.
+  const sheets = [[]];
+  let used = 0;
+  const end = tall(sums);
+  parts.forEach((b, n) => {
+    const h = tall(b.f), title = (top) => (top || parts[n - 1]?.p !== b.p ? 36 : 0), rest = n === parts.length - 1 ? end : 0;
+    if (sheets.at(-1).length && used + title(false) + h + rest > ROOM) { sheets.push([]); used = 0; }
+    used += title(!sheets.at(-1).length) + h;
+    sheets.at(-1).push(b);
+  });
+  const many = sheets.length > 1;
+  const page = (list, n) => () => {
+    y = 30;
     g.font = face(800, 22);
     const m = g.measureText('main ').width;
     g.font = face(500, 22);
-    const all = 34 + 9 + m + g.measureText('usta').width, x0 = (W - all) / 2;
+    const x0 = (W - 43 - m - g.measureText('usta').width) / 2;
     if (paint) g.drawImage(mark, x0, y - 7, 34, 34);
     y += 18;
     text('main', x0 + 43, 800, 22, INK);
@@ -1140,98 +1188,92 @@ async function drawChek() {
     y += 36;
     text(t('chekN', { n: ch.no }), W / 2, 800, 25, '#1747A6', 'center');
     y += 28;
-    wrap(t('addr1'), 700, 17, R - L).forEach((v) => { text(v, W / 2, 700, 17, INK, 'center'); y += 22; });
-    wrap(`${t('master')}: ${userName}`, 500, 15.5, R - L).forEach((v) => { text(v, W / 2, 500, 15.5, SOFT, 'center'); y += 22; });
+    if (many) { y -= 3; mid(t('sheetN', { a: n + 1, b: sheets.length }), 700, 15.5, 25, '#1747A6'); }
+    mid(t('addr1'), 700, 17, 22, INK);
+    mid(`${t('master')}: ${userName}`, 500, 15.5, 22, SOFT);
     text(whenText(ch.date), W / 2, 500, 15.5, SOFT, 'center');
     y += 10;
     rule();
-    group(t('newBuys'), ch.rows.filter((x) => !x.ret));
-    const rets = ch.rows.filter((x) => x.ret);
-    if (rets.length) {
-      if (paint) { g.fillStyle = '#E2F5E9'; g.beginPath(); g.roundRect(L - 11, retTop, R - L + 22, retEnd - retTop, 14); g.fill(); }
-      retTop = y - 17;
-      y += 5;
-      text(t('returned'), L, 800, 15.5, '#135C38');
-      y += 27;
-      rets.forEach((x) => {
-        pair(billName(x), signed(x.sum), 16, 700);
-        y -= 6;
-        retLines(x).forEach((v) => wrap(v, 500, 14, R - L).forEach((k) => { text(k, L, 500, 14, '#24573D'); y += 20; }));
-        y += 9;
-      });
-      y -= 9;
-      retEnd = y - 8;
-      y += 22;
-    }
-    if (ch.fixes.length) {
-      title(t('fixed'));
-      ch.fixes.forEach((f) => { pair(billName(f.x), signed((f.now ?? 0) - f.was)); y -= 7; text(fixText(f), L, 700, 13.5, SOFT); y += 24; });
-      y += 4;
-    }
-    y -= 14;
-    rule();
-    chekParts(ch).forEach(([a, b]) => pair(a, b, 16, 500, a === t('plusBack') ? '#135C38' : INK));
-    y += 3;
-    pair(t('allSite'), som(ch.before + chekSum(ch)), 19, 800);
-    if (ch.owe) mark2(t('oweRep'), som(ch.owe), '#FFEFC2', '#4A3500');
-    if (ch.held) mark2(t('monAtMe'), som(ch.held), '#DDEBFF', '#123A7A');
-    if (ch.need.length) {
-      y -= 12;
-      rule();
-      title(t('toBuy'));
-      ch.need.forEach((x) => { wrap(`•  ${noteOf(x)}`, 500, 16, R - L).forEach((v) => { text(v, L, 500, 16, INK); y += 23; }); y += 4; });
-    }
-    return y + 10;
+    list.forEach((b, k) => {
+      const first = !k || list[k - 1].p !== b.p, last = b.last || k === list.length - 1;
+      if (first) {
+        if (k) y += 9;
+        const name = () => { text(b.p.name, L, 800, 15.5, b.p.green ? GREEN : SOFT); y += 27; };
+        if (b.p.green) green(name, true, false)(); else name();
+      }
+      if (b.p.green) { green(b.f, false, last)(); if (last) y += 7; } else b.f();
+    });
+    if (n === sheets.length - 1) sums(); else { y += 2; mid(t('goesOn', { n: n + 2 }), 700, 15, 22, '#1747A6'); }
+    y += 10;
+  };
+  const files = [];
+  for (const [n, list] of sheets.entries()) {
+    const draw = page(list, n), H = tall(draw), c = document.createElement('canvas');
+    c.width = (W + PAD * 2) * K;
+    c.height = Math.ceil((H + PAD * 2) * K);
+    g = c.getContext('2d');
+    g.scale(K, K);
+    g.fillStyle = '#DCE7FA';
+    g.fillRect(0, 0, W + PAD * 2, H + PAD * 2);
+    g.translate(PAD, PAD);
+    // Paper with a torn lower edge.
+    g.fillStyle = '#fff';
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(W, 0);
+    g.lineTo(W, H);
+    for (let i = 0; i < 20; i++) { g.lineTo(W - (i + .5) * W / 20, H - 9); g.lineTo(W - (i + 1) * W / 20, H); }
+    g.fill();
+    paint = true;
+    draw();
+    paint = false;
+    const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
+    files.push(new File([blob], many ? `chek-${ch.no}-${n + 1}.png` : `chek-${ch.no}.png`, { type: 'image/png' }));
   }
-  const H = lay(false), P = 14, K = 3;
-  c.width = (W + P * 2) * K;
-  c.height = (H + P * 2) * K;
-  g.scale(K, K);
-  g.fillStyle = '#DCE7FA';
-  g.fillRect(0, 0, W + P * 2, H + P * 2);
-  g.translate(P, P);
-  // Paper with a torn lower edge.
-  g.fillStyle = '#fff';
-  g.beginPath();
-  g.moveTo(0, 0);
-  g.lineTo(W, 0);
-  g.lineTo(W, H);
-  for (let i = 0; i < 20; i++) { g.lineTo(W - (i + .5) * W / 20, H - 9); g.lineTo(W - (i + 1) * W / 20, H); }
-  g.fill();
-  g.textBaseline = 'alphabetic';
-  lay(true);
-  const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
   // Photos are fetched now: sharing has to start right on the tap.
-  const shots = await Promise.all(shots0.map(async (x, i) => { const b = await (await fetch(x.photo)).blob(); return new File([b], `foto-${i + 1}.${b.type.split('/')[1] || 'jpg'}`, { type: b.type }); }));
+  const shots = await Promise.all(shots0.map(async (x, n) => { const b = await (await fetch(x.photo)).blob(); return new File([b], `foto-${n + 1}.${b.type.split('/')[1] || 'jpg'}`, { type: b.type }); }));
   if (no !== sheetNo) return;
-  sheet = [new File([blob], `chek-${ch.no}.png`, { type: 'image/png' }), ...shots];
-  URL.revokeObjectURL($('repI').src);
-  $('repI').src = URL.createObjectURL(blob);
+  $('repP').querySelectorAll('img').forEach((m) => URL.revokeObjectURL(m.src));
+  $('repP').replaceChildren(...files.map((f, n) => { const m = new Image(); m.src = URL.createObjectURL(f); m.alt = n ? t('sheetN', { a: n + 1, b: files.length }) : chekText(ch); return m; }));
+  sheet = [...files, ...shots];
+  pages = files.length;
 }
 async function sendReport() {
   if (!sheet) return;
-  let ok = false;
-  for (const data of [{ files: sheet }, { files: sheet.slice(0, 1) }]) {
-    if (ok || !navigator.canShare?.(data)) continue;
-    try { await navigator.share(data); ok = true; } catch (e) { if (e.name === 'AbortError') return; }
+  for (const data of [{ files: sheet }, { files: sheet.slice(0, pages) }]) {
+    if (!navigator.canShare?.(data)) continue;
+    // The phone's own list opens: WhatsApp, Telegram and everything else that takes pictures.
+    try { await navigator.share(data); markSent('sentOk'); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  if (!ok) {
-    // No sharing here (a computer): the picture is saved instead.
+  $('shr').hidden = false;
+  $('shr').querySelector('button').focus();
+}
+// Where the device has no such list (most computers), the pictures are saved and the chosen messenger opens beside.
+function shareBy(k) {
+  $('shr').hidden = true;
+  if (k === 'no' || !sheet) return;
+  const url = { wa: 'https://web.whatsapp.com/', tg: 'https://web.telegram.org/' }[k];
+  if (url) window.open(url, '_blank', 'noopener');
+  sheet.forEach((f, n) => setTimeout(() => {
     const a = document.createElement('a');
-    a.href = $('repI').src;
-    a.download = `chek-${chek.no}.png`;
+    a.href = URL.createObjectURL(f);
+    a.download = f.name;
     a.click();
-  }
-  const again = chek.no <= cheks.length;
-  if (!again) {
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }, n * 350));
+  markSent('gotPic');
+}
+function markSent(word) {
+  const { no } = chek;
+  if (no > cheks.length) {
     cheks.push(chek);
-    books.site.forEach((x) => { if (!x.todo) { x.sent = x.sum; x.no ??= chek.no; x.seen ??= chek.date; } });
+    books.site.forEach((x) => { if (!x.todo) { x.sent = x.sum; x.no ??= no; x.seen ??= chek.date; } });
     gone = [];
     drawBills();
     drawReport();
     back();
   }
-  say(t(ok ? 'sentOk' : 'gotPic', { n: chek.no }));
+  say(t(word, { n: no }));
 }
 function drawClient() {
   $('hello').textContent = t('hello', { n: userName });
@@ -1417,6 +1459,10 @@ document.addEventListener('click', (e) => {
     asking = d.gave === 'yes' || d.gave === 'no' ? false : d.gave;
     drawBills();
   }
+  else if (d.shr) shareBy(d.shr);
+  else if (d.see) look(d.see);
+  else if (b.closest('#look')) $('look').hidden = true;
+  else if (b.id === 'recDel') { delete exp.photo; $('recF').value = ''; drawExpense(); }
   else if (d.act) openAct(Number(d.act));
   else if (d.way) {
     const x = byId(act);
@@ -1428,8 +1474,7 @@ document.addEventListener('click', (e) => {
   else if (d.ret) { ret.all = d.ret === 'all'; drawRet(); if (!ret.all) $('retNote').focus(); }
   else if (d.mon) { ret.mon = d.mon; drawRet(); }
   else if (b.id === 'retSave') saveRet();
-  else if (d.by) { exp.by = d.by; exp.noP = false; drawExpense(); }
-  else if (b.id === 'noP') { exp.noP = !exp.noP; drawExpense(); if (!exp.noP) $('expSum').focus(); }
+  else if (d.by) { exp.by = d.by; drawExpense(); }
   else if (d.new) openExpense(null, d.new);
   else if (d.rm) { books.site.splice(d.rm, 1); drawBills(); say(t('gone')); }
   else if (b.id === 'homeAdd' || b.id === 'billsAdd') { if (side === 'my') openExpense(); else go('hub'); }
@@ -1477,6 +1522,9 @@ $('expPart').addEventListener('input', (e) => { digits(e); drawPart(); });
 $('needF').addEventListener('submit', (e) => { e.preventDefault(); addNeed(); });
 $('expNote').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
 $('recF').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) { exp.photo = URL.createObjectURL(f); drawExpense(); } });
+// A tap on the open photo enlarges it, another one fits it back.
+$('look').firstElementChild.addEventListener('click', (e) => e.currentTarget.classList.toggle('zoom'));
+$('shr').addEventListener('click', (e) => { if (e.target === $('shr')) $('shr').hidden = true; });
 $('userName').addEventListener('input', () => { drawName(); signName(); });
 // Ink ripple from the touch point, as in main taxi.
 document.addEventListener('pointerdown', (e) => {
