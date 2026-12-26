@@ -185,6 +185,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 .v .big{font-size:23px;line-height:1.2;letter-spacing:-.4px;margin:6px 4px 12px}
 .owe{background:#FFF4D6;border-radius:24px;padding:15px 16px;margin-top:10px}.owe small{color:#6B4E00!important}.owe b{display:block;font-size:22px;line-height:1.25;letter-spacing:-.4px;color:#3D2C00}.owe div{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.owe .wide{grid-column:1/-1}.owe button,.whose button{text-align:center;justify-content:center}.v .qs #whoW h2{margin-top:17px}.owe button{position:relative;overflow:hidden;min-height:50px;border-radius:17px;background:#7A5700;color:#fff;font-weight:800;font-size:16px;padding:0 8px}.owe .no2{background:#fff;color:#5A4100}
 .whose{display:grid;grid-template-columns:1fr 1fr;gap:10px}.whose button{position:relative;overflow:hidden;min-height:62px;border-radius:21px;background:#fff;box-shadow:var(--sd);border:2px solid transparent;font-weight:800;font-size:15.500px;line-height:1.2;padding:8px 10px}.whose [aria-pressed=true]{border-color:#1E5BB8;background:#EDF4FF;color:#1747A6}
+#repI{display:block;width:100%;max-width:380px;margin:4px auto 0;filter:drop-shadow(0 12px 14px rgba(23,50,110,.22))}#repPh:empty{display:none}
 .bl .ok{position:relative;overflow:hidden;flex:none;min-height:46px;padding:0 16px;border-radius:16px;background:#1E5BB8;color:#fff;font-weight:800;font-size:15.500px}.bl .rm{flex:none;width:38px;height:46px;display:grid;place-items:center;color:#66748E;margin-left:-4px}
 .qs{counter-reset:q}.v .qs h2{font-size:18px;margin:17px 4px 9px;display:flex;align-items:center;gap:9px}.qs h2::before{counter-increment:q;content:counter(q);flex:none;width:28px;height:28px;border-radius:50%;background:#1E5BB8;color:#fff;font-size:15px;line-height:28px;text-align:center}.my .qs h2::before{background:#5A3FB0}.v .qs h2:first-child{margin-top:4px}
 @media(max-height:700px){.ch{min-height:84px;padding:10px 12px}.ch u{width:52px;height:52px}.ch b{font-size:17px}.ch small{font-size:13.500px}.ch.see{min-height:66px}.v .big{font-size:20px;margin:2px 4px 9px}.v .qs h2{font-size:16.500px;margin:12px 4px 7px}}
@@ -244,7 +245,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 
 <section class="scr v" id="repScr" hidden>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="report"></h1><span class="sq0"></span></div>
-<div class="body" style="padding:0 16px 10px"><div class="nte"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="repNote"></span></div><div class="tot"><small data-t="repFor"></small><b data-t="addr1"></b><p id="repWho" style="margin:0 0 4px;color:#EEF4FF"></p><b id="repSum" style="font-size:17px"></b></div><div class="owe" id="repOwe"><small data-t="oweRep"></small><b></b></div><div id="repL" class="ls" style="margin-top:12px"></div></div>
+<div class="body" style="padding:0 16px 10px"><div class="nte"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="repNote"></span></div><img id="repI" alt=""><p class="no" id="repPh" style="text-align:center"></p></div>
 <div class="ftb"><button class="tb rp" id="repSend"><svg class="i" aria-hidden="true"><use href="#x-send"/></svg><span data-t="sendHost"></span></button></div>
 </section>
 
@@ -413,7 +414,7 @@ const TEXT = {
   addMy: 'Записать мой расход/Өз чыгымымды жазуу/Ўз харажатимни ёзиш', newMy: 'Мой расход/Өз чыгымым/Ўз харажатим',
   myTot: 'Из моего кармана на этот дом/Бул үйгө өз чөнтөгүмдөн/Бу уйга ўз чўнтагимдан', only: 'Видите только вы/Муну сиз гана көрөсүз/Буни фақат сиз кўрасиз', last: 'Последние/Акыркылар/Охиргилар', allOf: 'Все/Баары/Ҳаммаси', hidden: 'Хозяин этого не увидит/Муну үй ээси көрбөйт/Буни уй эгаси кўрмайди',
   noBuys: 'Пока ничего не купили/Азырынча эч нерсе алынган жок/Ҳозирча ҳеч нарса олинмади', noMy: 'Расходов пока нет/Азырынча чыгым жок/Ҳозирча харажат йўқ',
-  repNote: 'Так отчёт увидит хозяин. Ваших расходов здесь нет/Үй ээси отчётту ушундай көрөт. Өз чыгымыңыз бул жерде жок/Уй эгаси ҳисоботни шундай кўради. Ўз харажатингиз бу ерда йўқ', repFor: 'Отчёт для хозяина/Үй ээси үчүн отчёт/Уй эгаси учун ҳисобот', master: 'Мастер/Уста/Уста', sendHost: 'Отправить хозяину/Үй ээсине жөнөтүү/Уй эгасига юбориш', copied: 'Отчёт скопирован, вставьте его в сообщение/Отчёт көчүрүлдү, аны кабарга коюңуз/Ҳисобот нусхаланди, уни хабарга қўйинг', noCopy: 'Не получилось скопировать отчёт/Отчётту көчүрүү мүмкүн болбоду/Ҳисоботни нусхалаб бўлмади', boughtOk: 'Записано/Жазылды/Ёзилди', gone: 'Запись удалена/Жазуу өчүрүлдү/Ёзув ўчирилди',
+  repNote: 'Хозяин получит эту картинку. Ваших расходов здесь нет/Үй ээси ушул сүрөттү алат. Өз чыгымыңыз бул жерде жок/Уй эгаси шу расмни олади. Ўз харажатингиз бу ерда йўқ', repPh: 'Вместе с ней уйдут фото чеков: {n}/Аны менен кошо чектердин сүрөтү кетет: {n}/У билан бирга чек расмлари юборилади: {n}', spentAll: 'Потрачено/Жумшалды/Сарфланди', gotPic: 'Отчёт сохранён картинкой/Отчёт сүрөт болуп сакталды/Ҳисобот расм бўлиб сақланди', repFor: 'Отчёт для хозяина/Үй ээси үчүн отчёт/Уй эгаси учун ҳисобот', master: 'Мастер/Уста/Уста', sendHost: 'Отправить хозяину/Үй ээсине жөнөтүү/Уй эгасига юбориш', boughtOk: 'Записано/Жазылды/Ёзилди', gone: 'Запись удалена/Жазуу өчүрүлдү/Ёзув ўчирилди',
   save: 'Сохранить/Сактоо/Сақлаш', saved: 'Расход записан/Чыгым жазылды/Харажат ёзилди', erased: 'Расход удалён/Чыгым өчүрүлдү/Харажат ўчирилди', del: 'Удалить/Өчүрүү/Ўчириш', given: 'Дал хозяин/Ээси берди/Эгаси берди', yesterday: 'Вчера/Кечээ/Кеча', adv: 'Аванс', photoN: '8 фото/8 сүрөт/8 расм', myPage: 'Моя страница/Менин барагым/Менинг саҳифам',
   main: 'Главный экран/Башкы бет/Бош саҳифа', myHomes: 'Мои дома/Менин үйлөрүм/Уйларим', plan: 'План работ/Иш планы/Иш режаси', bookings: 'Брони и предоплаты/Брондор жана алдын ала төлөм/Бронь ва олдиндан тўлов',
   wages: 'Зарплата и авансы/Эмгек акы жана аванс/Иш ҳақи ва аванс', bills: 'Расходы и чеки/Чыгымдар жана чектер/Харажатлар ва чеклар', calc: 'Расчёт материалов/Материалдарды эсептөө/Материаллар ҳисоби', photos: 'Фото работ/Иштердин сүрөттөрү/Ишлар расмлари',
@@ -427,7 +428,8 @@ const TEXT = {
 };
 const t = (k, v = {}) => pick(TEXT[k]).replace(/\{(\w)\}/g, (_, x) => v[x]);
 const MONTHS = { ru: 'января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря', ky: 'январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь', uz: 'январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь' };
-const dateText = () => { const d = new Date(), m = MONTHS[lang].split(',')[d.getMonth()]; return `${t('today')}, ${d.getDate()}${lang === 'ky' ? '-' : ' '}${m}`; };
+const dayText = () => { const d = new Date(), m = MONTHS[lang].split(',')[d.getMonth()]; return `${d.getDate()}${lang === 'ky' ? '-' : ' '}${m}`; };
+const dateText = () => `${t('today')}, ${dayText()}`;
 
 // In the order of work on site: icon, name, about, today's job, tomorrow's job
 const LOGO = {
@@ -897,24 +899,126 @@ function openReport() {
   drawReport();
   open('repScr');
 }
-// Only the site account: the builder's own expenses never get here.
-function drawReport() {
-  $('repWho').textContent = `${t('master')}: ${userName}`;
-  $('repSum').textContent = `${t('boughtAt')}: ${som(total(books.site))}`;
-  $('repOwe').hidden = !owed();
-  $('repOwe').querySelector('b').textContent = som(owed());
-  const make = (x) => rowOf(x, 'div'), a = todo();
-  $('repL').replaceChildren(...doneRows(make), ...(a.length ? [head(t('toBuy')), ...a.map(make)] : []));
-}
+const photos = () => done().filter((x) => x.photo);
+// The report as text: it is read aloud in place of the picture and goes along with it.
 const reportText = () => {
-  const part = (name, l, f) => (l.length ? ['', `${name}:`, ...l.map(f)] : []), paid = (x) => `✓ ${[(x.cat !== 'mat' && x.cat !== 'other' || !x.note) && pick(CATS.site[x.cat][1]), noteOf(x)].filter(Boolean).join(', ')}: ${som(x.sum)}`;
+  const part = (name, l, f) => (l.length ? ['', `${name}:`, ...l.map(f)] : []), paid = (x) => `✓ ${billName(x)}: ${som(x.sum)}`;
   return [`main usta. ${t('repFor')}`, t('addr1'), `${t('master')}: ${userName}`, `${t('boughtAt')}: ${som(total(books.site))}`, ...(owed() ? [`${t('oweRep')}: ${som(owed())}`] : []),
     ...part(t('bought'), done().filter((x) => x.cat === 'mat'), paid), ...part(t('others'), done().filter((x) => x.cat !== 'mat'), paid), ...part(t('toBuy'), todo(), (x) => `• ${noteOf(x)}`)].join('\n');
 };
+const billName = (x) => [(x.cat !== 'mat' && x.cat !== 'other' || !x.note) && pick(CATS.site[x.cat][1]), noteOf(x)].filter(Boolean).join(': ');
+// The owner gets a picture that looks like a shop receipt. What the builder sees here is exactly what is sent.
+let sheet = null, sheetNo = 0;
+async function drawReport() {
+  const no = ++sheetNo;
+  sheet = null;
+  $('repI').alt = reportText();
+  $('repPh').textContent = photos().length ? t('repPh', { n: photos().length }) : '';
+  const face = (w, px) => `${w} ${px}px Manrope, system-ui, sans-serif`;
+  await Promise.all([500, 700, 800].map((w) => document.fonts.load(face(w, 16), 'Аңқ 1').catch(() => {})));
+  const mark = new Image();
+  mark.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 100 100"><defs>${['arc', 'ham'].map((k) => new XMLSerializer().serializeToString($(k))).join('')}</defs>${$('logo').innerHTML}</svg>`)}`;
+  await mark.decode().catch(() => {});
+  if (no !== sheetNo) return;
+  const W = 380, L = 26, R = W - 26, INK = '#0F1F3D', SOFT = '#4E5D78', c = document.createElement('canvas'), g = c.getContext('2d');
+  // Every step is measured first and painted second, because the height depends on how long the names are.
+  function lay(paint) {
+    let y = 30;
+    const text = (v, x, w, px, color, align = 'left') => { if (!paint) return; g.font = face(w, px); g.fillStyle = color; g.textAlign = align; g.fillText(v, x, y); };
+    const wrap = (v, w, px, max) => {
+      g.font = face(w, px);
+      const out = [''];
+      for (let word of v.split(' ')) {
+        while (g.measureText(word).width > max) { let n = word.length; while (g.measureText(word.slice(0, n)).width > max) n--; if (out.at(-1)) out.push(''); out[out.length - 1] = word.slice(0, n); word = word.slice(n); }
+        const next = out.at(-1) ? `${out.at(-1)} ${word}` : word;
+        if (g.measureText(next).width > max) out.push(word); else out[out.length - 1] = next;
+      }
+      return out;
+    };
+    const rule = () => { y += 6; if (paint) { g.strokeStyle = '#9FB0CC'; g.lineWidth = 2; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); } y += 30; };
+    const pair = (a, b, px = 16, w = 500, color = INK) => {
+      g.font = face(800, px);
+      const room = R - L - g.measureText(b).width - 14, lines = wrap(a, w, px, room);
+      text(b, R, 800, px, color, 'right');
+      lines.forEach((v, i) => { if (i) y += px + 5; text(v, L, w, px, color); });
+      y += px + 11;
+    };
+    const title = (v) => { text(v, L, 800, 15.5, SOFT); y += 27; };
+    const group = (name, l) => { if (!l.length) return; title(name); l.forEach((x) => { pair(billName(x), num(x.sum)); if (x.mine) { y -= 7; text(t('hisMoney'), L, 700, 13.5, '#7A5700'); y += 24; } }); y += 4; };
+    g.font = face(800, 22);
+    const m = g.measureText('main ').width;
+    g.font = face(500, 22);
+    const all = 34 + 9 + m + g.measureText('usta').width, x0 = (W - all) / 2;
+    if (paint) g.drawImage(mark, x0, y - 7, 34, 34);
+    y += 18;
+    text('main', x0 + 43, 800, 22, INK);
+    text('usta', x0 + 43 + m, 500, 22, INK);
+    y += 36;
+    wrap(t('addr1'), 800, 19, R - L).forEach((v) => { text(v, W / 2, 800, 19, INK, 'center'); y += 24; });
+    wrap(`${t('master')}: ${userName}`, 500, 15.5, R - L).forEach((v) => { text(v, W / 2, 500, 15.5, SOFT, 'center'); y += 22; });
+    text(dayText(), W / 2, 500, 15.5, SOFT, 'center');
+    y += 10;
+    rule();
+    group(t('bought'), done().filter((x) => x.cat === 'mat'));
+    group(t('others'), done().filter((x) => x.cat !== 'mat'));
+    y -= 14;
+    rule();
+    y += 3;
+    pair(t('spentAll'), som(total(books.site)), 20, 800);
+    if (owed()) {
+      const top = y - 17;
+      g.font = face(800, 17);
+      const n = wrap(t('oweRep'), 800, 17, R - L - g.measureText(som(owed())).width - 14).length;
+      if (paint) { g.fillStyle = '#FFEFC2'; g.beginPath(); g.roundRect(L - 11, top, R - L + 22, 22 * n + 18, 13); g.fill(); }
+      y += 8;
+      pair(t('oweRep'), som(owed()), 17, 800, '#4A3500');
+      y += 6;
+    }
+    if (todo().length) {
+      y -= 12;
+      rule();
+      title(t('toBuy'));
+      todo().forEach((x) => { wrap(`•  ${noteOf(x)}`, 500, 16, R - L).forEach((v) => { text(v, L, 500, 16, INK); y += 23; }); y += 4; });
+    }
+    return y + 10;
+  }
+  const H = lay(false), P = 14, K = 3;
+  c.width = (W + P * 2) * K;
+  c.height = (H + P * 2) * K;
+  g.scale(K, K);
+  g.fillStyle = '#DCE7FA';
+  g.fillRect(0, 0, W + P * 2, H + P * 2);
+  g.translate(P, P);
+  // Paper with a torn lower edge.
+  g.fillStyle = '#fff';
+  g.beginPath();
+  g.moveTo(0, 0);
+  g.lineTo(W, 0);
+  g.lineTo(W, H);
+  for (let i = 0; i < 20; i++) { g.lineTo(W - (i + .5) * W / 20, H - 9); g.lineTo(W - (i + 1) * W / 20, H); }
+  g.fill();
+  g.textBaseline = 'alphabetic';
+  lay(true);
+  const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
+  // Photos are fetched now: sharing has to start right on the tap.
+  const shots = await Promise.all(photos().map(async (x, i) => { const b = await (await fetch(x.photo)).blob(); return new File([b], `chek-${i + 1}.${b.type.split('/')[1] || 'jpg'}`, { type: b.type }); }));
+  if (no !== sheetNo) return;
+  sheet = [new File([blob], 'otchet.png', { type: 'image/png' }), ...shots];
+  URL.revokeObjectURL($('repI').src);
+  $('repI').src = URL.createObjectURL(blob);
+}
 async function sendReport() {
-  const text = reportText();
-  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(text); say(t('copied')); } catch { say(t('noCopy')); }
+  if (!sheet) return;
+  for (const data of [{ files: sheet }, { files: sheet.slice(0, 1) }]) {
+    if (!navigator.canShare?.(data)) continue;
+    try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  // No sharing here (a computer): the picture is saved instead.
+  const a = document.createElement('a');
+  a.href = $('repI').src;
+  a.download = 'otchet.png';
+  a.click();
+  say(t('gotPic'));
 }
 function drawClient() {
   $('hello').textContent = t('hello', { n: userName });
@@ -933,7 +1037,7 @@ function drawAll() {
   drawCrew();
   drawClient();
   drawExpense();
-  drawReport();
+  if (current === 'repScr') drawReport();
 }
 
 // Registration screens: step of the house, back target.
