@@ -199,6 +199,9 @@ svg.m{fill:currentColor;flex:none;display:block}
 .qs{counter-reset:q}.v .qs h2{font-size:18px;margin:17px 4px 9px;display:flex;align-items:center;gap:9px}.qs h2::before{counter-increment:q;content:counter(q);flex:none;width:28px;height:28px;border-radius:50%;background:#1E5BB8;color:#fff;font-size:15px;line-height:28px;text-align:center}.my .qs h2::before{background:#5A3FB0}.v .qs h2:first-child{margin-top:4px}
 @media(max-height:700px){.ch{min-height:84px;padding:10px 12px}.ch u{width:52px;height:52px}.ch b{font-size:17px}.ch small{font-size:13.500px}.ch.see{min-height:66px}.v .big{font-size:20px;margin:2px 4px 9px}.v .qs h2{font-size:16.500px;margin:12px 4px 7px}}
 .bl.do{border:2px dashed #7FA0D6;box-shadow:none}.bl.do em{color:#1E5BB8}.v .no{font-size:15px;color:#4E5D78;margin:4px}.nte{display:flex;gap:10px;align-items:center;border-radius:20px;background:#EFEBFB;color:#4F35A3;font-weight:700;font-size:14.500px;line-height:1.3;padding:11px 15px;margin-bottom:10px}.nte .i{flex:none}
+.v .job .adr{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;width:calc(100% + 16px);margin:-8px;padding:8px;border-radius:20px;text-align:left;color:#fff}.adr>span{flex:1;min-width:0}.adr>.i{flex:none}.job h1{overflow-wrap:anywhere}.v .job .oth{grid-column:1/-1;background:#FFD45C;color:#3D2C00}
+.forH{display:flex;align-items:center;gap:12px;border-radius:20px;background:#1E5BB8;color:#fff;padding:9px 16px;margin-bottom:12px}.forH .i{flex:none}.v .forH small{display:block;color:#EEF4FF;font-size:13.500px;line-height:1.25}.forH b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.forH[hidden]{display:none}
+.hn{margin:8px 6px 0;font-size:14.500px;line-height:1.4;color:#44526C}.ch b{overflow-wrap:anywhere}.ch.cur{border:2px solid #1E5BB8}.ch .st{display:inline-block;margin-top:6px;background:#DDF3E6;color:#135C38;font-weight:800;font-size:13.500px;line-height:1.3;border-radius:9px;padding:3px 9px}.ch.end{background:#EAF0FA;box-shadow:none}.ch.end u{background:#DDF3E6;color:#1B7A4B}.dk.newH{margin:0;min-height:62px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px}.owe p{margin:5px 0 0;font-size:15.500px;line-height:1.4;color:#4A3500}
 .ftb{flex:none;padding:8px 16px 20px}.ftb .tb{min-height:58px}
 .pgIn{animation:inR .5s cubic-bezier(.32,.72,0,1);z-index:3;box-shadow:-8px 0 30px rgba(15,46,51,.18)}.pgOut{animation:outR .5s cubic-bezier(.32,.72,0,1) forwards;z-index:3;pointer-events:none}
 @media(max-height:700px){.bar{padding:10px 16px 8px}.job{padding:14px 16px 15px}.job h1{font-size:24px}.job div{margin-top:11px}.v .job .tb{min-height:47px}.ti{height:100px;padding:11px 13px}.ti small{top:19px;left:13px}.ti u{width:36px;height:36px;right:10px;top:10px}.ti>b{font-size:18px}.hs{gap:8px}.two{gap:8px}.ftb{padding:6px 16px 14px}.ftb .tb{min-height:54px}.cw{padding:9px 13px}}
@@ -206,8 +209,9 @@ svg.m{fill:currentColor;flex:none;display:block}
 <div class="bar"><button class="sq rp" data-go="menu" data-a="menu"><svg class="i" aria-hidden="true"><use href="#x-menu"/></svg></button><span class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><span><b>main</b> usta</span></span><button class="sq rp" data-soon="bell" data-a="bell"><svg class="i" aria-hidden="true"><use href="#x-bell"/></svg></button></div>
 <div class="tg" role="group"><button class="rp" data-side="site"><svg class="i" aria-hidden="true"><use href="#x-house"/></svg><span data-t="site"></span></button><button class="t2 rp" data-side="my"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="mySide"></span></button></div>
 <div class="body"><div class="hs" id="siteP">
-<div class="job"><small id="date"></small><h1 data-t="addr1"></h1><p id="jobText"></p><div><button class="tb rp" data-soon="call"><svg class="i" aria-hidden="true"><use href="#x-phone"/></svg><span data-t="call"></span></button><button class="tb gl rp" data-soon="route"><svg class="i" aria-hidden="true"><use href="#x-pin"/></svg><span data-t="route"></span></button></div></div>
-<div class="two">
+<div class="job" id="jobC"><button class="adr rp" data-go="house"><span><small id="jobL"></small><h1 class="hAdr"></h1><p id="jobText"></p></span><svg class="i" aria-hidden="true"><use href="#x-next"/></svg></button><div><button class="tb rp" data-soon="call"><svg class="i" aria-hidden="true"><use href="#x-phone"/></svg><span data-t="call"></span></button><button class="tb gl rp" data-soon="route"><svg class="i" aria-hidden="true"><use href="#x-pin"/></svg><span data-t="route"></span></button><button class="tb oth rp" data-go="homes"><svg class="i" aria-hidden="true"><use href="#x-swap"/></svg><span data-t="otherH"></span></button></div></div>
+<div class="job" id="noHm" hidden><h1 data-t="noHome"></h1><p data-t="noHomeP"></p><div><button class="tb oth rp" data-go="homes"><svg class="i" aria-hidden="true"><use href="#x-house"/></svg><span data-t="myHomes"></span></button></div></div>
+<div class="two" id="tilesH">
 <button class="ti rp" data-go="buys"><u><svg class="i" aria-hidden="true"><use href="#x-wallet"/></svg></u><small data-t="spent"></small><b id="cashV"></b><em id="cashS"></em></button>
 <button class="ti rp" data-go="report"><u><svg class="i" aria-hidden="true"><use href="#x-report"/></svg></u><small data-t="reportL"></small><b id="repV"></b><em id="repS"></em></button>
 <button class="ti rp" data-soon="bookings"><u><svg class="i" aria-hidden="true"><use href="#x-cal"/></svg></u><small data-t="tomorrow"></small><b id="nextV"></b><em id="nextS"></em></button>
@@ -225,7 +229,7 @@ svg.m{fill:currentColor;flex:none;display:block}
 <style>.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.opts button{min-height:46px;padding:4px 2px;border-radius:14px;background:#EDF3FD;font-size:12.500px;font-weight:700;letter-spacing:-.2px;line-height:1.1;text-align:center;color:#44526C;transition:background-color .18s,color .18s}.opts [aria-pressed=true]{background:var(--c);color:#fff}
 .who{width:42px;height:42px;border-radius:50%;color:#fff;font:800 17px/42px Manrope,sans-serif;text-align:center;flex:none}.pc{border-radius:24px;background:#fff;box-shadow:var(--sd);padding:14px}.v .sf{position:relative;overflow:hidden;background:#fff;box-shadow:var(--sd);color:#1E5BB8;font-weight:800;font-size:15px;border-radius:16px;min-height:46px;padding:0 16px;flex:none}</style>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="att"></h1><span class="sq0"></span></div>
-<div class="row" style="flex:none;padding:0 16px 12px 20px"><span><b style="font-size:17px" data-t="addr1"></b><small id="count"></small></span><button class="sf rp" id="all" data-t="everyone"></button></div>
+<div class="row" style="flex:none;padding:0 16px 12px 20px"><span><b style="font-size:17px" class="hAdr"></b><small id="count"></small></span><button class="sf rp" id="all" data-t="everyone"></button></div>
 <div class="body" style="padding:0 16px 14px"><div id="people" style="display:grid;gap:10px"></div></div>
 <div class="row" style="flex:none;padding:10px 16px 20px 20px"><span aria-live="polite" style="flex:1"><small data-t="payToday"></small><b style="font-size:23px" id="sum"></b></span><button class="tb rp" data-go="home" style="width:auto;padding:0 32px" data-t="ok"></button></div>
 </section>
@@ -249,12 +253,12 @@ svg.m{fill:currentColor;flex:none;display:block}
 
 <section class="scr v" id="needScr" hidden>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="needT"></h1><span class="sq0"></span></div>
-<div class="body" style="padding:0 16px 16px"><form id="needF"><label class="fc"><small data-t="needQ"></small><input id="needI" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></label><button class="tb rp" style="width:100%;margin-top:9px" data-t="needAdd"></button></form><div id="needL" class="ls" style="margin-top:14px"></div></div>
+<div class="body" style="padding:0 16px 16px"><div class="forH"><svg class="i" aria-hidden="true"><use href="#x-house"/></svg><span><small data-t="forHome"></small><b class="hAdr"></b></span></div><form id="needF"><label class="fc"><small data-t="needQ"></small><input id="needI" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></label><button class="tb rp" style="width:100%;margin-top:9px" data-t="needAdd"></button></form><div id="needL" class="ls" style="margin-top:14px"></div></div>
 </section>
 
 <section class="scr v" id="repScr" hidden>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="report"></h1><span class="sq0"></span></div>
-<div class="body" style="padding:0 16px 16px"><p class="no" data-t="repTip"></p><div id="repL" class="ls" style="margin-top:12px"></div><div class="all"><span data-t="allSite"></span><b id="repA"></b></div></div>
+<div class="body" style="padding:0 16px 16px"><div class="forH"><svg class="i" aria-hidden="true"><use href="#x-house"/></svg><span><small data-t="forHome"></small><b class="hAdr"></b></span></div><p class="no" data-t="repTip"></p><div id="repL" class="ls" style="margin-top:12px"></div><div class="all"><span data-t="allSite"></span><b id="repA"></b></div></div>
 </section>
 
 <section class="scr v" id="chekScr" hidden>
@@ -277,13 +281,32 @@ svg.m{fill:currentColor;flex:none;display:block}
 <div class="ftb"><button class="tb rp" id="retSave" data-t="save"></button></div>
 </section>
 
+<section class="scr v" id="homesScr" hidden>
+<div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="myHomes"></h1><span class="sq0"></span></div>
+<div class="body" style="padding:0 16px 16px"><h2 class="big" data-t="whichH"></h2><div id="homesL" style="display:grid;gap:10px"></div></div>
+</section>
+
+<section class="scr v" id="houseScr" hidden>
+<div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 data-t="oneHome"></h1><span class="sq0"></span></div>
+<div class="body" style="padding:0 16px 16px"><div class="tot"><small id="hsO"></small><b class="hAdr" style="font-size:26px"></b><p id="hsV" style="margin:4px 0 0;color:#EEF4FF;font-size:16px"></p></div><div id="hsQ"></div><h2 class="big" data-t="whatDo" style="margin-top:18px"></h2><div id="hsL" style="display:grid;gap:10px"></div></div>
+</section>
+
+<section class="scr v" id="hfScr" hidden>
+<div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 id="hfT"></h1><span class="sq0"></span></div>
+<form id="hfF" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="body" style="padding:0 16px 10px"><div class="qs">
+<h2 data-t="qAddr"></h2><label class="fc"><input id="hfA" type="text" maxlength="60" autocomplete="off" enterkeyhint="next"></label><p class="hn" data-t="qAddrP"></p>
+<h2 data-t="qHost"></h2><label class="fc"><input id="hfN" type="text" maxlength="40" autocomplete="off" enterkeyhint="next"></label>
+<h2 data-t="qTel"></h2><label class="fc"><input id="hfP" type="text" inputmode="tel" maxlength="20" autocomplete="off" placeholder="0555 00 00 00" enterkeyhint="done"></label><p class="hn" data-t="qTelP"></p></div></div>
+<div class="ftb"><button class="tb rp" data-t="save"></button></div></form>
+</section>
+
 <section class="scr v" id="expScr" hidden>
 <style>.fc{display:block;border-radius:24px;background:#fff;box-shadow:var(--sd);padding:13px 18px;border:2px solid transparent;transition:border-color .18s}.fc:focus-within{border-color:#1E5BB8}.fc input[type=text]{width:100%;border:0;outline:0;background:none;padding:0;color:inherit;font:800 17px/1.4 Manrope,system-ui,sans-serif}.fc input::placeholder{color:#66748E;font-weight:500}.amt{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:20px}.fc #expSum,.fc #retSum{font-size:36px;line-height:1.25;letter-spacing:-.8px}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cats button{border-radius:21px;background:#fff;box-shadow:var(--sd);height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:14px;line-height:1.1;text-align:center;border:2.500px solid transparent;transition:border-color .18s,background-color .18s;padding:0 2px}.cats [aria-pressed=true]{border-color:#1E5BB8;background:#F1F6FF}.cats [aria-pressed=true] u{background:#1E5BB8;color:#fff}.v h2{font-size:16px;margin:15px 4px 9px}
 .rec{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;margin-top:10px;min-height:68px}.rec b{font-size:16px;display:block}.rec input{position:absolute;opacity:0;width:1px;height:1px}.rec img{width:46px;height:46px;border-radius:14px;object-fit:cover}
 @media(max-height:700px){.cats button{height:82px;gap:6px}.cats u{width:36px!important;height:36px!important}.fc{padding:9px 16px}.fc #expSum,.fc #retSum{font-size:30px}.v h2{margin:10px 4px 7px}.rec{min-height:58px}}</style>
 <div class="bar"><button class="sq rp" data-back data-a="back"><svg class="i" aria-hidden="true"><use href="#x-back"/></svg></button><h1 id="expT"></h1><button class="sq rp" id="expDel" data-a="del" style="color:#C0301F"><svg class="i" aria-hidden="true"><use href="#x-bin"/></svg></button><span class="sq0" id="expGap"></span></div>
-<div class="body" style="padding:0 16px 10px"><div class="nte" id="expLk"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="hidden"></span></div><div class="qs">
+<div class="body" style="padding:0 16px 10px"><div class="forH" id="expH"><svg class="i" aria-hidden="true"><use href="#x-house"/></svg><span><small data-t="forHome"></small><b class="hAdr"></b></span></div><div class="nte" id="expLk"><svg class="i" aria-hidden="true"><use href="#x-lock"/></svg><span data-t="hidden"></span></div><div class="qs">
 <h2 id="catsH"></h2><div class="cats" id="cats"></div>
 <h2 id="noteH" data-t="qWhat"></h2><label class="fc" id="noteW"><small id="expNoteL"></small><input id="expNote" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
 <div id="byW"><h2 data-t="qBy"></h2><div class="duo" role="group"><button class="rp" data-by="me" data-t="byMe"></button><button class="rp" data-by="host" data-t="byHost"></button></div></div>
@@ -386,6 +409,7 @@ const ICONS = {
   lock: 'M5 10.5h14V21H5zM8 10.5v-3a4 4 0 0 1 8 0v3M12 14.5v2.5',
   fuel: 'M4 21V4h9v17M3 21h11M4 10h9M13 8l5 3v7a1.5 1.5 0 0 0 3 0V9l-3-3',
   food: 'M4 11h16a8 8 0 0 1-16 0zM9 7.5V4M14 7.5V4M8 21h8',
+  swap: 'M4 9h15l-4-4M20 15H5l4 4',
   send: 'M21 3L10 14M21 3l-7 18-4-7-7-4z',
   undo: 'M8 5L3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11H9',
   pen: 'M4 20l1-4.5L16.5 4 20 7.5 8.5 19z',
@@ -424,8 +448,8 @@ const TEXT = {
   worksq: 'Что вы делаете?/Кандай иш кыласыз?/Қандай иш қиласиз?', worksP: 'Отметьте всё, что подходит/Туура келгендин баарын белгилеңиз/Мос келганларининг барчасини белгиланг',
   allB: 'Строю дом под ключ/Даяр үй курам/Тайёр уй қураман', allP: 'От фундамента до отделки/Пайдубалдан жасалгага чейин/Пойдевордан пардозгача',
   skip: 'Выбрать потом/Кийин тандоо/Кейин танлаш',
-  today: 'Сегодня/Бүгүн/Бугун', owner: 'хозяин Бакыт/ээси Бакыт/эгаси Бақит', addr1: 'ул. Навои, 12/Навои көчөсү, 12/Навоий кўчаси, 12', addr2: 'Токтогула, 45/Токтогул, 45/Тўхтағул, 45',
-  call: 'Позвонить/Чалуу/Қўнғироқ', route: 'Маршрут/Маршрут/Маршрут', jobAny: 'Работа на доме/Үйдөгү иш/Уйдаги иш', nextAny: 'Осмотр дома/Үйдү көрүү/Уйни кўриш',
+  today: 'Сегодня/Бүгүн/Бугун', addr1: 'ул. Навои, 12/Навои көчөсү, 12/Навоий кўчаси, 12', addr3: 'ул. Ленина, 7/Ленин көчөсү, 7/Ленин кўчаси, 7', addr2: 'Токтогула, 45/Токтогул, 45/Тўхтағул, 45',
+  call: 'Позвонить/Чалуу/Қўнғироқ', route: 'Маршрут/Маршрут/Маршрут', nextAny: 'Осмотр дома/Үйдү көрүү/Уйни кўриш',
   att: 'Кто пришёл/Ким келди/Ким келди', none: '{m} учеников, не отмечены/{m} шакирт, белгиленген эмес/{m} шогирд, белгиланмаган', marked: 'Отмечено {n} из {m}/{m} ичинен {n} белгиленди/{m} тадан {n} таси белгиланди',
   mark: 'Отметить/Белгилөө/Белгилаш', change: 'Изменить/Өзгөртүү/Ўзгартириш',
   expense: 'Записать расход/Чыгым жазуу/Харажат ёзиш', photo: 'Фото работы/Иштин сүрөтү/Иш расми', booking: 'Новая бронь/Жаңы бронь/Янги бронь', report: 'Отчёт хозяину/Үй ээсине отчёт/Уй эгасига ҳисобот',
@@ -434,6 +458,12 @@ const TEXT = {
   everyone: 'Все пришли/Баары келди/Ҳамма келди', payToday: 'Зарплата за сегодня/Бүгүнкү эмгек акы/Бугунги иш ҳақи', ok: 'Готово/Даяр/Тайёр', unm: 'не отмечен/белгилене элек/белгиланмаган',
   ofM: '{n} из {m}/{m} ичинен {n}/{m} тадан {n}', photoL: 'Фото/Сүрөт/Расм', reportL: 'Отчёт/Отчёт/Ҳисобот', toHost: 'Хозяину/Үй ээсине/Уй эгасига', send: 'Отправить/Жөнөтүү/Юбориш', came: 'ученики пришли/шакирт келди/шогирд келди', pupils: '{m} учеников/{m} шакирт/{m} шогирд',
   newExp: 'Новый расход/Жаңы чыгым/Янги харажат', oneExp: 'Расход/Чыгым/Харажат', howMuch: 'Сколько потратили/Канча жумшадыңыз/Қанча сарфладингиз', onWhat: 'На что/Эмнеге/Нимага', receipt: 'Чек', addRec: 'Добавить фото чека/Чектин сүрөтүн кошуу/Чек расмини қўшиш', withRec: 'есть чек/чеги бар/чеки бор',
+  hereNow: 'Сейчас работаю здесь/Азыр ушул жерде иштеп жатам/Ҳозир шу ерда ишлаяпман', hostN: 'Хозяин {n}/Үй ээси {n}/Уй эгаси {n}', otherH: 'Другой дом/Башка үй/Бошқа уй', whichH: 'Какой дом открыть?/Кайсы үйдү ачабыз?/Қайси уйни очамиз?', openNow: 'Открыт сейчас/Азыр ачык/Ҳозир очиқ', newHome: 'Добавить новый дом/Жаңы үй кошуу/Янги уй қўшиш', endT: 'Законченные дома/Бүткөн үйлөр/Тугаган уйлар', forHome: 'Для какого дома/Кайсы үй үчүн/Қайси уй учун', emptyH: 'Пока пусто/Азырынча бош/Ҳозирча бўш',
+  oneHome: 'Этот дом/Бул үй/Шу уй', whatDo: 'Что сделать?/Эмне кылабыз?/Нима қиламиз?', hFix: 'Исправить/Оңдоо/Тузатиш', hFixP: 'Адрес, имя или телефон хозяина/Дареги, үй ээсинин аты же телефону/Манзил, уй эгасининг исми ёки телефони', hEnd: 'Работа закончена/Жумуш бүттү/Иш тугади', hEndP: 'Дом сдан хозяину/Үй ээсине тапшырылды/Уй эгасига топширилди', hOpen: 'Снова работаю здесь/Кайра ушул жерде иштейм/Яна шу ерда ишлайман', hOpenP: 'Вернуть дом в работу/Үйдү жумушка кайтаруу/Уйни ишга қайтариш', hDel: 'Удалить этот дом/Бул үйдү өчүрүү/Бу уйни ўчириш', hDelP: 'Добавил по ошибке/Жаңылып кошуп алдым/Адашиб қўшибман',
+  endQ: 'Точно закончили?/Чын эле бүттүбү?/Аниқ тугадими?', endKeep: 'Покупки и чеки останутся/Сатып алуулар жана чектер сакталат/Харидлар ва чеклар сақланади', yesEnd: 'Да, закончили/Ооба, бүттү/Ҳа, тугади', endOwe: 'Хозяин ещё должен вам {v}/Үй ээси сизге дагы {v} берүүсү керек/Уй эгаси сизга яна {v} бериши керак', endHold: 'У вас ещё {v} хозяина/Сизде үй ээсинин {v} акчасы бар/Сизда уй эгасининг {v} пули бор', endNew: 'Чек № {n} ещё не отправлен/№ {n} чек жөнөтүлө элек/{n}-чек ҳали юборилмаган', endOk: 'Дом в списке «Законченные»/Үй «Бүткөн үйлөр» тизмесинде/Уй «Тугаган уйлар» рўйхатида',
+  newHT: 'Новый дом/Жаңы үй/Янги уй', fixHT: 'Исправить дом/Үйдү оңдоо/Уйни тузатиш', qAddr: 'Где этот дом?/Бул үй кайда?/Бу уй қаерда?', qAddrPh: 'Улица и номер/Көчө жана номер/Кўча ва рақам', qAddrP: 'Нет номера? Напишите, что рядом: «возле школы»/Номери жокпу? Жанында эмне бар, жазыңыз: «мектептин жанында»/Рақами йўқми? Ёнида нима бор, ёзинг: «мактаб ёнида»', qHost: 'Как зовут хозяина?/Үй ээсинин аты ким?/Уй эгасининг исми нима?', qTel: 'Телефон хозяина/Үй ээсинин телефону/Уй эгасининг телефони', qTelP: 'Не знаете номер? Добавите потом/Номерин билбейсизби? Кийин кошосуз/Рақамини билмайсизми? Кейин қўшасиз',
+  noAddr: 'Напишите, где этот дом/Үй кайда экенин жазыңыз/Уй қаердалигини ёзинг', noHost: 'Напишите, как зовут хозяина/Үй ээсинин атын жазыңыз/Уй эгасининг исмини ёзинг', badTel: 'Проверьте номер: в нём не хватает цифр/Номерди текшериңиз: сандары жетпейт/Рақамни текширинг: рақамлари етмайди', sameH: 'Такой дом уже есть в списке/Мындай үй тизмеде бар/Бундай уй рўйхатда бор', homeOk: 'Дом добавлен/Үй кошулду/Уй қўшилди', fixOk: 'Исправлено/Оңдолду/Тузатилди', openedH: 'Открыт дом: {a}/Ачылган үй: {a}/Очилган уй: {a}', delOk: 'Дом удалён/Үй өчүрүлдү/Уй ўчирилди',
+  noHome: 'Сейчас нет домов/Азыр үй жок/Ҳозир уй йўқ', noHomeP: 'Добавьте дом, где вы работаете/Иштеп жаткан үйүңүздү кошуңуз/Ишлаётган уйингизни қўшинг',
   hubT: 'Покупки и расходы/Сатып алуу жана чыгым/Харид ва харажат', hubQ: 'Что вы хотите сделать?/Эмне кылгыңыз келет?/Нима қилмоқчисиз?',
   hNeed: 'Написать, что нужно купить/Эмне алуу керегин жазуу/Нима олиш кераклигини ёзиш', hNeedP: 'Список, чтобы не забыть на базаре/Базарда унутпаш үчүн тизме/Бозорда унутмаслик учун рўйхат',
   hMat: 'Купили материал/Материал сатып алдык/Материал сотиб олдик', hMatP: 'Цемент, кирпич, гвозди/Цемент, кыш, мык/Цемент, ғишт, мих',
@@ -459,13 +489,13 @@ const TEXT = {
   qFor: 'За что заплатили?/Эмне үчүн төлөдүңүз?/Нима учун тўладингиз?', qWhat: 'Что купили?/Эмне сатып алдыңыз?/Нима сотиб олдингиз?', qOn: 'На что потратили?/Эмнеге жумшадыңыз?/Нимага сарфладингиз?', qSum: 'Сколько заплатили?/Канча төлөдүңүз?/Қанча тўладингиз?', qRec: 'Чек, если есть/Чек, бар болсо/Чек, бўлса',
   noWhat: 'Напишите, что купили/Эмне сатып алганыңызды жазыңыз/Нима сотиб олганингизни ёзинг', noSum: 'Напишите, сколько заплатили/Канча төлөгөнүңүздү жазыңыз/Қанча тўлаганингизни ёзинг', noItem: 'Сначала напишите, что нужно купить/Адегенде эмне алуу керегин жазыңыз/Аввал нима олиш кераклигини ёзинг', more1: 'Записать ещё/Дагы жазуу/Яна ёзиш',
   needMore: 'Купить ещё: {n}/Дагы алуу керек: {n}/Яна олиш керак: {n}', allDone: 'Всё купили/Баары алынды/Ҳаммаси олинди', others: 'Доставка и другое/Жеткирүү жана башка/Етказиш ва бошқа', moved: 'Записано/Жазылды/Ёзилди',
-  site: 'Стройка/Курулуш/Қурилиш', mySide: 'Мои расходы/Өз чыгымым/Ўз харажатим', bought: 'Купили/Алынды/Олинди', toBuy: 'Нужно купить/Алуу керек/Олиш керак', boughtAt: 'Потрачено на стройку/Курулушка жумшалды/Қурилишга сарфланди', buysT: 'Что я записал/Жазгандарым/Ёзганларим',
+  site: 'Стройка/Курулуш/Қурилиш', mySide: 'Мои расходы/Өз чыгымым/Ўз харажатим', bought: 'Купили/Алынды/Олинди', toBuy: 'Нужно купить/Алуу керек/Олиш керак', buysT: 'Что я записал/Жазгандарым/Ёзганларим',
   addMy: 'Записать мой расход/Өз чыгымымды жазуу/Ўз харажатимни ёзиш', newMy: 'Мой расход/Өз чыгымым/Ўз харажатим',
-  myTot: 'Из моего кармана на этот дом/Бул үйгө өз чөнтөгүмдөн/Бу уйга ўз чўнтагимдан', only: 'Видите только вы/Муну сиз гана көрөсүз/Буни фақат сиз кўрасиз', last: 'Последние/Акыркылар/Охиргилар', allOf: 'Все/Баары/Ҳаммаси', hidden: 'Хозяин этого не увидит/Муну үй ээси көрбөйт/Буни уй эгаси кўрмайди',
+  myTot: 'Из моего кармана/Өз чөнтөгүмдөн/Ўз чўнтагимдан', only: 'Видите только вы/Муну сиз гана көрөсүз/Буни фақат сиз кўрасиз', last: 'Последние/Акыркылар/Охиргилар', allOf: 'Все/Баары/Ҳаммаси', hidden: 'Хозяин этого не увидит/Муну үй ээси көрбөйт/Буни уй эгаси кўрмайди',
   noBuys: 'Пока ничего не купили/Азырынча эч нерсе алынган жок/Ҳозирча ҳеч нарса олинмади', noMy: 'Расходов пока нет/Азырынча чыгым жок/Ҳозирча харажат йўқ',
   seePh: 'Фото чека/Чектин сүрөтү/Чек расми', recNew: 'Заменить/Алмаштыруу/Алмаштириш', recOff: 'Убрать/Алып салуу/Олиб ташлаш', close: 'Закрыть/Жабуу/Ёпиш', sheetN: 'Лист {a} из {b}/{b} барактын {a}-барагы/{b} варақдан {a}-варақ', goesOn: 'Продолжение на листе {n}/Уландысы {n}-баракта/Давоми {n}-варақда', shrT: 'Куда отправить?/Кайда жөнөтөбүз?/Қаерга юборамиз?', shrP: 'На телефоне откроется список всех приложений. Здесь выберите сами/Телефондо бардык колдонмолордун тизмеси ачылат. Бул жерде өзүңүз тандаңыз/Телефонда барча иловалар рўйхати очилади. Бу ерда ўзингиз танланг', shrSave: 'Сохранить картинку/Сүрөттү сактоо/Расмни сақлаш',
   repNote: 'Хозяин видит эту картинку. Ваших расходов здесь нет/Үй ээси ушул сүрөттү алат. Өз чыгымыңыз бул жерде жок/Уй эгаси шу расмни олади. Ўз харажатингиз бу ерда йўқ', repPh: 'Вместе с ней уйдут фото чеков: {n}/Аны менен кошо чектердин сүрөтү кетет: {n}/У билан бирга чек расмлари юборилади: {n}', gotPic: 'Картинка сохранена. Прикрепите её в чате/Сүрөт сакталды. Аны чатка тиркеңиз/Расм сақланди. Уни чатга бириктиринг', repFor: 'Отчёт для хозяина/Үй ээси үчүн отчёт/Уй эгаси учун ҳисобот', master: 'Мастер/Уста/Уста', sendHost: 'Отправить хозяину/Үй ээсине жөнөтүү/Уй эгасига юбориш', boughtOk: 'Записано/Жазылды/Ёзилди', gone: 'Запись удалена/Жазуу өчүрүлдү/Ёзув ўчирилди',
-  save: 'Сохранить/Сактоо/Сақлаш', saved: 'Расход записан/Чыгым жазылды/Харажат ёзилди', erased: 'Расход удалён/Чыгым өчүрүлдү/Харажат ўчирилди', del: 'Удалить/Өчүрүү/Ўчириш', given: 'Дал хозяин/Ээси берди/Эгаси берди', yesterday: 'Вчера/Кечээ/Кеча', adv: 'Аванс', photoN: '8 фото/8 сүрөт/8 расм', myPage: 'Моя страница/Менин барагым/Менинг саҳифам',
+  save: 'Сохранить/Сактоо/Сақлаш', saved: 'Расход записан/Чыгым жазылды/Харажат ёзилди', erased: 'Расход удалён/Чыгым өчүрүлдү/Харажат ўчирилди', del: 'Удалить/Өчүрүү/Ўчириш', given: 'Дал хозяин/Ээси берди/Эгаси берди', yesterday: 'Вчера/Кечээ/Кеча', adv: 'Аванс', photoN: '{n} фото/{n} сүрөт/{n} расм', myPage: 'Моя страница/Менин барагым/Менинг саҳифам',
   main: 'Главный экран/Башкы бет/Бош саҳифа', myHomes: 'Мои дома/Менин үйлөрүм/Уйларим', plan: 'План работ/Иш планы/Иш режаси', bookings: 'Брони и предоплаты/Брондор жана алдын ала төлөм/Бронь ва олдиндан тўлов',
   wages: 'Зарплата и авансы/Эмгек акы жана аванс/Иш ҳақи ва аванс', bills: 'Расходы и чеки/Чыгымдар жана чектер/Харажатлар ва чеклар', calc: 'Расчёт материалов/Материалдарды эсептөө/Материаллар ҳисоби', photos: 'Фото работ/Иштердин сүрөттөрү/Ишлар расмлари',
   myWorks: 'Мои виды работ/Менин иштерим/Менинг ишларим', langT: 'Язык/Тил/Тил', tariff: 'Тариф и оплата/Тариф жана төлөм/Тариф ва тўлов', settings: 'Настройки/Жөндөөлөр/Созламалар', help: 'Помощь/Жардам/Ёрдам', out: 'Выйти/Чыгуу/Чиқиш',
@@ -479,7 +509,6 @@ const TEXT = {
 const t = (k, v = {}) => pick(TEXT[k]).replace(/\{(\w)\}/g, (_, x) => v[x]);
 const MONTHS = { ru: 'января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря', ky: 'январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь', uz: 'январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь' };
 const dayText = (d = new Date()) => { const m = MONTHS[lang].split(',')[d.getMonth()]; return `${d.getDate()}${lang === 'ky' ? '-' : ' '}${m}`; };
-const dateText = () => `${t('today')}, ${dayText()}`;
 
 // In the order of work on site: icon, name, about, today's job, tomorrow's job
 const LOGO = {
@@ -640,7 +669,7 @@ const SHADES = ['#1F5BD0', '#D9481F', '#0B8086', '#7446D0', '#C43380'];
 const CREW = [['Азиз', 1500], ['Бекзат', 1500], ['Нурлан', 1200], ['Улугбек', 1200], ['Илхом', 800]];
 const OPTS = [['Пришёл/Келди/Келди', '#1B7A4B', 1], ['Полдня/Жарым күн/Ярим кун', '#7446D0', .5], ['Не пришёл/Келген жок/Келмади', '#C0301F', 0], ['Отпросился/Суранды/Жавоб олди', '#4A556B', 0]];
 const MENU = [
-  ['house', 'main', 'home'], ['wall', 'myHomes'], ['people', 'att', 'crew'], ['wallet', 'wages'], ['brick', 'hubT', 'hub'], ['lock', 'mySide', 'costs'], ['book', 'bookings'], ['plan', 'plan'], ['photo', 'photos'], ['report', 'report', 'report'], ['calc', 'calc'], ['hammer', 'myWorks', 'mine'], 0,
+  ['house', 'main', 'home'], ['wall', 'myHomes', 'homes'], ['people', 'att', 'crew'], ['wallet', 'wages'], ['brick', 'hubT', 'hub'], ['lock', 'mySide', 'costs'], ['book', 'bookings'], ['plan', 'plan'], ['photo', 'photos'], ['report', 'report', 'report'], ['calc', 'calc'], ['hammer', 'myWorks', 'mine'], 0,
   ['search', 'client', 'client'], ['card', 'tariff'], ['globe', 'langT', 'lang'], ['help', 'help'], ['gear', 'settings'], ['out', 'out', 'login']
 ];
 // Expenses of today's house: what for → [icon, name, question, example]
@@ -659,18 +688,19 @@ const CATS = {
     other: ['dots', 'Другое/Башка/Бошқа', 'На что именно/Так эмнеге/Айнан нимага', 'Например: рабочая одежда/Мисалы: жумушчу кийим/Масалан: иш кийими'],
   },
 };
-// Two separate accounts of the house: `site` is what the owner pays for and sees, `my` is the builder's own money.
+// Separate accounts: `site` is what the owner of a house pays for and sees (every house has its own), `my` is the builder's own money.
 const SAMPLE = {
   site: [['mat', 0, 'Песок, 6 м³/Кум, 6 м³/Қум, 6 м³', 1], ['mat', 0, 'Гвозди, 5 кг/Мык, 5 кг/Мих, 5 кг', 1], ['mat', 1500, 'Проволока, 10 кг/Зым, 10 кг/Сим, 10 кг', 0, 1], ['mat', 78000, 'Арматура, 1200 кг'], ['mat', 75000, 'Кирпич, 5000 штук/Кыш, 5000 даана/Ғишт, 5000 дона'], ['mat', 8000, 'Цемент, 20 мешков/Цемент, 20 кап/Цемент, 20 қоп'], ['move', 6400, 'Кирпич/Кыш/Ғишт']],
+  site2: [['mat', 28000, 'Плитка, 40 м²'], ['mat', 9000, 'Клей, 20 мешков/Клей, 20 кап/Клей, 20 қоп'], ['mat', 2300, 'Затирка, 10 кг'], ['move', 3000, 'Плитка']],
   my: [['food', 1200, 'Ученикам/Шакирттерге/Шогирдларга'], ['fuel', 1500, 'На базар/Базарга/Бозорга'], ['pay', 44000, 'Неделя, 5 человек/Бир апта, 5 киши/Бир ҳафта, 5 киши']],
 };
 let lastId = 0;
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(14, 30); return d; };
-function firstChek() {
-  const rows = books.site.filter((x) => x.sent).map((x) => ({ ...x }));
-  return { no: 1, date: daysAgo(1), rows, fixes: [], before: 0, owe: 0, held: 0 };
-}
-const sample = () => Object.fromEntries(Object.entries(SAMPLE).map(([k, l]) => [k, l.map(([cat, sum, note, todo, fresh]) => ({ id: ++lastId, cat, sum, note, todo: !!todo, day: fresh ? 'today' : 'yesterday', ...(k === 'site' && !todo && !fresh && { sent: sum, no: 1, seen: daysAgo(1) }) }))]));
+const firstChek = (site) => ({ no: 1, date: daysAgo(1), rows: site.filter((x) => x.sent).map((x) => ({ ...x })), fixes: [], before: 0, owe: 0, held: 0 });
+const sample = (k) => SAMPLE[k].map(([cat, sum, note, todo, fresh]) => ({ id: ++lastId, cat, sum, note, todo: !!todo, day: fresh ? 'today' : 'yesterday', ...(k !== 'my' && !todo && !fresh && { sent: sum, no: 1, seen: daysAgo(1) }) }));
+const newHouse = (h) => ({ id: ++lastId, own: true, tel: '', end: false, photos: 0, site: [], gone: [], cheks: [], marks: CREW.map(() => null), ...h });
+const sampleHouse = (k, addr, host, tel, photos) => { const site = sample(k); return newHouse({ own: false, addr: TEXT[addr], host, tel, photos, site, cheks: [firstChek(site)] }); };
+const sampleHouses = () => [sampleHouse('site', 'addr1', 'Бакыт/Бакыт/Бақит', '0555 00 00 01', 8), sampleHouse('site2', 'addr3', 'Санжар', '0555 00 00 02', 3)];
 
 let role = 'builder', userName = '', registered = false, current = null, langFrom = null;
 let mine = [];                                   // works the builder does; empty = not chosen yet
@@ -679,15 +709,26 @@ const marks = CREW.map(() => null);
 // `by` is 'host' when the owner bought it himself, `no` and `seen` tell which receipt showed it and when.
 // A return is an entry with a negative sum and `ret`: { id of the purchase, name, all, part, was, left, at, no, date }; `hold` is the owner's money left with the builder.
 // `gone` keeps entries that were removed after the owner had seen them, `cheks` the receipts already sent.
-let books = sample(), gone = [], cheks = [], side = 'site', trail = [], asking = false;
-cheks = [firstChek()];
+let books = { site: [], my: sample('my') }, gone = [], cheks = [], side = 'site', trail = [], asking = false;
+// All houses, and the one that is open (null when there is none). The records of the open house live in `books.site`, `gone`, `cheks`, `marks`.
+let houses = sampleHouses(), house = null, ending = false, editing = null;   // `ending`: asked «Точно закончили?»; `editing`: the house in the form
+function setHouse(h) {
+  if (house) Object.assign(house, { site: books.site, gone, cheks, marks: [...marks] });
+  house = h;
+  books.site = h?.site ?? [];
+  gone = h?.gone ?? [];
+  cheks = h?.cheks ?? [];
+  marks.splice(0, marks.length, ...(h?.marks ?? CREW.map(() => null)));
+  asking = ending = false;
+  exp = act = ret = null;
+}
+const addrOf = (h) => (!h ? '' : h.own ? h.addr : pick(h.addr)), hostOf = (h) => (h.own ? h.host : pick(h.host)), siteOf = (h) => (h === house ? books.site : h.site);
 let exp = null;   // the entry in the form; `was` means it stood in the shopping list, `who` whose money it is
 let said = '', heard = new Map(), typed = new Map(), othOpen = false;   // «Другое»: the text, what it suggests, works already chosen there, field opened
 let rested = false, restTimer, signFor = null;    // the master stopped typing; own work whose logos are open
 let mode = 'reg', picked = new Set();            // works screen: 'reg' | 'mine'
 const need = new Set();
 
-const skills = () => (mine.includes('full') ? [...new Set([...HOUSE, ...mine])].filter((k) => k !== 'full') : mine);
 function openWorks(m) {
   mode = m;
   signFor = null;
@@ -818,12 +859,14 @@ function drawPass() {
       : mine.map((k) => tile(k, nm(k))).join('');
 }
 function drawHome() {
-  const works = skills();
-  $('date').textContent = dateText();
-  $('jobText').textContent = `${works.length ? (own.get(works[0])?.text ?? pick(TRADES[works[0]].job)) : t('jobAny')}, ${t('owner')}`;
+  document.querySelectorAll('.hAdr').forEach((e) => { e.textContent = addrOf(house); });
+  $('jobL').textContent = t(house?.end ? 'hEnd' : 'hereNow');
+  $('jobText').textContent = house ? t('hostN', { n: hostOf(house) }) : '';
+  $('jobC').hidden = $('tilesH').hidden = !house;
+  $('noHm').hidden = !!house;
   $('nextV').textContent = t('addr2');
   $('nextS').textContent = `${t('adv')} 5\u00a0000 сом`;
-  $('photoV').textContent = t('photoN');
+  $('photoV').textContent = house?.photos ? t('photoN', { n: house.photos }) : t('emptyH');
   $('photoS').textContent = t('add');
   $('repV').textContent = t('toHost');
   drawBills();
@@ -881,13 +924,13 @@ function drawBills() {
   const my = side === 'my', left = todo().length, label = (id, k) => { $(id).querySelector('span').textContent = t(k); };
   $('cashV').textContent = som(total(books.site));
   const fresh = newRows().length + fixRows().length;
-  $('repS').textContent = fresh ? t('newS', { n: fresh }) : t('allSentS');
-  $('cashS').textContent = left ? t('needMore', { n: left }) : t('allDone');
+  $('repS').textContent = fresh ? t('newS', { n: fresh }) : t(cheks.length ? 'allSentS' : 'emptyH');
+  $('cashS').textContent = left ? t('needMore', { n: left }) : t(books.site.length ? 'allDone' : 'emptyH');
   $('myV').textContent = som(total(books.my));
   $('myL').replaceChildren(...(books.my.length ? books.my.slice(0, 3).map(tap) : [head(t('noMy'), 'p')]));
   for (const id of ['home', 'billsScr', 'expScr']) $(id).classList.toggle('my', my);
   document.querySelectorAll('[data-side]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.side === side));
-  label('homeAdd', my ? 'addMy' : 'hubT');
+  label('homeAdd', my ? 'addMy' : house ? 'hubT' : 'newHome');
   label('billsAdd', my ? 'addMy' : 'more1');
   $('siteP').hidden = my;
   $('myP').hidden = !my;
@@ -896,7 +939,7 @@ function drawBills() {
   $('hubV').textContent = t('totalIs', { v: som(total(books.site)) });
   $('needL').replaceChildren(...(left ? [head(t('myList')), ...todo().map(needRow)] : [head(t('noNeed'), 'p')]));
   $('billsT').textContent = t(my ? 'mySide' : 'buysT');
-  $('totT').textContent = t(my ? 'myTot' : 'boughtAt');
+  $('totT').textContent = my ? t('myTot') : `${addrOf(house)}. ${t('spent')}`;
   $('totV').textContent = som(total(books[side]));
   $('totO').hidden = !my;
   // Money cards: what the owner has to pay back, and what the builder keeps of the owner's money. Both ask once more.
@@ -952,6 +995,7 @@ function drawExpense() {
   $('expDel').hidden = !old;
   $('expGap').hidden = old;
   $('expLk').hidden = !my;
+  $('expH').hidden = my;
   $('catsH').textContent = t(my ? 'qOn' : 'qFor');
   $('catsH').hidden = $('cats').hidden = mat;
   $('noteH').hidden = !mat;
@@ -1090,7 +1134,7 @@ function openChek(no) {
 const chekText = (c) => {
   const part = (name, l, f) => (l.length ? ['', `${name}:`, ...l.map(f)] : []);
   const buys = c.rows.filter((x) => !x.ret), rets = c.rows.filter((x) => x.ret);
-  return [`main usta. ${t('chekN', { n: c.no })}`, t('addr1'), `${t('master')}: ${userName}`, whenText(c.date),
+  return [`main usta. ${t('chekN', { n: c.no })}`, addrOf(house), `${t('master')}: ${userName}`, whenText(c.date),
     ...part(t('newBuys'), buys, (x) => [`✓ ${billName(x)}: ${money(x)}`, paidBy(x)].filter(Boolean).join(', ')), ...part(t('returned'), rets, (x) => `${billName(x)}: ${money(x)}. ${retLines(x).join('. ')}`), ...part(t('fixed'), c.fixes, (f) => `${billName(f.x)}: ${fixText(f)}`),
     '', ...chekParts(c).map((v) => v.join(': ')), `${t('allSite')}: ${som(c.before + chekSum(c))}`, ...(c.owe ? [`${t('oweRep')}: ${som(c.owe)}`] : []), ...(c.held ? [`${t('monAtMe')}: ${som(c.held)}`] : [])].join('\n');
 };
@@ -1189,7 +1233,7 @@ async function drawChek() {
     text(t('chekN', { n: ch.no }), W / 2, 800, 25, '#1747A6', 'center');
     y += 28;
     if (many) { y -= 3; mid(t('sheetN', { a: n + 1, b: sheets.length }), 700, 15.5, 25, '#1747A6'); }
-    mid(t('addr1'), 700, 17, 22, INK);
+    mid(addrOf(house), 700, 17, 22, INK);
     mid(`${t('master')}: ${userName}`, 500, 15.5, 22, SOFT);
     text(whenText(ch.date), W / 2, 500, 15.5, SOFT, 'center');
     y += 10;
@@ -1275,6 +1319,90 @@ function markSent(word) {
   }
   say(t(word, { n: no }));
 }
+// The list: houses in work, a button for a new one, finished houses below.
+function drawHomes() {
+  const row = (h) => {
+    const b = document.createElement('button'), here = h === house;
+    b.className = `ch rp${here ? ' cur' : ''}${h.end ? ' end' : ''}`;
+    b.dataset.house = h.id;
+    b.innerHTML = `<u>${icon('house')}</u><span><b></b><small></small><small>${t('spent')} ${som(total(siteOf(h)))}</small>${here ? `<i class="st" style="font-style:normal">${t('openNow')}</i>` : ''}</span>${icon('next')}`;
+    b.querySelector('b').textContent = addrOf(h);
+    b.querySelector('small').textContent = t('hostN', { n: hostOf(h) });
+    return b;
+  };
+  const add = document.createElement('button'), end = houses.filter((h) => h.end);
+  add.className = 'dk newH rp';
+  add.dataset.house = 'new';
+  add.innerHTML = icon('plus') + t('newHome');
+  $('homesL').replaceChildren(...houses.filter((h) => !h.end).map(row), add, ...(end.length ? [head(t('endT')), ...end.map(row)] : []));
+}
+// One house: correct it, finish it, or take it away while it has no records.
+function drawHouse() {
+  if (!house) return;
+  $('hsO').textContent = [t('hostN', { n: hostOf(house) }), house.tel].filter(Boolean).join(', ');
+  $('hsV').textContent = `${t('spent')} ${som(total(books.site))}`;
+  const c = nextChek(), left = [owed() && t('endOwe', { v: som(owed()) }), held() && t('endHold', { v: som(held()) }), c.rows.length + c.fixes.length && t('endNew', { n: c.no })].filter(Boolean);
+  $('hsQ').innerHTML = ending ? `<div class="owe"><b>${t('endQ')}</b>${[...left, t('endKeep')].map((v) => `<p>${v}</p>`).join('')}<div><button class="rp" data-hs="yes">${t('yesEnd')}</button><button class="no2 rp" data-hs="no">${t('notYet')}</button></div></div>` : '';
+  const way = (k, ic, a) => `<button class="ch rp" data-hs="${k}"><u>${icon(ic)}</u><span><b>${t(a)}</b><small>${t(`${a}P`)}</small></span>${icon('next')}</button>`;
+  $('hsL').innerHTML = way('fix', 'pen', 'hFix') + (house.end ? way('open', 'undo', 'hOpen') : way('end', 'check', 'hEnd')) + (books.site.length + cheks.length + gone.length ? '' : way('del', 'bin', 'hDel'));
+}
+function openHouseForm(h) {
+  editing = h;
+  $('hfA').value = addrOf(h);
+  $('hfN').value = h ? hostOf(h) : '';
+  $('hfP').value = h?.tel ?? '';
+  $('hfT').textContent = t(h ? 'fixHT' : 'newHT');
+  open('hfScr');
+}
+function saveHouse() {
+  const [addr, host, tel] = ['hfA', 'hfN', 'hfP'].map((k) => $(k).value.trim()), same = (h) => h !== editing && addrOf(h).toLowerCase() === addr.toLowerCase();
+  const n = tel.replace(/\D/g, '').length, miss = !addr ? ['noAddr', 'hfA'] : houses.some(same) ? ['sameH', 'hfA'] : !host ? ['noHost', 'hfN'] : tel && (n < 9 || n > 15) ? ['badTel', 'hfP'] : null;
+  if (miss) { say(t(miss[0])); $(miss[1]).focus(); return; }
+  document.activeElement?.blur();
+  if (editing) {
+    Object.assign(editing, { own: true, addr, host, tel });
+    drawPlace();
+    back();
+    say(t('fixOk'));
+  } else {
+    const h = newHouse({ addr, host, tel });
+    houses.unshift(h);
+    goHouse(h, 'homeOk');
+  }
+}
+// Everything on screen that depends on the open house.
+function drawPlace() {
+  drawHome();
+  drawCrew();
+  drawReport();
+  drawHomes();
+  drawHouse();
+}
+function goHouse(h, word) {
+  setHouse(h);
+  side = 'site';
+  drawPlace();
+  $('home').querySelector('.body').scrollTop = 0;
+  show('home', true);
+  say(t(word, { a: addrOf(h) }));
+}
+function houseWay(k) {
+  if (k === 'fix') return openHouseForm(house);
+  if (k === 'end' || k === 'no') { ending = k === 'end'; drawHouse(); $('houseScr').querySelector('.body').scrollTop = 0; return; }
+  if (k === 'open') { house.end = false; return goHouse(house, 'openedH'); }
+  const h = house, rest = houses.filter((x) => x !== h && !x.end);
+  if (k === 'yes') h.end = true;
+  setHouse(rest[0] ?? null);
+  if (k === 'del') houses = houses.filter((x) => x !== h);
+  side = 'site';
+  drawPlace();
+  // The list shows where the finished house has gone.
+  trail = [];
+  $('homesScr').querySelector('.body').scrollTop = 0;
+  show('homesScr', true);
+  trail = ['home'];
+  say(t(k === 'yes' ? 'endOk' : 'delOk'));
+}
 function drawClient() {
   $('hello').textContent = t('hello', { n: userName });
   $('need').innerHTML = ['full', ...HOUSE].map((k) => `<button class="tl" data-need="${k}" aria-pressed="${need.has(k)}" style="min-height:112px;--k:${k === 'full' ? '#10192B' : TRADES[k].k}"><span class="tile">${logo(k)}</span><i class="ck">${icon('check')}</i><b>${k === 'full' ? t('full') : nm(k)}</b></button>`).join('');
@@ -1295,13 +1423,18 @@ function drawAll() {
   drawReport();
   drawAct();
   drawRet();
+  drawHomes();
+  drawHouse();
+  $('hfA').placeholder = t('qAddrPh');
+  $('hfN').placeholder = t('nameL');
+  $('hfT').textContent = t(editing ? 'fixHT' : 'newHT');
   $('retNote').placeholder = t('retPh');
   if (current === 'chekScr') drawChek();
 }
 
 // Registration screens: step of the house, back target.
 const STEPS = { lang: 1, login: 2, role: 3, name: 4, trade: 5 };
-const PAGES = ['crewScr', 'billsScr', 'expScr', 'repScr', 'chekScr', 'hubScr', 'needScr', 'actScr', 'retScr'];   // slide in over the home screen
+const PAGES = ['crewScr', 'billsScr', 'expScr', 'repScr', 'chekScr', 'hubScr', 'needScr', 'actScr', 'retScr', 'homesScr', 'houseScr', 'hfScr'];   // slide in over the home screen
 // Pages remember where they were opened from; one that is already open below is returned to, not stacked twice.
 function open(id) {
   const at = trail.indexOf(id);
@@ -1388,11 +1521,10 @@ function reset() {
   own.clear();
   othOpen = false;
   need.clear();
-  marks.fill(null);
-  books = sample();
-  gone = [];
-  cheks = [firstChek()];
-  asking = false;
+  books = { site: [], my: sample('my') };
+  house = null;
+  houses = sampleHouses();
+  setHouse(houses[0]);
   side = 'site';
   $('needI').value = '';
   exp = null;
@@ -1404,6 +1536,10 @@ const PLACES = { buys: 'billsScr', costs: 'billsScr', hub: 'hubScr', needs: 'nee
 function go(id) {
   if (id === 'login') reset();
   if (id === 'mine') return openWorks('mine');
+  if (id === 'homes') { side = 'site'; drawBills(); drawHomes(); return open('homesScr'); }
+  if (id === 'house') { ending = false; drawHouse(); return open('houseScr'); }
+  // Records belong to a house: without one there is nothing to open.
+  if (!house && ['report', 'crew', 'buys', 'hub', 'needs'].includes(id)) { go('homes'); return say(t('noHomeP')); }
   if (id === 'report') { side = 'site'; drawBills(); return openReport(); }
   if (id === 'crew') return open('crewScr');
   if (PLACES[id]) { asking = false; side = id === 'costs' ? 'my' : 'site'; drawBills(); return open(PLACES[id]); }
@@ -1448,6 +1584,8 @@ document.addEventListener('click', (e) => {
   else if (d.role) { role = d.role; $('nameHint').textContent = t(role === 'builder' ? 'nameB' : 'nameC'); show('name'); }
   else if (d.trade) { toggle(picked, d.trade); if (!picked.has(d.trade)) typed.delete(d.trade); drawSaid(); drawPick(); }
   else if (b.id === 'oth') { othOpen = true; $('oth').hidden = true; $('othF').hidden = false; $('say').focus(); $('othF').scrollIntoView({ block: 'nearest' }); }
+  else if (d.house) { if (d.house === 'new') openHouseForm(null); else goHouse(houses.find((h) => h.id === Number(d.house)), 'openedH'); }
+  else if (d.hs) houseWay(d.hs);
   else if (d.bill) openExpense(d.bill);
   else if (d.side) setSide(d.side);
   else if ('back' in d) back();
@@ -1477,7 +1615,7 @@ document.addEventListener('click', (e) => {
   else if (d.by) { exp.by = d.by; drawExpense(); }
   else if (d.new) openExpense(null, d.new);
   else if (d.rm) { books.site.splice(d.rm, 1); drawBills(); say(t('gone')); }
-  else if (b.id === 'homeAdd' || b.id === 'billsAdd') { if (side === 'my') openExpense(); else go('hub'); }
+  else if (b.id === 'homeAdd' || b.id === 'billsAdd') { if (side === 'my') openExpense(); else if (house) go('hub'); else openHouseForm(null); }
   else if (d.chek) openChek(Number(d.chek));
   else if (b.id === 'repSend') sendReport();
   else if (d.cat) { exp.cat = d.cat; drawExpense(); $('cats').querySelector(`[data-cat=${d.cat}]`).focus({ preventScroll: true }); }
@@ -1519,6 +1657,8 @@ $('expSum').addEventListener('input', (e) => { exp.sum = digits(e); drawPart(); 
 $('retSum').addEventListener('input', digits);
 $('expPart').addEventListener('input', (e) => { digits(e); drawPart(); });
 
+$('hfF').addEventListener('submit', (e) => { e.preventDefault(); saveHouse(); });
+['hfA', 'hfN'].forEach((k, n) => $(k).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $(['hfN', 'hfP'][n]).focus(); } }));
 $('needF').addEventListener('submit', (e) => { e.preventDefault(); addNeed(); });
 $('expNote').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
 $('recF').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) { exp.photo = URL.createObjectURL(f); drawExpense(); } });
